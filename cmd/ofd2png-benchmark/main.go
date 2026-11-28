@@ -59,7 +59,7 @@ func run(args []string) error {
 	selected := args[1:]
 	if len(selected) == 0 {
 		selected = []string{"zc310", "ofdgo", "ofdrw-rs", "ofdbox-folio", "sofd",
-			"java", "ofdmanager", "linuxdeepin-rofd", "sdhzth-ofdrwnet"}
+			"java", "ofdmanager", "linuxdeepin-rofd", "sdhzth-ofdrwnet", "vofdreader"}
 	}
 	for _, key := range selected {
 		if _, ok := converters[key]; !ok {
@@ -146,6 +146,7 @@ func pngConverters(bin, base string) map[string]pngConverter {
 		"ofdmanager":       {"rust-ofdmanager", []string{"python3", filepath.Join(base, "tools", "native_cli_png.py"), "ofdmanager"}, "png"},
 		"linuxdeepin-rofd": {"rust-linuxdeepin-rofd", []string{filepath.Join(bin, "linuxdeepin-rofd-png")}, "png"},
 		"sdhzth-ofdrwnet":  {"dotnet-sdhzth-ofdrwnet", []string{filepath.Join(bin, "sdhzth-ofdrwnet-png", "OfdrwNetPng")}, "png"},
+		"vofdreader":       {"rust-btstream-vofdreader", []string{filepath.Join(bin, "btstream-vofdreader-png")}, "png"},
 	}
 }
 

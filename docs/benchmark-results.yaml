@@ -7,6 +7,7 @@ benchmark_versions:
     github.com/ofdbox/ofdbox-folio: 36e6877bf5d0b989cd824c3c74241533ae1f90ea
     github.com/emfox/sOFD: 65cff468ecc2af676180f540899fdf74da849c3a
     github.com/sdhzth/ofdrwnet: 85b47e1c3c8c244236658ea3914e421bc2b25c66
+    github.com/btstream/vofdreader: 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
     github.com/feuvan/ofdmanager: a9b1d29ef90141a369ad47cc32fd6c62dd8b8450
     org.ofdrw:ofdrw-converter: 2.5.2
 benchmark_environment:
@@ -31,6 +32,7 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [2.44s, 18.41s, 5.99s]}
             - {label: '[rust-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [823ms, 11.99s, 1.56s]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [2.90s, 11.57s, 3.07s]}
+            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [FAILED, FAILED, FAILED]}
         - id: png-cpu
           headers: [转换器, 999.ofd, intro.ofd, zsbk.ofd]
           winner: min
@@ -45,6 +47,7 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [6.18s, 26.04s, 10.70s]}
             - {label: '[rust-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [823ms, 11.99s, 1.56s]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [1.47s, 12.54s, 3.29s]}
+            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [FAILED, FAILED, FAILED]}
         - id: png-memory
           headers: [转换器, 999.ofd, intro.ofd, zsbk.ofd]
           winner: min
@@ -59,6 +62,7 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [362.52MB, 587.78MB, 688.07MB]}
             - {label: '[rust-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [163.21MB, 198.12MB, 300.08MB]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [108.78MB, 211.34MB, 242.36MB]}
+            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [FAILED, FAILED, FAILED]}
         - id: png-ms-per-page
           headers: [转换器, 999.ofd, intro.ofd, zsbk.ofd]
           winner: min
@@ -73,6 +77,7 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [487.38ms, 438.23ms, 2995.59ms]}
             - {label: '[rust-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [164.69ms, 285.47ms, 781.90ms]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [580.97ms, 275.49ms, 1532.96ms]}
+            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [FAILED, FAILED, FAILED]}
         - id: png-size
           headers: [转换器, 999.ofd, intro.ofd, zsbk.ofd]
           winner: min
@@ -87,6 +92,7 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [567.95KB, 25.65MB, 6.99MB]}
             - {label: '[rust-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [2.39MB, 31.92MB, 8.95MB]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [1.47MB, 19.18MB, 6.95MB]}
+            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [FAILED, FAILED, FAILED]}
         - id: png-pixel-similarity
           headers: [转换器, 999.ofd, intro.ofd, zsbk.ofd]
           winner: max
@@ -101,6 +107,7 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [98.5471%, 95.7350%, 98.2651%]}
             - {label: '[rust-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [98.9278%, FAILED, 98.1643%]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [98.6483%, 95.5819%, 97.6073%]}
+            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [FAILED, FAILED, FAILED]}
         - id: png-ssim
           headers: [转换器, 999.ofd, intro.ofd, zsbk.ofd]
           winner: max
@@ -115,6 +122,7 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [95.3582%, 85.6372%, 91.0660%]}
             - {label: '[rust-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [96.9060%, FAILED, 90.4407%]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [95.5446%, 85.3323%, 87.4886%]}
+            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [FAILED, FAILED, FAILED]}
         - id: png-content-similarity
           headers: [转换器, 999.ofd, intro.ofd, zsbk.ofd]
           winner: max
@@ -129,6 +137,7 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [58.5568%, 94.5649%, 97.9273%]}
             - {label: '[rust-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [69.7961%, FAILED, 97.8081%]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [61.9366%, 94.1656%, 97.1414%]}
+            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [FAILED, FAILED, FAILED]}
         - id: png-foreground-f1
           headers: [转换器, 999.ofd, intro.ofd, zsbk.ofd]
           winner: max
@@ -143,6 +152,7 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [99.7257%, 99.9699%, 100.0000%]}
             - {label: '[rust-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [100.0000%, FAILED, 100.0000%]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [99.8126%, 99.8825%, 100.0000%]}
+            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [FAILED, FAILED, FAILED]}
     - id: ofd-to-pdf
       tables:
         - id: ofd-speed
@@ -154,7 +164,6 @@ reports:
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [232ms, 477ms, 552ms, 238ms, 830ms, 719ms]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [35ms, 1.01s, 4.15s, 399.11s, 755ms, 844ms]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [175ms, 196ms, 626ms, 7.20s, 450ms, 399ms]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [58ms, 425ms, 3.29s, 25.98s, 362ms, 3.50s]}
             - {label: '[python-easyofd](https://pypi.org/project/easyofd/)', values: [2.04s, 1.43s, 13.59s, 2.44s, 1.37s, 7.71s]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [1.46s, 1.73s, 4.35s, 4.85s, 2.86s, 2.71s]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [343ms, 885ms, 2.19s, 12.66s, 665ms, 1.38s]}
@@ -167,7 +176,6 @@ reports:
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [254ms, 628ms, 1.65s, 754ms, 1.82s, 853ms]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [25ms, 1.01s, 4.16s, 398.91s, 751ms, 844ms]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [148ms, 196ms, 626ms, 7.20s, 450ms, 399ms]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [59ms, 426ms, 3.28s, 25.98s, 362ms, 3.50s]}
             - {label: '[python-easyofd](https://pypi.org/project/easyofd/)', values: [1.25s, 1.43s, 13.59s, 2.44s, 1.37s, 7.71s]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [2.60s, 4.91s, 11.80s, 14.47s, 6.28s, 7.82s]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [566ms, 1.76s, 3.67s, 18.11s, 1.26s, 2.39s]}
@@ -180,7 +188,6 @@ reports:
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [137.02MB, 312.24MB, 140.40MB, 49.78MB, 810.28MB, 283.98MB]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [34.24MB, 58.99MB, 93.44MB, 206.19MB, 64.97MB, 123.75MB]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [38.93MB, 38.31MB, 62.35MB, 245.74MB, 68.51MB, 45.20MB]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [31.21MB, 15.90MB, 116.16MB, 345.82MB, 56.27MB, 143.62MB]}
             - {label: '[python-easyofd](https://pypi.org/project/easyofd/)', values: [227.80MB, 232.41MB, 369.09MB, 232.97MB, 228.74MB, 372.01MB]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [151.17MB, 349.31MB, 640.42MB, 462.46MB, 398.89MB, 459.79MB]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [101.13MB, 149.38MB, 268.95MB, 1082.88MB, 134.27MB, 187.08MB]}
@@ -193,7 +200,6 @@ reports:
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [4.87KB, 56.09KB, 7.56MB, 295.66KB, 63.11KB, 1.53MB]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [5.41KB, 682.85KB, 9.54MB, 25.81MB, 208.70KB, 2.66MB]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [81.64KB, 258.43KB, 9.03MB, 32.78MB, 602.89KB, 1.90MB]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [4.45KB, 971.23KB, 31.44MB, 88.40MB, 834.72KB, 15.91MB]}
             - {label: '[python-easyofd](https://pypi.org/project/easyofd/)', values: [23.58KB, 36.06KB, 38.22MB, 714.14KB, 73.14KB, 13.55MB]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [767.34KB, 2.39MB, 10.87MB, 2.00MB, 1.85MB, 4.98MB]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [1.64KB, 196.51KB, 1.08MB, 9.18MB, 82.92KB, 559.27KB]}
@@ -206,7 +212,6 @@ reports:
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: ["22", "7091", "5543", "242999", "3971", "1150"]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: ["22", "7093", "5494", "242999", "3934", "1150"]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: ["8", "6497", "1959", "129999", "773", "717"]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: ["0", "0", "0", "0", "0", "0"]}
             - {label: '[python-easyofd](https://pypi.org/project/easyofd/)', values: ["22", "1208", "10194", "20223", "3933", "1508"]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: ["26", "7282", "5550", "242999", "4162", "1169"]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: ["31", "6489", "9614", "325999", "4249", "1938"]}
@@ -221,7 +226,6 @@ reports:
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [99.6245%, 99.7132%, 99.9034%, 99.4735%, 98.5585%, 99.3674%]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [99.6042%, 99.3757%, 99.5443%, 98.3022%, 98.5549%, 99.3803%]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [99.6143%, 98.8871%, 99.4565%, 99.5158%, 98.4776%, 97.4610%]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [99.3777%, FAILED, FAILED, 99.4495%, 98.5894%, 97.8387%]}
             - {label: '[python-easyofd](https://pypi.org/project/easyofd/)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [99.3014%, 99.5336%, 99.2697%, 99.7592%, 97.3310%, 99.0643%]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [99.0101%, 97.5476%, 96.3040%, 97.5646%, 95.8150%, 94.3882%]}
@@ -234,7 +238,6 @@ reports:
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [98.4153%, 96.5059%, 99.7908%, 98.9368%, 94.6339%, 97.9220%]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [98.4519%, 94.7385%, 98.2948%, 94.0125%, 94.5802%, 97.9597%]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [98.5058%, 91.9001%, 97.6073%, 99.2554%, 94.1465%, 92.1541%]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [98.0371%, FAILED, FAILED, 98.9422%, 95.7427%, 81.2495%]}
             - {label: '[python-easyofd](https://pypi.org/project/easyofd/)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [97.6776%, 92.2887%, 96.4110%, 99.7294%, 88.8908%, 96.0038%]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [96.6270%, 73.1689%, 89.2050%, 90.1236%, 73.7348%, 79.3245%]}
@@ -247,7 +250,6 @@ reports:
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [67.0214%, 96.7360%, 99.8320%, 99.3978%, 80.6344%, 99.2447%]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [65.1940%, 91.2024%, 99.0482%, 98.0531%, 80.5826%, 99.2600%]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [66.0797%, 83.1038%, 97.8565%, 99.4459%, 79.6476%, 96.9594%]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [45.2732%, FAILED, FAILED, 99.3700%, 81.5085%, 97.4231%]}
             - {label: '[python-easyofd](https://pypi.org/project/easyofd/)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [38.5537%, 94.9182%, 98.7727%, 99.7238%, 64.4916%, 98.8841%]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [12.9386%, 62.6689%, 91.9556%, 97.2061%, 43.5136%, 93.3086%]}
@@ -260,7 +262,6 @@ reports:
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [86.5082%, 98.3852%, 99.9993%, 99.9795%, 98.0979%, 100.0000%]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [82.3523%, 98.3392%, 99.4960%, 99.6211%, 98.0956%, 100.0000%]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [82.6337%, 92.0558%, 99.9050%, 99.9997%, 97.5021%, 65.3361%]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [67.1358%, FAILED, FAILED, 99.9997%, 99.2717%, 99.9849%]}
             - {label: '[python-easyofd](https://pypi.org/project/easyofd/)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [62.0661%, 73.3674%, 99.7626%, 100.0000%, 87.6675%, 99.9994%]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [6.0813%, 4.8266%, 92.9024%, 99.2122%, 11.4722%, 20.4144%]}
@@ -273,7 +274,6 @@ reports:
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: ["1.38", "0.06", "1.13", "0.15", "0.79", "0.97"]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: ["1.54", "0.76", "1.42", "13.59", "2.61", "1.69"]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: ["23.19", "0.29", "1.35", "17.26", "7.54", "1.21"]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: ["1.26", "1.07", "4.69", "46.54", "10.44", "10.12"]}
             - {label: '[python-easyofd](https://pypi.org/project/easyofd/)', values: ["6.70", "0.04", "5.70", "0.37", "0.92", "8.62"]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: ["217.96", "2.71", "1.62", "1.05", "23.71", "3.17"]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: ["0.47", "0.22", "0.16", "4.83", "1.04", "0.35"]}
@@ -288,7 +288,6 @@ reports:
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [100.0000%, 100.0000%, 99.5998%, 100.0000%, 95.8466%, 100.0000%]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [100.0000%, 99.7326%, 94.8774%, 100.0000%, 100.0000%, 100.0000%]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [26.3158%, 18.0425%, 3.6655%, 3.9886%, 39.6495%, 0.0000%]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [0.0000%, 0.0000%, 0.0000%, 0.0000%, 0.0000%, 0.0000%]}
             - {label: '[python-easyofd](https://pypi.org/project/easyofd/)', values: [100.0000%, 12.5671%, 0.0613%, 98.3760%, 80.5362%, 11.1995%]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [17.1429%, 70.5815%, 38.2801%, 100.0000%, 56.7814%, 64.7194%]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [10.8108%, 97.3262%, 5.8607%, 83.3078%, 41.2362%, 4.8555%]}

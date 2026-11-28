@@ -10,7 +10,6 @@ OFD_CONVERTER_ROWS = {
     "go-ofdgo": "go-xiaoqidun-ofdgo",
     "go-ofdrw-rs": "go-ofdrw-rs",
     "rust-ofdbox-folio": "rust-ofdbox-folio",
-    "rust-sofd": "rust-sOFD",
     "python-easyofd": "python-easyofd",
     "java-ofdrw": "java-ofdrw",
     "node-ofd2pdf": "node-ofd-to-pdf",

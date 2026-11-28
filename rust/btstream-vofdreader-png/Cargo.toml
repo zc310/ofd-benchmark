@@ -1,0 +1,8 @@
+[package]
+name = "btstream-vofdreader-png"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+ofd-core = { path = "../../vofdreader/crates/ofd-core" }

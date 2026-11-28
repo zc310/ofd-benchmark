@@ -101,6 +101,13 @@ jobs:
           ref: 85b47e1c3c8c244236658ea3914e421bc2b25c66
           path: ofdrwnet
 
+      - name: Checkout btstream/vofdreader
+        uses: actions/checkout@v5
+        with:
+          repository: btstream/vofdreader
+          ref: 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
+          path: vofdreader
+
       - name: Checkout OFD fixtures
         uses: actions/checkout@v5
         with:
@@ -190,6 +197,8 @@ jobs:
           go build -o bin/ofdgo-png ./cmd/ofdgo-png
           go build -o bin/ofdrw-rs-png ./cmd/ofdrw-rs-png
           dotnet publish dotnet/sdhzth-ofdrwnet-png/OfdrwNetPng.csproj -c Release -o bin/sdhzth-ofdrwnet-png
+          cargo build --release --locked --manifest-path rust/btstream-vofdreader-png/Cargo.toml --target-dir rust/target
+          cp rust/target/release/btstream-vofdreader-png bin/btstream-vofdreader-png
           cargo build --release --locked --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir rust/target
           cp rust/target/release/ofdbox-folio-convert bin/ofdbox-folio-convert
           cargo build --release --locked --manifest-path rust/linuxdeepin-rofd-png/Cargo.toml --target-dir rust/target

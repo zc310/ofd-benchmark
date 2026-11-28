@@ -63,11 +63,6 @@ func main() {
 			Command:    []string{filepath.Join(binDir, "ofdbox-folio-convert"), inputFile, filepath.Join(outputDir, "output_ofdbox_folio.pdf")},
 			OutputFile: filepath.Join(outputDir, "output_ofdbox_folio.pdf"),
 		},
-		"sofd": {
-			Name:       "rust-sofd",
-			Command:    []string{"bash", filepath.Join(binDir, "..", "rust", "sofd-convert.sh"), inputFile, filepath.Join(outputDir, "output_sofd.pdf")},
-			OutputFile: filepath.Join(outputDir, "output_sofd.pdf"),
-		},
 		"zc310": {
 			Name:       "go-zc310",
 			Command:    []string{filepath.Join(binDir, "zc310-convert"), inputFile, filepath.Join(outputDir, "output_zc310.pdf")},
@@ -92,7 +87,7 @@ func main() {
 
 	selectedConverters := os.Args[2:]
 	if len(selectedConverters) == 0 {
-		selectedConverters = []string{"ofdgo", "ofdrw-rs", "ofdbox-folio", "sofd", "zc310", "python", "java", "node"}
+		selectedConverters = []string{"ofdgo", "ofdrw-rs", "ofdbox-folio", "zc310", "python", "java", "node"}
 	}
 
 	fmt.Printf("Input file: %s\n\n", inputFile)
@@ -160,7 +155,6 @@ func main() {
 			"ofdgo": "go-xiaoqidun-ofdgo", "zc310": "go-zc310-ofd", "python": "python-easyofd",
 			"ofdrw-rs":     "go-ofdrw-rs",
 			"ofdbox-folio": "rust-ofdbox-folio",
-			"sofd":         "rust-sOFD",
 			"java":         "java-ofdrw", "node": "node-ofd-to-pdf",
 		}[name]
 		if !hasRow {

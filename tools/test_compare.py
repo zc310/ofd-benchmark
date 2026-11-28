@@ -286,14 +286,13 @@ class ComparisonScriptTests(unittest.TestCase):
             table = 'ofd-pixel-similarity'
             self.assertEqual(updates['go-xiaoqidun-ofdgo', table], 'FAILED')
             self.assertEqual(updates['go-zc310-ofd', table], '100.0000%')
-            self.assertEqual(updates['rust-sOFD', table], '100.0000%')
+            self.assertNotIn('rust-sOFD', {converter for converter, _ in updates})
             self.assertEqual(updates['node-ofd-to-pdf', table], 'FAILED')
             for table in ('ofd-content-similarity', 'ofd-foreground-f1', 'ofd-ssim'):
                 self.assertEqual(updates['go-xiaoqidun-ofdgo', table], 'FAILED')
                 self.assertEqual(updates['go-zc310-ofd', table], '100.0000%')
-                self.assertEqual(updates['rust-sOFD', table], '100.0000%')
 
-    def test_sofd_text_results_are_written(self):
+    def test_retired_sofd_text_results_are_ignored(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             ref = base / 'testdata' / 'suwell' / 'hello.pdf'
@@ -309,12 +308,10 @@ class ComparisonScriptTests(unittest.TestCase):
                  patch.object(compare_text, 'write_updates') as writer, \
                  contextlib.redirect_stdout(io.StringIO()):
                 compare_text.main()
-            cells = {cell['table']: cell for cell in writer.call_args.args[1]}
             self.assertNotIn('rust-easyofd',
                              {cell['converter'] for cell in writer.call_args.args[1]})
-            self.assertEqual(cells['ofd-text-similarity']['converter'], 'rust-sOFD')
-            self.assertEqual(cells['ofd-text-similarity']['value'], '100.0000%')
-            self.assertEqual(cells['ofd-text-extraction']['value'], '19')
+            self.assertNotIn('rust-sOFD',
+                             {cell['converter'] for cell in writer.call_args.args[1]})
 
     def test_1000_pages_text_extraction_is_written_for_entire_document(self):
         with tempfile.TemporaryDirectory() as tmp:
