@@ -1764,7 +1764,7 @@ libraries:
     caps:
       preview: "✅"
       parse: "✅"
-      fapiao: "❌"
+      fapiao: "⚠️"
       to_img: "✅"
       to_pdf: "❌"
       to_txt: "❌"
