@@ -6,7 +6,6 @@ benchmark_versions:
     github.com/lihongjie0209/ofdrw-rs/bindings/go: v0.5.0
     github.com/ofdbox/ofdbox-folio: 36e6877bf5d0b989cd824c3c74241533ae1f90ea
     github.com/emfox/sOFD: 65cff468ecc2af676180f540899fdf74da849c3a
-    github.com/ofd-utility/ofd-utility: d603791e933a81936b23c91dcab90fdc4c2c0edf
     github.com/sdhzth/ofdrwnet: 85b47e1c3c8c244236658ea3914e421bc2b25c66
     github.com/feuvan/ofdmanager: a9b1d29ef90141a369ad47cc32fd6c62dd8b8450
     org.ofdrw:ofdrw-converter: 2.5.2
@@ -25,7 +24,6 @@ reports:
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [706ms, 11.70s, 3.38s]}
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [997ms, 17.01s, 3.00s]}
-            - {label: '[rust-ofd-utility](https://github.com/ofd-utility/ofd-utility)', values: [333ms, FAILED, 132ms]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [5.67s, 33.03s, 6.21s]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [430ms, 6.58s, 1.15s]}
             - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [1.21s, 14.49s, 3.07s]}
@@ -40,7 +38,6 @@ reports:
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [753ms, 11.87s, 3.49s]}
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [1.09s, 20.55s, 4.90s]}
-            - {label: '[rust-ofd-utility](https://github.com/ofd-utility/ofd-utility)', values: [333ms, FAILED, 132ms]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [5.68s, 33.10s, 6.22s]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [430ms, 6.63s, 1.20s]}
             - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [1.13s, 14.48s, 3.07s]}
@@ -55,7 +52,6 @@ reports:
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [227.62MB, 224.80MB, 363.25MB]}
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [310.47MB, 267.79MB, 460.73MB]}
-            - {label: '[rust-ofd-utility](https://github.com/ofd-utility/ofd-utility)', values: [76.31MB, FAILED, 56.62MB]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [70.67MB, 216.28MB, 149.77MB]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [116.60MB, 151.54MB, 218.25MB]}
             - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [223.40MB, 190.11MB, 205.08MB]}
@@ -70,7 +66,6 @@ reports:
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [141.18ms, 278.53ms, 1690.46ms]}
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [199.37ms, 405.06ms, 1501.36ms]}
-            - {label: '[rust-ofd-utility](https://github.com/ofd-utility/ofd-utility)', values: [66.58ms, FAILED, 66.09ms]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [1134.88ms, 786.45ms, 3104.37ms]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [85.98ms, 156.70ms, 573.89ms]}
             - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [241.34ms, 345.04ms, 1533.50ms]}
@@ -85,7 +80,6 @@ reports:
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [1.64MB, 39.37MB, 6.77MB]}
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [1.69MB, 50.81MB, 8.55MB]}
-            - {label: '[rust-ofd-utility](https://github.com/ofd-utility/ofd-utility)', values: [2.36MB, FAILED, 335.15KB]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [972.55KB, 40.02MB, 7.35MB]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [1.41MB, 43.16MB, 3.92MB]}
             - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [1.85MB, 22.28MB, 7.33MB]}
@@ -100,7 +94,6 @@ reports:
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [98.8192%, 99.7057%, 98.2069%]}
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [98.8028%, 99.6932%, 98.2267%]}
-            - {label: '[rust-ofd-utility](https://github.com/ofd-utility/ofd-utility)', values: [98.8639%, FAILED, FAILED]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [98.9199%, 99.3554%, 98.1046%]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [98.8786%, 97.1462%, 96.2988%]}
             - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [98.9322%, 95.6102%, 98.2384%]}
@@ -115,7 +108,6 @@ reports:
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [96.3484%, 98.6019%, 92.2669%]}
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [96.2519%, 98.4969%, 91.6620%]}
-            - {label: '[rust-ofd-utility](https://github.com/ofd-utility/ofd-utility)', values: [96.6870%, FAILED, FAILED]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [96.8824%, 97.1827%, 89.5420%]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [96.7114%, 95.7257%, 84.3126%]}
             - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [96.8055%, 85.1589%, 90.9853%]}
@@ -130,7 +122,6 @@ reports:
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [66.4830%, 99.1257%, 97.8587%]}
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [67.4442%, 99.0936%, 97.8820%]}
-            - {label: '[rust-ofd-utility](https://github.com/ofd-utility/ofd-utility)', values: [68.5766%, FAILED, FAILED]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [69.6528%, 98.3647%, 97.7372%]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [68.8659%, 95.0080%, 95.5662%]}
             - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [70.2348%, 94.7796%, 97.8967%]}
@@ -145,7 +136,6 @@ reports:
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [100.0000%, 99.9950%, 100.0000%]}
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [100.0000%, 99.9970%, 100.0000%]}
-            - {label: '[rust-ofd-utility](https://github.com/ofd-utility/ofd-utility)', values: [99.2002%, FAILED, FAILED]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [99.9964%, 99.6204%, 100.0000%]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [99.0750%, 99.6675%, 63.3698%]}
             - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [99.8192%, 99.9512%, 100.0000%]}

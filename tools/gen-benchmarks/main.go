@@ -411,7 +411,6 @@ func updateLibraryVersions(doc *string, reportID string, versions map[string]str
 		for _, update := range []struct{ prefix, version string }{
 			{"| [go-zc310-ofd]", zc310},
 			{"| [go-xiaoqidun-ofdgo]", ofdgo},
-			{"| [rust-ofd-utility]", versions["github.com/ofd-utility/ofd-utility"]},
 			{"| [go-ofdrw-rs]", ofdrwRS},
 			{"| [java-ofdrw]", ofdrw},
 			{"| [rust-ofdmanager]", versions["github.com/feuvan/ofdmanager"]},

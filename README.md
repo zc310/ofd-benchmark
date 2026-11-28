@@ -10,7 +10,7 @@
 |-----------|------------------------------------------|----------------------------------------------------------------------------------------------|
 | OFD → PDF | [docs/ofd-to-pdf.md](docs/ofd-to-pdf.md) | 8 种转换器（Go×3 / Rust×2 / Python / Java / Node）的速度、文件大小、文本提取与数科版式还原度 |
 | PDF → OFD | [docs/pdf-to-ofd.md](docs/pdf-to-ofd.md) | 5 种转换器（zc310 / ofdgo / ofdrw / pdf2ofd / jsOFD）的速度、文件大小与回环还原度 |
-| OFD → PNG | [docs/ofd-to-png.md](docs/ofd-to-png.md) | 10 个原生 200 DPI 转换器的速度、体积与数科直接导出 PNG 的还原度，不使用 PDF 中转 |
+| OFD → PNG | [docs/ofd-to-png.md](docs/ofd-to-png.md) | 9 个原生 200 DPI 转换器的速度、体积与数科直接导出 PNG 的还原度，不使用 PDF 中转 |
 
 基准参考输出来自**数科版式阅读器**（`testdata`），保证同一组文档双向可测。测试用的 PDF/OFD 可在 [zc310/ofd-fixtures](https://github.com/zc310/ofd-fixtures) 下载。
 
@@ -126,7 +126,6 @@ ofd-benchmark/
 │   ├── ofd2png-benchmark   # OFD→PNG 原生 200 DPI 基准驱动
 │   ├── zc310-png          # zc310 原生 PNG 适配器
 │   ├── ofdgo-png          # ofdgo 原生 PNG 适配器
-│   ├── ofd-utility-cli    # 固定 revision 的 Rust ofd-cli
 │   ├── output/             # OFD→PDF 转换结果
 ├── cmd/
 │   ├── ofdgo-convert/
@@ -158,7 +157,6 @@ ofd-benchmark/
 │   ├── install-fonts.sh    # 测试前下载字体并安装到用户目录
 │   ├── compare_pdf.py      # OFD→PDF 与数科参考 PDF 像素对比
 │   ├── compare_png.py      # 原生 200 DPI PNG 与数科直接导出的 PNG 比较
-│   ├── ofd_utility_png.py  # ofd-utility CLI 页码/文件名适配
 │   ├── compare_text.py     # OFD→PDF 文本相似度对比
 │   ├── compare_pdf2ofd.py  # PDF→OFD 回环还原度/文本对比
 │   ├── benchmark_results.py # 对比脚本写入结果 YAML 的桥接

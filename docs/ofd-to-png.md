@@ -10,7 +10,6 @@
 |---|---|---|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | v0.2.3-0.20261124113956-09f1815cd2bb | `converter.Image`，PNG / 200 DPI / 白底 |
 | [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v0.0.0-20261124073143-9d9bd2ba2cde | `RenderToPNG`，200 DPI / 包含注释 |
-| [rust-ofd-utility](https://github.com/ofd-utility/ofd-utility) | d603791e933a81936b23c91dcab90fdc4c2c0edf | `ofd-cli render --dpi 200 --format png`（200 DPI） |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | v0.5.0 | 原生 `PagePNG(index, 200)`（200 DPI） |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 36e6877bf5d0b989cd824c3c74241533ae1f90ea | 原生 CPU 渲染，200 DPI |
 | [rust-sOFD](https://github.com/emfox/sOFD) | 65cff468ecc2af676180f540899fdf74da849c3a | 原生 CLI `convert --format png --dpi 200` |
@@ -19,9 +18,9 @@
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | af6d562a649df85487e91b88375894a6049ad4de | `rofd-render` Cairo 原生渲染，200 DPI / 白底 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 85b47e1c3c8c244236658ea3914e421bc2b25c66 | `OfdImageMaker` Skia 原生渲染，200 DPI / 白底 |
 
-选择键为 `zc310`、`ofdgo`、`ofd-utility`、`ofdrw-rs`、`ofdbox-folio`、`sofd`、`java`、`ofdmanager`、`linuxdeepin-rofd`、`sdhzth-ofdrwnet`，不指定时全部运行。
+选择键为 `zc310`、`ofdgo`、`ofdrw-rs`、`ofdbox-folio`、`sofd`、`java`、`ofdmanager`、`linuxdeepin-rofd`、`sdhzth-ofdrwnet`，不指定时全部运行。
 
-`ofd-utility` 的 Python 适配器仅传递固定参数并统一页码/文件名，不解码或重绘图片。`ofdmanager` 上游 CLI 一次只渲染一页，适配器按 OFD 中的页数循环调用，重复解析/字体加载计入耗时；多文档 OFD 会明确拒绝，不静默只测第一个文档。原生 Java `ImageMaker` 的构造参数是**像素/毫米，不是 DPI**。
+`ofdmanager` 上游 CLI 一次只渲染一页，适配器按 OFD 中的页数循环调用，重复解析/字体加载计入耗时；多文档 OFD 会明确拒绝，不静默只测第一个文档。原生 Java `ImageMaker` 的构造参数是**像素/毫米，不是 DPI**。
 
 sOFD 与现有 PDF 包装器保持一致：仅在返回码 1 且 stderr 完整匹配缺字警告时，保留完整 PNG 继续质量比较，让缺字反映在画质得分中；其他非零退出、缺页及损坏文件仍记失败。
 
@@ -40,7 +39,7 @@ Python `ofd2img 0.1.2` 与 Python easyofd 的图片接口均先转 PDF，再固�
 - **全页相似度**：`1 − 平均归一化 RGB 色差`。各页等权平均；全白页不抬高内容/F1 得分。丢失几乎全部前景、损坏 PNG、缺页或尺寸不符均记为 `FAILED`。
 - 单次转换默认限时 15 分钟，可通过 `BENCHMARK_CONVERTER_TIMEOUT=30m` 调整；超时终止整个进程组并清理部分输出。重跑时清除该转换器旧输出，质量得分重置，避免沿用旧结果。
 
-## 原生 PNG 结果（10 个转换器）
+## 原生 PNG 结果（9 个转换器）
 
 表格由 `docs/benchmark-results.yaml` 生成，勿直接编辑。`FAILED` 表示尚无本轮有效测量或转换/比较失败；首次正式结果由 CI 统一环境测量，本地验证不覆盖已有 PDF 报告的运行环境。
 
@@ -53,10 +52,6 @@ Python `ofd2img 0.1.2` 与 Python easyofd 的图片接口均先转 PDF，再固�
 ![OFD → PNG 各库总耗时及输出总大小](charts/ofd-to-png-combined.svg)
 
 每项仅在全部文件有有效结果时显示；缺失项标为“无完整结果”。大小按表格中的取整数值累加，MB 为 100 万字节。PNG 大小包含所有页面。文件较小不一定表示质量更好，请结合还原度等结果查看。
-
-耗时无完整结果：`rust-ofd-utility`（intro.ofd）。
-
-大小无完整结果：`rust-ofd-utility`（intro.ofd）。
 <!-- benchmark-charts:png:end -->
 
 ### 总耗时
@@ -67,11 +62,10 @@ Python `ofd2img 0.1.2` 与 Python easyofd 的图片接口均先转 PDF，再固�
 |---|---:|---:|---:|---:|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | 706ms | 11.70s | 3.38s | 0 |
 | [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 997ms | 17.01s | 3.00s | 0 |
-| [rust-ofd-utility](https://github.com/ofd-utility/ofd-utility) | 333ms | FAILED | **132ms** | 1 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 5.67s | 33.03s | 6.21s | 0 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 430ms | 6.58s | 1.15s | 0 |
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | 1.21s | 14.49s | 3.07s | 0 |
-| [rust-sOFD](https://github.com/emfox/sOFD) | **253ms** | **2.74s** | 587ms | 2 |
+| [rust-sOFD](https://github.com/emfox/sOFD) | **253ms** | **2.74s** | **587ms** | 3 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.44s | 18.41s | 5.99s | 0 |
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 823ms | 11.99s | 1.56s | 0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 2.90s | 11.57s | 3.07s | 0 |
@@ -87,11 +81,10 @@ CPU 总时间为进程用户态与内核态时间之和，累加所有线程及�
 |---|---:|---:|---:|---:|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | 753ms | 11.87s | 3.49s | 0 |
 | [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 1.09s | 20.55s | 4.90s | 0 |
-| [rust-ofd-utility](https://github.com/ofd-utility/ofd-utility) | 333ms | FAILED | **132ms** | 1 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 5.68s | 33.10s | 6.22s | 0 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 430ms | 6.63s | 1.20s | 0 |
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | 1.13s | 14.48s | 3.07s | 0 |
-| [rust-sOFD](https://github.com/emfox/sOFD) | **253ms** | **2.74s** | 587ms | 2 |
+| [rust-sOFD](https://github.com/emfox/sOFD) | **253ms** | **2.74s** | **587ms** | 3 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 6.18s | 26.04s | 10.70s | 0 |
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 823ms | 11.99s | 1.56s | 0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 1.47s | 12.54s | 3.29s | 0 |
@@ -107,8 +100,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 |---|---:|---:|---:|---:|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | 227.62MB | 224.80MB | 363.25MB | 0 |
 | [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 310.47MB | 267.79MB | 460.73MB | 0 |
-| [rust-ofd-utility](https://github.com/ofd-utility/ofd-utility) | 76.31MB | FAILED | **56.62MB** | 1 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | **70.67MB** | 216.28MB | 149.77MB | 1 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | **70.67MB** | 216.28MB | **149.77MB** | 2 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 116.60MB | 151.54MB | 218.25MB | 0 |
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | 223.40MB | 190.11MB | 205.08MB | 0 |
 | [rust-sOFD](https://github.com/emfox/sOFD) | 97.36MB | **106.44MB** | 159.90MB | 1 |
@@ -125,11 +117,10 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 |---|---:|---:|---:|---:|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | 141.18ms | 278.53ms | 1690.46ms | 0 |
 | [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 199.37ms | 405.06ms | 1501.36ms | 0 |
-| [rust-ofd-utility](https://github.com/ofd-utility/ofd-utility) | 66.58ms | FAILED | **66.09ms** | 1 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 1134.88ms | 786.45ms | 3104.37ms | 0 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 85.98ms | 156.70ms | 573.89ms | 0 |
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | 241.34ms | 345.04ms | 1533.50ms | 0 |
-| [rust-sOFD](https://github.com/emfox/sOFD) | **50.68ms** | **65.17ms** | 293.72ms | 2 |
+| [rust-sOFD](https://github.com/emfox/sOFD) | **50.68ms** | **65.17ms** | **293.72ms** | 3 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 487.38ms | 438.23ms | 2995.59ms | 0 |
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 164.69ms | 285.47ms | 781.90ms | 0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 580.97ms | 275.49ms | 1532.96ms | 0 |
@@ -143,9 +134,8 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 |---|---:|---:|---:|---:|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | 1.64MB | 39.37MB | 6.77MB | 0 |
 | [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 1.69MB | 50.81MB | 8.55MB | 0 |
-| [rust-ofd-utility](https://github.com/ofd-utility/ofd-utility) | 2.36MB | FAILED | **335.15KB** | 1 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 972.55KB | 40.02MB | 7.35MB | 0 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 1.41MB | 43.16MB | 3.92MB | 0 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 1.41MB | 43.16MB | **3.92MB** | 1 |
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | 1.85MB | 22.28MB | 7.33MB | 0 |
 | [rust-sOFD](https://github.com/emfox/sOFD) | 2.40MB | 42.10MB | 9.13MB | 0 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | **567.95KB** | 25.65MB | 6.99MB | 1 |
@@ -159,72 +149,68 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 
 <!-- benchmark-table:png-ssim:start -->
 
-| 转换器                                                         |      999.ofd |    intro.ofd |     zsbk.ofd | 胜出次数 |
-| -------------------------------------------------------------- | -----------: | -----------: | -----------: | -------: |
-| [go-zc310-ofd](https://github.com/zc310/ofd)                   |     96.3484% | **98.6019%** | **92.2669%** |        2 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)       |     96.2519% |     98.4969% |     91.6620% |        0 |
-| [rust-ofd-utility](https://github.com/ofd-utility/ofd-utility) |     96.6870% |       FAILED |       FAILED |        0 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)       |     96.8824% |     97.1827% |     89.5420% |        0 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)    |     96.7114% |     95.7257% |     84.3126% |        0 |
-| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)   |     96.8055% |     85.1589% |     90.9853% |        0 |
-| [rust-sOFD](https://github.com/emfox/sOFD)                     |     91.4255% |     94.7092% |     90.0743% |        0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw)                   |     95.3582% |     85.6372% |     91.0660% |        0 |
-| [rust-ofdmanager](https://github.com/feuvan/ofdmanager)        | **96.9060%** |       FAILED |     90.4407% |        1 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)   |     95.5446% |     85.3323% |     87.4886% |        0 |
+| 转换器                                                       |      999.ofd |    intro.ofd |     zsbk.ofd | 胜出次数 |
+| ------------------------------------------------------------ | -----------: | -----------: | -----------: | -------: |
+| [go-zc310-ofd](https://github.com/zc310/ofd)                 |     96.3484% | **98.6019%** | **92.2669%** |        2 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)     |     96.2519% |     98.4969% |     91.6620% |        0 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)     |     96.8824% |     97.1827% |     89.5420% |        0 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)  |     96.7114% |     95.7257% |     84.3126% |        0 |
+| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) |     96.8055% |     85.1589% |     90.9853% |        0 |
+| [rust-sOFD](https://github.com/emfox/sOFD)                   |     91.4255% |     94.7092% |     90.0743% |        0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw)                 |     95.3582% |     85.6372% |     91.0660% |        0 |
+| [rust-ofdmanager](https://github.com/feuvan/ofdmanager)      | **96.9060%** |       FAILED |     90.4407% |        1 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) |     95.5446% |     85.3323% |     87.4886% |        0 |
 <!-- benchmark-table:png-ssim:end -->
 
 ### 内容相似度
 
 <!-- benchmark-table:png-content-similarity:start -->
 
-| 转换器                                                         |      999.ofd |    intro.ofd |     zsbk.ofd | 胜出次数 |
-| -------------------------------------------------------------- | -----------: | -----------: | -----------: | -------: |
-| [go-zc310-ofd](https://github.com/zc310/ofd)                   |     66.4830% | **99.1257%** |     97.8587% |        1 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)       |     67.4442% |     99.0936% |     97.8820% |        0 |
-| [rust-ofd-utility](https://github.com/ofd-utility/ofd-utility) |     68.5766% |       FAILED |       FAILED |        0 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)       |     69.6528% |     98.3647% |     97.7372% |        0 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)    |     68.8659% |     95.0080% |     95.5662% |        0 |
-| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)   | **70.2348%** |     94.7796% |     97.8967% |        1 |
-| [rust-sOFD](https://github.com/emfox/sOFD)                     |     26.7512% |     96.0890% |     97.4508% |        0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw)                   |     58.5568% |     94.5649% | **97.9273%** |        1 |
-| [rust-ofdmanager](https://github.com/feuvan/ofdmanager)        |     69.7961% |       FAILED |     97.8081% |        0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)   |     61.9366% |     94.1656% |     97.1414% |        0 |
+| 转换器                                                       |      999.ofd |    intro.ofd |     zsbk.ofd | 胜出次数 |
+| ------------------------------------------------------------ | -----------: | -----------: | -----------: | -------: |
+| [go-zc310-ofd](https://github.com/zc310/ofd)                 |     66.4830% | **99.1257%** |     97.8587% |        1 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)     |     67.4442% |     99.0936% |     97.8820% |        0 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)     |     69.6528% |     98.3647% |     97.7372% |        0 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)  |     68.8659% |     95.0080% |     95.5662% |        0 |
+| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | **70.2348%** |     94.7796% |     97.8967% |        1 |
+| [rust-sOFD](https://github.com/emfox/sOFD)                   |     26.7512% |     96.0890% |     97.4508% |        0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw)                 |     58.5568% |     94.5649% | **97.9273%** |        1 |
+| [rust-ofdmanager](https://github.com/feuvan/ofdmanager)      |     69.7961% |       FAILED |     97.8081% |        0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) |     61.9366% |     94.1656% |     97.1414% |        0 |
 <!-- benchmark-table:png-content-similarity:end -->
 
 ### 前景 F1
 
 <!-- benchmark-table:png-foreground-f1:start -->
 
-| 转换器                                                         |       999.ofd |    intro.ofd |      zsbk.ofd | 胜出次数 |
-| -------------------------------------------------------------- | ------------: | -----------: | ------------: | -------: |
-| [go-zc310-ofd](https://github.com/zc310/ofd)                   | **100.0000%** |     99.9950% | **100.0000%** |        2 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)       | **100.0000%** | **99.9970%** | **100.0000%** |        1 |
-| [rust-ofd-utility](https://github.com/ofd-utility/ofd-utility) |      99.2002% |       FAILED |        FAILED |        0 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)       |      99.9964% |     99.6204% | **100.0000%** |        0 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)    |      99.0750% |     99.6675% |      63.3698% |        0 |
-| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)   |      99.8192% |     99.9512% | **100.0000%** |        0 |
-| [rust-sOFD](https://github.com/emfox/sOFD)                     |      95.9189% |     99.7055% |      99.9942% |        0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw)                   |      99.7257% |     99.9699% | **100.0000%** |        0 |
-| [rust-ofdmanager](https://github.com/feuvan/ofdmanager)        | **100.0000%** |       FAILED | **100.0000%** |        0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)   |      99.8126% |     99.8825% | **100.0000%** |        0 |
+| 转换器                                                       |       999.ofd |    intro.ofd |      zsbk.ofd | 胜出次数 |
+| ------------------------------------------------------------ | ------------: | -----------: | ------------: | -------: |
+| [go-zc310-ofd](https://github.com/zc310/ofd)                 | **100.0000%** |     99.9950% | **100.0000%** |        2 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)     | **100.0000%** | **99.9970%** | **100.0000%** |        1 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)     |      99.9964% |     99.6204% | **100.0000%** |        0 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)  |      99.0750% |     99.6675% |      63.3698% |        0 |
+| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) |      99.8192% |     99.9512% | **100.0000%** |        0 |
+| [rust-sOFD](https://github.com/emfox/sOFD)                   |      95.9189% |     99.7055% |      99.9942% |        0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw)                 |      99.7257% |     99.9699% | **100.0000%** |        0 |
+| [rust-ofdmanager](https://github.com/feuvan/ofdmanager)      | **100.0000%** |       FAILED | **100.0000%** |        0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) |      99.8126% |     99.8825% | **100.0000%** |        0 |
 <!-- benchmark-table:png-foreground-f1:end -->
 
 ### 全页相似度
 
 <!-- benchmark-table:png-pixel-similarity:start -->
 
-| 转换器                                                         |      999.ofd |    intro.ofd |     zsbk.ofd | 胜出次数 |
-| -------------------------------------------------------------- | -----------: | -----------: | -----------: | -------: |
-| [go-zc310-ofd](https://github.com/zc310/ofd)                   |     98.8192% | **99.7057%** |     98.2069% |        1 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)       |     98.8028% |     99.6932% |     98.2267% |        0 |
-| [rust-ofd-utility](https://github.com/ofd-utility/ofd-utility) |     98.8639% |       FAILED |       FAILED |        0 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)       |     98.9199% |     99.3554% |     98.1046% |        0 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)    |     98.8786% |     97.1462% |     96.2988% |        0 |
-| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)   | **98.9322%** |     95.6102% |     98.2384% |        1 |
-| [rust-sOFD](https://github.com/emfox/sOFD)                     |     97.4386% |     96.9713% |     97.8652% |        0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw)                   |     98.5471% |     95.7350% | **98.2651%** |        1 |
-| [rust-ofdmanager](https://github.com/feuvan/ofdmanager)        |     98.9278% |       FAILED |     98.1643% |        0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)   |     98.6483% |     95.5819% |     97.6073% |        0 |
+| 转换器                                                       |      999.ofd |    intro.ofd |     zsbk.ofd | 胜出次数 |
+| ------------------------------------------------------------ | -----------: | -----------: | -----------: | -------: |
+| [go-zc310-ofd](https://github.com/zc310/ofd)                 |     98.8192% | **99.7057%** |     98.2069% |        1 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)     |     98.8028% |     99.6932% |     98.2267% |        0 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)     |     98.9199% |     99.3554% |     98.1046% |        0 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)  |     98.8786% |     97.1462% |     96.2988% |        0 |
+| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | **98.9322%** |     95.6102% |     98.2384% |        1 |
+| [rust-sOFD](https://github.com/emfox/sOFD)                   |     97.4386% |     96.9713% |     97.8652% |        0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw)                 |     98.5471% |     95.7350% | **98.2651%** |        1 |
+| [rust-ofdmanager](https://github.com/feuvan/ofdmanager)      |     98.9278% |       FAILED |     98.1643% |        0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) |     98.6483% |     95.5819% |     97.6073% |        0 |
 <!-- benchmark-table:png-pixel-similarity:end -->
 
 ## 运行
@@ -249,17 +235,13 @@ CP=$(find java/lib -name '*.jar' ! -name 'jaxen.jar' ! -name 'pdfbox-sandbox.jar
 javac -cp "$CP" java/Ofd2Png.java
 
 # Rust 1.93+；固定源码 revision，使用上游 Cargo.lock。
-cargo install --git https://github.com/ofd-utility/ofd-utility \
-  --rev d603791e933a81936b23c91dcab90fdc4c2c0edf \
-  --locked --bin ofd-cli --root /tmp/ofd-utility-install ofd-cli
-cp /tmp/ofd-utility-install/bin/ofd-cli bin/ofd-utility-cli
 cargo install --git https://github.com/feuvan/ofdmanager \
   --rev a9b1d29ef90141a369ad47cc32fd6c62dd8b8450 \
   --locked --bin ofd-cli --root /tmp/ofdmanager-install ofd-cli
 cp /tmp/ofdmanager-install/bin/ofd-cli bin/ofdmanager-cli
 # sOFD CLI、ofdrw-rs 原生库按 README 的现有构建说明准备。
 
-# 全部 10 个原生转换器，固定 200 DPI。
+# 全部 9 个原生转换器，固定 200 DPI。
 for name in 999 intro zsbk; do
   ./bin/ofd2png-benchmark "testdata/ofdrw/$name.ofd"
 done
@@ -268,8 +250,6 @@ GOWORK=off go run ./tools/gen-benchmarks
 GOWORK=off go run ./tools/gen-benchmarks -check
 
 # 单独选择转换器；质量比较选择键使用完整输出名称。
-./bin/ofd2png-benchmark testdata/ofdrw/999.ofd ofd-utility
-python3 tools/compare_png.py 999 --converters rust-ofd-utility
 ./bin/ofd2png-benchmark testdata/ofdrw/999.ofd sdhzth-ofdrwnet
 python3 tools/compare_png.py 999 --converters dotnet-sdhzth-ofdrwnet
 ```
