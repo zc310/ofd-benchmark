@@ -8,38 +8,38 @@
 <text x="240" y="95" font-size="15" font-weight="700">总耗时（秒）</text>
 <text x="655" y="95" font-size="15" font-weight="700">输出总大小（MB）</text>
 <text x="28" y="133" font-size="15">go-zc310-ofd</text>
-<rect x="240" y="115" width="1.28" height="24" rx="4" fill="#2563eb"/>
-<text x="249.28" y="133" font-size="14" font-weight="700">1.633</text>
-<rect x="655" y="115" width="51.97" height="24" rx="4" fill="#2563eb"/>
-<text x="714.97" y="133" font-size="14" font-weight="700">9.766</text>
+<rect x="240" y="115" width="1.13" height="24" rx="4" fill="#2563eb"/>
+<text x="249.13" y="133" font-size="14" font-weight="700">1.014</text>
+<rect x="655" y="115" width="50.00" height="24" rx="4" fill="#2563eb"/>
+<text x="713.00" y="133" font-size="14" font-weight="700">9.396</text>
 <text x="28" y="187" font-size="15">go-xiaoqidun-ofdgo</text>
-<rect x="240" y="169" width="2.53" height="24" rx="4" fill="#0f766e"/>
-<text x="250.53" y="187" font-size="14" font-weight="700">3.236</text>
+<rect x="240" y="169" width="2.40" height="24" rx="4" fill="#0f766e"/>
+<text x="250.40" y="187" font-size="14" font-weight="700">2.154</text>
 <rect x="655" y="169" width="50.61" height="24" rx="4" fill="#0f766e"/>
 <text x="713.61" y="187" font-size="14" font-weight="700">9.510</text>
 <text x="28" y="241" font-size="15">rust-ofdbox-folio</text>
-<rect x="240" y="223" width="6.30" height="24" rx="4" fill="#7e22ce"/>
-<text x="254.30" y="241" font-size="14" font-weight="700">8.058</text>
+<rect x="240" y="223" width="6.64" height="24" rx="4" fill="#7e22ce"/>
+<text x="254.64" y="241" font-size="14" font-weight="700">5.957</text>
 <rect x="655" y="223" width="237.62" height="24" rx="4" fill="#7e22ce"/>
 <text x="900.62" y="241" font-size="14" font-weight="700">44.653</text>
-<text x="28" y="295" font-size="15">java-ofdrw</text>
-<rect x="240" y="277" width="12.51" height="24" rx="4" fill="#4d7c0f"/>
-<text x="260.51" y="295" font-size="14" font-weight="700">16.000</text>
-<rect x="655" y="277" width="121.63" height="24" rx="4" fill="#4d7c0f"/>
-<text x="784.63" y="295" font-size="14" font-weight="700">22.857</text>
-<text x="28" y="349" font-size="15">node-ofd-to-pdf</text>
-<rect x="240" y="331" width="12.64" height="24" rx="4" fill="#0369a1"/>
-<text x="260.64" y="349" font-size="14" font-weight="700">16.178</text>
-<rect x="655" y="331" width="59.07" height="24" rx="4" fill="#0369a1"/>
-<text x="722.07" y="349" font-size="14" font-weight="700">11.100</text>
+<text x="28" y="295" font-size="15">node-ofd-to-pdf</text>
+<rect x="240" y="277" width="13.77" height="24" rx="4" fill="#0369a1"/>
+<text x="261.77" y="295" font-size="14" font-weight="700">12.355</text>
+<rect x="655" y="277" width="59.07" height="24" rx="4" fill="#0369a1"/>
+<text x="722.07" y="295" font-size="14" font-weight="700">11.100</text>
+<text x="28" y="349" font-size="15">java-ofdrw</text>
+<rect x="240" y="331" width="15.50" height="24" rx="4" fill="#4d7c0f"/>
+<text x="263.50" y="349" font-size="14" font-weight="700">13.910</text>
+<rect x="655" y="331" width="121.63" height="24" rx="4" fill="#4d7c0f"/>
+<text x="784.63" y="349" font-size="14" font-weight="700">22.857</text>
 <text x="28" y="403" font-size="15">python-easyofd</text>
-<rect x="240" y="385" width="21.88" height="24" rx="4" fill="#be185d"/>
-<text x="269.88" y="403" font-size="14" font-weight="700">27.990</text>
+<rect x="240" y="385" width="20.33" height="24" rx="4" fill="#be185d"/>
+<text x="268.33" y="403" font-size="14" font-weight="700">18.240</text>
 <rect x="655" y="385" width="280.00" height="24" rx="4" fill="#be185d"/>
 <text x="943.00" y="403" font-size="14" font-weight="700">52.617</text>
 <text x="28" y="457" font-size="15">go-ofdrw-rs</text>
 <rect x="240" y="439" width="280.00" height="24" rx="4" fill="#c2410c"/>
-<text x="528.00" y="457" font-size="14" font-weight="700">358.242</text>
+<text x="528.00" y="457" font-size="14" font-weight="700">251.234</text>
 <rect x="655" y="439" width="207.04" height="24" rx="4" fill="#c2410c"/>
 <text x="870.04" y="457" font-size="14" font-weight="700">38.907</text>
 </g>
