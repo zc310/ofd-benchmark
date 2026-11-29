@@ -1,12 +1,12 @@
 module github.com/zc310/ofd-benchmark
 
-go 1.27.0
+go 1.27.2
 
 require (
 	github.com/lihongjie0209/ofdrw-rs/bindings/go v0.5.0
 	github.com/mattn/go-runewidth v0.0.31
 	github.com/xiaoqidun/ofdgo v0.0.0-20261124073143-9d9bd2ba2cde
-	github.com/zc310/ofd v0.2.2
+	github.com/zc310/ofd v0.2.3
 	go.yaml.in/yaml/v4 v4.0.0
 )
 
@@ -34,21 +34,19 @@ require (
 	github.com/kovidgoyal/go-parallel v1.1.1 // indirect
 	github.com/kovidgoyal/go-shm v1.0.0 // indirect
 	github.com/kovidgoyal/imaging v1.9.0 // indirect
-	github.com/pdfcpu/pdfcpu v0.16.4 // indirect
 	github.com/rwcarlsen/goexif v0.0.0-20190401172101-9e8deecbddbd // indirect
-	github.com/srwiley/rasterx v0.0.0-20220730225603-2ab79fcdd4ef // indirect
+	github.com/srwiley/rasterx v0.0.0-20261128054241-78f2104be592 // indirect
 	github.com/srwiley/scanx v0.0.0-20190309010443-e94503791388 // indirect
 	github.com/tdewolff/canvas v0.0.0-20261118111642-891200a8cf2b // indirect
 	github.com/tdewolff/font v0.0.0-20261010204837-88a7f6b56918 // indirect
 	github.com/tdewolff/minify/v2 v2.25.0 // indirect
 	github.com/tdewolff/parse/v2 v2.25.0 // indirect
+	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/woozymasta/png v1.2.0 // indirect
-	github.com/xdg-go/stringprep v1.0.4 // indirect
 	github.com/xiaoqidun/j2kgo v1.0.7 // indirect
 	github.com/xiaoqidun/jbig2 v1.1.13 // indirect
 	github.com/xiaoqidun/pdfgo v0.0.0-20261124061921-cf8ac7f49ff3 // indirect
 	github.com/yuin/goldmark v1.8.7 // indirect
-	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/crypto v0.59.0 // indirect
 	golang.org/x/image v0.48.0 // indirect
 	golang.org/x/net v0.63.0 // indirect
