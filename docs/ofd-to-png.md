@@ -18,8 +18,9 @@
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | af6d562a649df85487e91b88375894a6049ad4de | `rofd-render` Cairo 原生渲染，200 DPI / 白底 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 85b47e1c3c8c244236658ea3914e421bc2b25c66 | `OfdImageMaker` Skia 原生渲染，200 DPI / 白底 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36 | `ofd-core::render_page_png`，200 DPI |
+| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | 0.3.1 | 原生 Canvas CLI `--format png --dpi 200` |
 
-选择键为 `zc310`、`ofdgo`、`ofdrw-rs`、`ofdbox-folio`、`sofd`、`java`、`ofdmanager`、`linuxdeepin-rofd`、`sdhzth-ofdrwnet`、`vofdreader`，不指定时全部运行。
+选择键为 `zc310`、`ofdgo`、`ofdrw-rs`、`ofdbox-folio`、`sofd`、`java`、`ofdmanager`、`linuxdeepin-rofd`、`sdhzth-ofdrwnet`、`vofdreader`、`ofdrw-viewer`，不指定时全部运行。
 
 `ofdmanager` 上游 CLI 一次只渲染一页，适配器按 OFD 中的页数循环调用，重复解析/字体加载计入耗时；多文档 OFD 会明确拒绝，不静默只测第一个文档。原生 Java `ImageMaker` 的构造参数是**像素/毫米，不是 DPI**。
 
@@ -40,7 +41,7 @@ Python `ofd2img 0.1.2` 与 Python easyofd 的图片接口均先转 PDF，再固�
 - **全页相似度**：`1 − 平均归一化 RGB 色差`。各页等权平均；全白页不抬高内容/F1 得分。丢失几乎全部前景、损坏 PNG、缺页或尺寸不符均记为 `FAILED`。
 - 单次转换默认限时 15 分钟，可通过 `BENCHMARK_CONVERTER_TIMEOUT=30m` 调整；超时终止整个进程组并清理部分输出。重跑时清除该转换器旧输出，质量得分重置，避免沿用旧结果。
 
-## 原生 PNG 结果（10 个转换器）
+## 原生 PNG 结果（11 个转换器）
 
 表格由 `docs/benchmark-results.yaml` 生成，勿直接编辑。`FAILED` 表示尚无本轮有效测量或转换/比较失败；首次正式结果由 CI 统一环境测量，本地验证不覆盖已有 PDF 报告的运行环境。
 
@@ -53,6 +54,10 @@ Python `ofd2img 0.1.2` 与 Python easyofd 的图片接口均先转 PDF，再固�
 ![OFD → PNG 各库总耗时及输出总大小](charts/ofd-to-png-combined.svg)
 
 每项仅在全部文件有有效结果时显示；缺失项标为“无完整结果”。大小按表格中的取整数值累加，MB 为 100 万字节。PNG 大小包含所有页面。文件较小不一定表示质量更好，请结合还原度等结果查看。
+
+耗时无完整结果：`node-ofdrw-viewer`（999.ofd、intro.ofd、zsbk.ofd）。
+
+大小无完整结果：`node-ofdrw-viewer`（999.ofd、intro.ofd、zsbk.ofd）。
 <!-- benchmark-charts:png:end -->
 
 ### 总耗时
@@ -71,6 +76,7 @@ Python `ofd2img 0.1.2` 与 Python easyofd 的图片接口均先转 PDF，再固�
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 728ms | 9.52s | 1.25s | 0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 3.02s | 7.56s | 2.39s | 0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **180ms** | 3.83s | 583ms | 1 |
+| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | FAILED | FAILED | FAILED | 0 |
 <!-- benchmark-table:png-speed:end -->
 
 ### CPU 总时间
@@ -91,6 +97,7 @@ CPU 总时间为进程用户态与内核态时间之和，累加所有线程及�
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 727ms | 9.51s | 1.25s | 0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 905ms | 8.20s | 2.55s | 0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **179ms** | 3.83s | 582ms | 1 |
+| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | FAILED | FAILED | FAILED | 0 |
 <!-- benchmark-table:png-cpu:end -->
 
 ### 进程树内存峰值
@@ -111,6 +118,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 163.35MB | 198.20MB | 300.56MB | 0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 108.21MB | 210.63MB | 239.69MB | 0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **39.35MB** | **69.84MB** | **88.53MB** | 3 |
+| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | FAILED | FAILED | FAILED | 0 |
 <!-- benchmark-table:png-memory:end -->
 
 ### 平均每页耗时
@@ -129,6 +137,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 145.60ms | 226.59ms | 623.73ms | 0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 604.35ms | 180.12ms | 1197.08ms | 0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **35.94ms** | 91.08ms | 291.27ms | 1 |
+| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | FAILED | FAILED | FAILED | 0 |
 <!-- benchmark-table:png-ms-per-page:end -->
 
 ### PNG 总大小
@@ -147,6 +156,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 2.39MB | 31.92MB | 8.95MB | 0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 1.47MB | **19.18MB** | 6.95MB | 1 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | 3.79MB | 61.93MB | 11.31MB | 0 |
+| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | FAILED | FAILED | FAILED | 0 |
 <!-- benchmark-table:png-size:end -->
 
 ### SSIM 结构相似度
@@ -167,6 +177,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager)            | **96.9060%** |       FAILED |     90.4407% |        1 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       |     95.5446% |     85.3323% |     87.4886% |        0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |     96.8837% |     97.6939% |     90.4022% |        0 |
+| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)         |       FAILED |       FAILED |       FAILED |        0 |
 <!-- benchmark-table:png-ssim:end -->
 
 ### 内容相似度
@@ -185,6 +196,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager)            |     69.7961% |       FAILED |     97.8081% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       |     61.9366% |     94.1656% |     97.1414% |        0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |     69.5759% |     98.5850% |     97.7854% |        0 |
+| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)         |       FAILED |       FAILED |       FAILED |        0 |
 <!-- benchmark-table:png-content-similarity:end -->
 
 ### 前景 F1
@@ -203,6 +215,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager)            | **100.0000%** |       FAILED | **100.0000%** |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       |      99.8126% |     99.8825% | **100.0000%** |        0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **100.0000%** |     99.9907% | **100.0000%** |        0 |
+| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)         |        FAILED |       FAILED |        FAILED |        0 |
 <!-- benchmark-table:png-foreground-f1:end -->
 
 ### 全页相似度
@@ -221,6 +234,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager)            |     98.9278% |       FAILED |     98.1643% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       |     98.6483% |     95.5819% |     97.6073% |        0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |     98.9189% |     99.4738% |     98.1451% |        0 |
+| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)         |       FAILED |       FAILED |       FAILED |        0 |
 <!-- benchmark-table:png-pixel-similarity:end -->
 
 ## 运行
@@ -232,6 +246,8 @@ GOWORK=off go build -o bin/ofd2png-benchmark ./cmd/ofd2png-benchmark
 GOWORK=off go build -o bin/zc310-png ./cmd/zc310-png
 GOWORK=off go build -o bin/ofdgo-png ./cmd/ofdgo-png
 GOWORK=off go build -o bin/ofdrw-rs-png ./cmd/ofdrw-rs-png
+# Node.js 22+；按锁文件安装 ofdrw-viewer CLI。
+npm --prefix node ci
 # .NET 10；固定 ofdrwnet 源码版本。
 git clone https://github.com/sdhzth/ofdrwnet.git ofdrwnet
 git -C ofdrwnet checkout 85b47e1c3c8c244236658ea3914e421bc2b25c66
@@ -256,7 +272,7 @@ cargo install --git https://github.com/feuvan/ofdmanager \
 cp /tmp/ofdmanager-install/bin/ofd-cli bin/ofdmanager-cli
 # sOFD CLI、ofdrw-rs 原生库按 README 的现有构建说明准备。
 
-# 全部 10 个原生转换器，固定 200 DPI。
+# 全部 11 个原生转换器，固定 200 DPI。
 for name in 999 intro zsbk; do
   ./bin/ofd2png-benchmark "testdata/ofdrw/$name.ofd"
 done
@@ -269,6 +285,8 @@ GOWORK=off go run ./tools/gen-benchmarks -check
 python3 tools/compare_png.py 999 --converters dotnet-sdhzth-ofdrwnet
 ./bin/ofd2png-benchmark testdata/ofdrw/999.ofd vofdreader
 python3 tools/compare_png.py 999 --converters rust-btstream-vofdreader
+./bin/ofd2png-benchmark testdata/ofdrw/999.ofd ofdrw-viewer
+python3 tools/compare_png.py 999 --converters node-ofdrw-viewer
 ```
 
 输出保存为 `/tmp/ofd-benchmark/output_png/<name>_<converter>/page_<页码>.png`。仅查看质量、不修改结果 YAML 可加 `--no-write`。

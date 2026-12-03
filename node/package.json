@@ -12,6 +12,7 @@
   "dependencies": {
     "@hufe921/jsofd": "^1.0.1",
     "@miconvert/ofd-to-pdf": "^0.2.3",
+    "@ofdrw/ofdrw-viewer-cli": "0.3.1",
     "pdfjs-dist": "^6.3.289"
   }
 }

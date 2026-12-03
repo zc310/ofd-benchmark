@@ -16,7 +16,7 @@ DPI = 200
 CONVERTERS = ('go-zc310', 'go-ofdgo', 'go-ofdrw-rs', 'rust-ofdbox-folio',
               'rust-sofd', 'java-ofdrw', 'rust-ofdmanager',
               'rust-linuxdeepin-rofd', 'dotnet-sdhzth-ofdrwnet',
-              'rust-btstream-vofdreader')
+              'rust-btstream-vofdreader', 'node-ofdrw-viewer')
 
 
 def page_files(directory, prefix):
