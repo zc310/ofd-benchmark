@@ -1,12 +1,12 @@
 module github.com/zc310/ofd-benchmark
 
-go 1.27.2
+go 1.27.3
 
 require (
 	github.com/lihongjie0209/ofdrw-rs/bindings/go v0.5.0
 	github.com/mattn/go-runewidth v0.0.31
-	github.com/xiaoqidun/ofdgo v0.0.0-20261124073143-9d9bd2ba2cde
-	github.com/zc310/ofd v0.2.3
+	github.com/xiaoqidun/ofdgo v1.0.2
+	github.com/zc310/ofd v0.2.4
 	go.yaml.in/yaml/v4 v4.0.0
 )
 
@@ -25,7 +25,7 @@ require (
 	github.com/ebitengine/purego v0.11.3 // indirect
 	github.com/emmansun/gmsm v0.45.4 // indirect
 	github.com/go-fonts/latin-modern v0.3.3 // indirect
-	github.com/go-text/typesetting v0.3.5 // indirect
+	github.com/go-text/typesetting v0.3.6-0.20261130183003-cf5d8b724510 // indirect
 	github.com/goccy/go-json v0.12.0 // indirect
 	github.com/golang/freetype v0.0.0-20170609003504-e2365dfdc4a0 // indirect
 	github.com/h2non/filetype v1.1.3 // indirect
@@ -45,7 +45,7 @@ require (
 	github.com/woozymasta/png v1.2.0 // indirect
 	github.com/xiaoqidun/j2kgo v1.0.7 // indirect
 	github.com/xiaoqidun/jbig2 v1.1.13 // indirect
-	github.com/xiaoqidun/pdfgo v0.0.0-20261124061921-cf8ac7f49ff3 // indirect
+	github.com/xiaoqidun/pdfgo v1.0.1 // indirect
 	github.com/yuin/goldmark v1.8.7 // indirect
 	golang.org/x/crypto v0.59.0 // indirect
 	golang.org/x/image v0.48.0 // indirect
