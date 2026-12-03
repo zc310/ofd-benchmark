@@ -6,7 +6,7 @@ benchmark_versions:
     github.com/lihongjie0209/ofdrw-rs/bindings/go: v0.5.0
     github.com/ofdbox/ofdbox-folio: 36e6877bf5d0b989cd824c3c74241533ae1f90ea
     github.com/emfox/sOFD: 65cff468ecc2af676180f540899fdf74da849c3a
-    github.com/sdhzth/ofdrwnet: 85b47e1c3c8c244236658ea3914e421bc2b25c66
+    github.com/sdhzth/ofdrwnet: 4b1a2b8751141bde714f5e99efd01a32365606aa
     github.com/btstream/vofdreader: 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
     github.com/feuvan/ofdmanager: a9b1d29ef90141a369ad47cc32fd6c62dd8b8450
     org.ofdrw:ofdrw-converter: 2.5.3
@@ -31,7 +31,7 @@ reports:
             - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [247ms, 2.72s, 585ms]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [2.20s, 10.58s, 3.03s]}
             - {label: '[rust-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [822ms, 11.10s, 1.56s]}
-            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [2.64s, 10.88s, 2.94s]}
+            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [808ms, 8.04s, 2.16s]}
             - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [212ms, 4.96s, 756ms]}
             - {label: '[node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)', values: [FAILED, FAILED, FAILED]}
         - id: png-cpu
@@ -47,7 +47,7 @@ reports:
             - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [247ms, 2.72s, 585ms]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [5.82s, 16.57s, 7.09s]}
             - {label: '[rust-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [822ms, 11.10s, 1.56s]}
-            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [1.36s, 11.78s, 3.15s]}
+            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [920ms, 8.74s, 2.30s]}
             - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [211ms, 4.96s, 755ms]}
             - {label: '[node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)', values: [FAILED, FAILED, FAILED]}
         - id: png-memory
@@ -63,7 +63,7 @@ reports:
             - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [97.26MB, 104.09MB, 160.08MB]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [394.63MB, 567.29MB, 472.73MB]}
             - {label: '[rust-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [163.31MB, 198.22MB, 300.42MB]}
-            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [108.91MB, 211.63MB, 239.83MB]}
+            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [120.68MB, 226.94MB, 255.07MB]}
             - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [38.92MB, 86.23MB, 87.59MB]}
             - {label: '[node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)', values: [FAILED, FAILED, FAILED]}
         - id: png-ms-per-page
@@ -79,7 +79,7 @@ reports:
             - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [49.46ms, 64.86ms, 292.39ms]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [440.59ms, 251.80ms, 1516.41ms]}
             - {label: '[rust-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [164.32ms, 264.37ms, 781.47ms]}
-            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [528.62ms, 258.98ms, 1469.30ms]}
+            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [161.67ms, 191.35ms, 1078.30ms]}
             - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [42.31ms, 118.08ms, 377.75ms]}
             - {label: '[node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)', values: [FAILED, FAILED, FAILED]}
         - id: png-size
@@ -143,7 +143,7 @@ reports:
             - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [26.7512%, 96.0890%, 97.4508%]}
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [58.5568%, 93.9562%, 97.8780%]}
             - {label: '[rust-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [69.7961%, FAILED, 97.8081%]}
-            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [61.9366%, 94.1656%, 97.1414%]}
+            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [61.9363%, 94.1656%, 97.1414%]}
             - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [69.5759%, 98.5850%, 97.7854%]}
             - {label: '[node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)', values: [FAILED, FAILED, FAILED]}
         - id: png-foreground-f1

@@ -16,7 +16,7 @@
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.5.3 | 原生 AWT `ImageMaker(reader, 200.0 / 25.4)`（200 DPI） |
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | a9b1d29ef90141a369ad47cc32fd6c62dd8b8450 | 原生 CLI `render --dpi 200 --page n`（200 DPI） |
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | af6d562a649df85487e91b88375894a6049ad4de | `rofd-render` Cairo 原生渲染，200 DPI / 白底 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 85b47e1c3c8c244236658ea3914e421bc2b25c66 | `OfdImageMaker` Skia 原生渲染，200 DPI / 白底 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 4b1a2b8751141bde714f5e99efd01a32365606aa | `OfdImageMaker` Skia 原生渲染，200 DPI / 白底 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36 | `ofd-core::render_page_png`，200 DPI |
 | [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | 0.3.1 | 原生 Canvas CLI `--format png --dpi 200` |
 
@@ -74,7 +74,7 @@ Python `ofd2img 0.1.2` 与 Python easyofd 的图片接口均先转 PDF，再固�
 | [rust-sOFD](https://github.com/emfox/sOFD) | 247ms | **2.72s** | **585ms** | 2 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.20s | 10.58s | 3.03s | 0 |
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 822ms | 11.10s | 1.56s | 0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 2.64s | 10.88s | 2.94s | 0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 808ms | 8.04s | 2.16s | 0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **212ms** | 4.96s | 756ms | 1 |
 | [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | FAILED | FAILED | FAILED | 0 |
 <!-- benchmark-table:png-speed:end -->
@@ -95,7 +95,7 @@ CPU 总时间为进程用户态与内核态时间之和，累加所有线程及�
 | [rust-sOFD](https://github.com/emfox/sOFD) | 247ms | **2.72s** | **585ms** | 2 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 5.82s | 16.57s | 7.09s | 0 |
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 822ms | 11.10s | 1.56s | 0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 1.36s | 11.78s | 3.15s | 0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 920ms | 8.74s | 2.30s | 0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **211ms** | 4.96s | 755ms | 1 |
 | [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | FAILED | FAILED | FAILED | 0 |
 <!-- benchmark-table:png-cpu:end -->
@@ -116,7 +116,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [rust-sOFD](https://github.com/emfox/sOFD) | 97.26MB | 104.09MB | 160.08MB | 0 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 394.63MB | 567.29MB | 472.73MB | 0 |
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 163.31MB | 198.22MB | 300.42MB | 0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 108.91MB | 211.63MB | 239.83MB | 0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 120.68MB | 226.94MB | 255.07MB | 0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **38.92MB** | **86.23MB** | **87.59MB** | 3 |
 | [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | FAILED | FAILED | FAILED | 0 |
 <!-- benchmark-table:png-memory:end -->
@@ -135,7 +135,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [rust-sOFD](https://github.com/emfox/sOFD) | 49.46ms | **64.86ms** | **292.39ms** | 2 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 440.59ms | 251.80ms | 1516.41ms | 0 |
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 164.32ms | 264.37ms | 781.47ms | 0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 528.62ms | 258.98ms | 1469.30ms | 0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 161.67ms | 191.35ms | 1078.30ms | 0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **42.31ms** | 118.08ms | 377.75ms | 1 |
 | [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | FAILED | FAILED | FAILED | 0 |
 <!-- benchmark-table:png-ms-per-page:end -->
@@ -194,7 +194,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [rust-sOFD](https://github.com/emfox/sOFD)                         |     26.7512% |     96.0890% |     97.4508% |        0 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw)                       |     58.5568% |     93.9562% |     97.8780% |        0 |
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager)            |     69.7961% |       FAILED |     97.8081% |        0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       |     61.9366% |     94.1656% |     97.1414% |        0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       |     61.9363% |     94.1656% |     97.1414% |        0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |     69.5759% |     98.5850% |     97.7854% |        0 |
 | [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)         |       FAILED |       FAILED |       FAILED |        0 |
 <!-- benchmark-table:png-content-similarity:end -->
@@ -250,7 +250,7 @@ GOWORK=off go build -o bin/ofdrw-rs-png ./cmd/ofdrw-rs-png
 npm --prefix node ci
 # .NET 10；固定 ofdrwnet 源码版本。
 git clone https://github.com/sdhzth/ofdrwnet.git ofdrwnet
-git -C ofdrwnet checkout 85b47e1c3c8c244236658ea3914e421bc2b25c66
+git -C ofdrwnet checkout 4b1a2b8751141bde714f5e99efd01a32365606aa
 dotnet publish dotnet/sdhzth-ofdrwnet-png/OfdrwNetPng.csproj -c Release -o bin/sdhzth-ofdrwnet-png
 # Rust；固定 vofdreader 源码版本。
 git clone https://github.com/btstream/vofdreader.git vofdreader

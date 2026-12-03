@@ -99,7 +99,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: sdhzth/ofdrwnet
-          ref: 85b47e1c3c8c244236658ea3914e421bc2b25c66
+          ref: 4b1a2b8751141bde714f5e99efd01a32365606aa
           path: ofdrwnet
 
       - name: Checkout btstream/vofdreader
