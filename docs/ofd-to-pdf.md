@@ -9,7 +9,7 @@
 | 库 | 版本 | OFD→PDF | 备注 |
 |---|---|:---:|---|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | v0.2.4 | ✅ | 已测试 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.0.3-0.20261203033956-a3673b40cece | ✅ | 已测试 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.1.0 | ✅ | 已测试 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | v0.5.0 | ✅ | Go bindings + Linux 原生库，已测试 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | `36e6877` | ✅ | 通过 fontconfig 动态定位字体，已接入测试 |
 | [python-easyofd](https://pypi.org/project/easyofd/) | 20260427 | ⚠️ | 部分文件失败 |
@@ -21,7 +21,7 @@
 <!-- benchmark-environment:start -->
 
 - 系统：Ubuntu 24.04.5 LTS (x86_64)
-- CPU：Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz（4 逻辑核心）
+- CPU：AMD EPYC 9V45 96-Core Processor（4 逻辑核心）
 - 内存：15.6 GiB
 <!-- benchmark-environment:end -->
 - 系统已安装 `apt-get install fonts-wqy-zenhei fonts-noto-cjk`
@@ -61,13 +61,13 @@
 
 | 转换器 | hello.ofd | ano.ofd | intro.ofd | 1000-pages.ofd | 999.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | **70ms** | **139ms** | **382ms** | **178ms** | **172ms** | **217ms** | 6 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 740ms | 458ms | 515ms | 225ms | 747ms | 713ms | 0 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 118ms | 714ms | 3.70s | 345.21s | 603ms | 733ms | 0 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 149ms | 177ms | 567ms | 6.53s | 416ms | 350ms | 0 |
-| [python-easyofd](https://pypi.org/project/easyofd/) | 2.10s | 1.40s | 13.47s | 2.20s | 1.34s | 7.44s | 0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 1.72s | 1.98s | 3.81s | 3.91s | 3.37s | 2.77s | 0 |
-| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 319ms | 819ms | 2.04s | 12.98s | 600ms | 1.28s | 0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | 57ms | **104ms** | **254ms** | **110ms** | **128ms** | **153ms** | 5 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 141ms | 353ms | 305ms | 129ms | 604ms | 466ms | 0 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | **20ms** | 690ms | 2.65s | 226.07s | 497ms | 537ms | 1 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 91ms | 120ms | 370ms | 4.48s | 283ms | 244ms | 0 |
+| [python-easyofd](https://pypi.org/project/easyofd/) | 1.04s | 890ms | 7.67s | 1.43s | 856ms | 4.66s | 0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 1.12s | 1.42s | 2.65s | 2.76s | 2.58s | 1.83s | 0 |
+| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 197ms | 503ms | 1.27s | 7.29s | 374ms | 775ms | 0 |
 <!-- benchmark-table:ofd-speed:end -->
 
 ### CPU 总时间
@@ -78,13 +78,13 @@ CPU 总时间为进程用户态与内核态时间之和，累加所有线程及�
 
 | 转换器 | hello.ofd | ano.ofd | intro.ofd | 1000-pages.ofd | 999.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | 78ms | **154ms** | **446ms** | **216ms** | **186ms** | **243ms** | 5 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 213ms | 608ms | 1.70s | 736ms | 1.78s | 868ms | 0 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | **20ms** | 713ms | 3.71s | 345.03s | 600ms | 733ms | 1 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 144ms | 177ms | 566ms | 6.52s | 416ms | 350ms | 0 |
-| [python-easyofd](https://pypi.org/project/easyofd/) | 1.25s | 1.40s | 13.47s | 2.20s | 1.34s | 7.44s | 0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.97s | 5.27s | 10.29s | 11.88s | 7.29s | 7.90s | 0 |
-| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 536ms | 1.73s | 3.39s | 18.76s | 1.19s | 2.34s | 0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | 62ms | **112ms** | **298ms** | **129ms** | **136ms** | **171ms** | 5 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 137ms | 458ms | 969ms | 399ms | 1.12s | 577ms | 0 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | **17ms** | 689ms | 2.65s | 225.83s | 492ms | 536ms | 1 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 91ms | 120ms | 370ms | 4.48s | 283ms | 244ms | 0 |
+| [python-easyofd](https://pypi.org/project/easyofd/) | 798ms | 890ms | 7.67s | 1.43s | 855ms | 4.65s | 0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.00s | 3.54s | 6.82s | 8.19s | 5.01s | 4.78s | 0 |
+| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 334ms | 1.06s | 2.27s | 10.99s | 767ms | 1.45s | 0 |
 <!-- benchmark-table:ofd-cpu:end -->
 
 ### 进程树内存峰值
@@ -95,13 +95,13 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 
 | 转换器 | hello.ofd | ano.ofd | intro.ofd | 1000-pages.ofd | 999.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | 58.62MB | 102.32MB | 133.39MB | **31.77MB** | 133.97MB | 124.59MB | 1 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 138.57MB | 318.55MB | 146.37MB | 51.22MB | 829.72MB | 320.27MB | 0 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | **23.70MB** | 57.71MB | 91.58MB | 208.72MB | **61.81MB** | 124.73MB | 2 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 36.14MB | **38.88MB** | **61.13MB** | 241.51MB | 68.73MB | **45.16MB** | 3 |
-| [python-easyofd](https://pypi.org/project/easyofd/) | 227.72MB | 232.40MB | 372.68MB | 233.01MB | 228.54MB | 371.89MB | 0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 349.38MB | 592.99MB | 709.19MB | 491.28MB | 983.70MB | 749.48MB | 0 |
-| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 100.68MB | 148.07MB | 266.91MB | 1048.76MB | 130.71MB | 185.83MB | 0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | 60.93MB | 100.01MB | 128.85MB | **32.24MB** | 130.94MB | 123.63MB | 1 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 133.46MB | 316.25MB | 153.56MB | 51.77MB | 797.23MB | 281.29MB | 0 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | **15.53MB** | 56.34MB | 82.95MB | 206.86MB | **56.86MB** | 124.04MB | 2 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 35.60MB | **32.18MB** | **65.95MB** | 231.78MB | 68.66MB | **46.03MB** | 3 |
+| [python-easyofd](https://pypi.org/project/easyofd/) | 227.50MB | 231.80MB | 373.26MB | 232.98MB | 228.68MB | 371.92MB | 0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 330.01MB | 631.70MB | 637.04MB | 573.13MB | 991.44MB | 759.79MB | 0 |
+| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 94.86MB | 147.30MB | 266.49MB | 1065.87MB | 134.23MB | 188.83MB | 0 |
 <!-- benchmark-table:ofd-memory:end -->
 
 > - `python-easyofd`: `pip install easyofd`，仅使用 easyofd，不再回退到 ofd2img
@@ -118,12 +118,12 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | 转换器 | hello.ofd | ano.ofd | intro.ofd | 1000-pages.ofd | 999.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | 10.01KB | 90.14KB | 7.49MB | **285.67KB** | 111.30KB | 1.44MB | 1 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 4.89KB | 57.27KB | 7.56MB | 296.14KB | **63.28KB** | 1.53MB | 1 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 4.89KB | 57.40KB | 7.56MB | 296.21KB | **63.29KB** | 1.53MB | 1 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 5.41KB | 682.85KB | 9.54MB | 25.81MB | 208.70KB | 2.66MB | 0 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 81.64KB | 258.43KB | 9.03MB | 32.78MB | 602.89KB | 1.90MB | 0 |
 | [python-easyofd](https://pypi.org/project/easyofd/) | 23.58KB | **36.06KB** | 38.22MB | 714.14KB | 73.14KB | 13.55MB | 1 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 11.31MB | 18.93MB | 10.61MB | 2.00MB | 28.96MB | 21.44MB | 0 |
-| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | **1.64KB** | 196.52KB | **1.08MB** | 9.18MB | 82.92KB | **559.27KB** | 3 |
+| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | **1.64KB** | 196.51KB | **1.08MB** | 9.18MB | 82.92KB | **559.27KB** | 3 |
 <!-- benchmark-table:ofd-pdf-size:end -->
 
 ### 提取文本字符数

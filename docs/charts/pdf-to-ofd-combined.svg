@@ -8,28 +8,28 @@
 <text x="240" y="95" font-size="15" font-weight="700">总耗时（秒）</text>
 <text x="655" y="95" font-size="15" font-weight="700">输出总大小（MB）</text>
 <text x="28" y="133" font-size="15">go-zc310-ofd</text>
-<rect x="240" y="115" width="9.38" height="24" rx="4" fill="#2563eb"/>
-<text x="257.38" y="133" font-size="14" font-weight="700">4.236</text>
+<rect x="240" y="115" width="9.47" height="24" rx="4" fill="#2563eb"/>
+<text x="257.47" y="133" font-size="14" font-weight="700">2.661</text>
 <rect x="655" y="115" width="43.89" height="24" rx="4" fill="#2563eb"/>
 <text x="706.89" y="133" font-size="14" font-weight="700">21.300</text>
 <text x="28" y="187" font-size="15">node-jsofd</text>
-<rect x="240" y="169" width="72.79" height="24" rx="4" fill="#be185d"/>
-<text x="320.79" y="187" font-size="14" font-weight="700">32.866</text>
+<rect x="240" y="169" width="93.86" height="24" rx="4" fill="#be185d"/>
+<text x="341.86" y="187" font-size="14" font-weight="700">26.382</text>
 <rect x="655" y="169" width="239.98" height="24" rx="4" fill="#be185d"/>
 <text x="902.98" y="187" font-size="14" font-weight="700">116.473</text>
 <text x="28" y="241" font-size="15">go-xiaoqidun-ofdgo</text>
-<rect x="240" y="223" width="114.58" height="24" rx="4" fill="#0f766e"/>
-<text x="362.58" y="241" font-size="14" font-weight="700">51.735</text>
+<rect x="240" y="223" width="112.34" height="24" rx="4" fill="#0f766e"/>
+<text x="360.34" y="241" font-size="14" font-weight="700">31.577</text>
 <rect x="655" y="223" width="165.29" height="24" rx="4" fill="#0f766e"/>
 <text x="828.29" y="241" font-size="14" font-weight="700">80.222</text>
 <text x="28" y="295" font-size="15">python-pdf2ofd</text>
-<rect x="240" y="277" width="233.44" height="24" rx="4" fill="#7e22ce"/>
-<text x="481.44" y="295" font-size="14" font-weight="700">105.407</text>
+<rect x="240" y="277" width="221.91" height="24" rx="4" fill="#7e22ce"/>
+<text x="469.91" y="295" font-size="14" font-weight="700">62.378</text>
 <rect x="655" y="277" width="280.00" height="24" rx="4" fill="#7e22ce"/>
 <text x="943.00" y="295" font-size="14" font-weight="700">135.898</text>
 <text x="28" y="349" font-size="15">java-ofdrw</text>
 <rect x="240" y="331" width="280.00" height="24" rx="4" fill="#c2410c"/>
-<text x="528.00" y="349" font-size="14" font-weight="700">126.430</text>
+<text x="528.00" y="349" font-size="14" font-weight="700">78.706</text>
 <rect x="655" y="331" width="185.71" height="24" rx="4" fill="#c2410c"/>
 <text x="848.71" y="349" font-size="14" font-weight="700">90.134</text>
 </g>
