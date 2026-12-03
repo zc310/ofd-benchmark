@@ -10,8 +10,8 @@
 
 | 库 | 版本 | 说明 |
 |---|---|---|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | v0.2.3 | 基于 pdfcpu 的 PDF→OFD 导入器（路径/文本/图片/注解/渐变/图案/网格/大纲/元数据），文本保留为可提取 TextObject |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v0.0.0-20261124073143-9d9bd2ba2cde | 使用 ConvertPDF + pdfgo，支持路径/文本/图片/注解 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | v0.2.4-0.20261129090835-7f05cd03354a | 基于 pdfcpu 的 PDF→OFD 导入器（路径/文本/图片/注解/渐变/图案/网格/大纲/元数据），文本保留为可提取 TextObject |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.0.3-0.20261130102629-3a3d7472341c | 使用 ConvertPDF + pdfgo，支持路径/文本/图片/注解 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.5.2 | 使用 ofdrw-converter PDFConverter，文本转为矢量轮廓 |
 | [python-pdf2ofd](https://github.com/wanglrebe/pdf2ofd) | 0.1.0 | 基于 PyMuPDF 渲染，文本栅格化 |
 | [node-jsofd](https://github.com/Hufe921/jsOFD) | 1.0.1 | 使用 pdfToOfd + pdfjs-dist 重放绘制指令流（路径/文本/图片），不转换注解/渐变/图案/Type3/剪裁 |
@@ -39,8 +39,8 @@
 <!-- benchmark-environment:start -->
 
 - 系统：Ubuntu 24.04.5 LTS (x86_64)
-- CPU：AMD EPYC 9V45 96-Core Processor（4 逻辑核心）
-- 内存：15.6 GiB
+- CPU：Intel(R) Xeon(R) 6975P-C（4 逻辑核心）
+- 内存：15.3 GiB
 <!-- benchmark-environment:end -->
 - 系统已安装 `apt-get install fonts-wqy-zenhei fonts-noto-cjk`
 - 测试前运行 `bash tools/install-fonts.sh`，下载 `doc-foundertype.zip`、`doc-zhongyi-etc.zip`、`latin-fonts.zip` 并安装到用户目录 `~/.local/share/fonts/hanzi-fonts/`，随后刷新字体缓存。字体下载链接与依赖安装命令见 [README：快速开始](../README.md#快速开始)；GitHub Actions 已加入此准备步骤。
@@ -62,11 +62,11 @@
 
 | 转换器 | hello.pdf | ano.pdf | 999.pdf | intro.pdf | zsbk.pdf | 1000-pages.pdf | GBT_33190-2016.pdf | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| go-zc310-ofd | **18ms** | **61ms** | **128ms** | **328ms** | **593ms** | **693ms** | **1.18s** | 7 |
-| go-xiaoqidun-ofdgo | 73ms | 7.33s | 280ms | 405ms | 1.46s | 5.38s | 1.85s | 0 |
-| java-ofdrw | 966ms | 1.66s | 1.82s | 7.27s | 4.28s | 4.86s | 66.92s | 0 |
-| python-pdf2ofd | 120ms | 790ms | 501ms | 2.17s | 898ms | 45.65s | 15.90s | 0 |
-| node-jsofd | 255ms | 466ms | 3.28s | 9.28s | 4.84s | 2.85s | 7.48s | 0 |
+| go-zc310-ofd | **15ms** | **62ms** | **115ms** | **356ms** | **642ms** | **777ms** | **1.29s** | 7 |
+| go-xiaoqidun-ofdgo | 72ms | 8.09s | 331ms | 498ms | 1.80s | 5.76s | 1.92s | 0 |
+| java-ofdrw | 842ms | 1.53s | 1.67s | 7.62s | 4.64s | 4.60s | 81.11s | 0 |
+| python-pdf2ofd | 120ms | 856ms | 547ms | 2.56s | 975ms | 54.82s | 19.15s | 0 |
+| node-jsofd | 228ms | 455ms | 3.29s | 9.68s | 5.01s | 2.57s | 7.66s | 0 |
 <!-- benchmark-table:pdf-speed:end -->
 
 ### CPU 总时间
@@ -77,11 +77,11 @@ CPU 总时间为进程用户态与内核态时间之和，累加所有线程及�
 
 | 转换器 | hello.pdf | ano.pdf | 999.pdf | intro.pdf | zsbk.pdf | 1000-pages.pdf | GBT_33190-2016.pdf | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| go-zc310-ofd | **23ms** | **74ms** | **148ms** | **354ms** | **630ms** | **839ms** | **1.32s** | 7 |
-| go-xiaoqidun-ofdgo | 87ms | 7.52s | 485ms | 1.05s | 1.82s | 10.42s | 4.74s | 0 |
-| java-ofdrw | 2.43s | 5.00s | 5.34s | 13.96s | 9.03s | 13.05s | 82.99s | 0 |
-| python-pdf2ofd | 120ms | 789ms | 501ms | 2.17s | 897ms | 45.64s | 15.90s | 0 |
-| node-jsofd | 317ms | 803ms | 665ms | 5.17s | 4.60s | 4.50s | 8.38s | 0 |
+| go-zc310-ofd | **20ms** | **76ms** | **137ms** | **384ms** | **673ms** | **949ms** | **1.48s** | 7 |
+| go-xiaoqidun-ofdgo | 87ms | 8.34s | 593ms | 1.26s | 2.27s | 11.65s | 5.12s | 0 |
+| java-ofdrw | 2.26s | 4.78s | 5.07s | 14.63s | 9.63s | 12.79s | 99.24s | 0 |
+| python-pdf2ofd | 120ms | 856ms | 547ms | 2.56s | 974ms | 54.81s | 19.15s | 0 |
+| node-jsofd | 291ms | 792ms | 716ms | 5.84s | 5.15s | 4.18s | 8.75s | 0 |
 <!-- benchmark-table:pdf-cpu:end -->
 
 ### 进程树内存峰值
@@ -92,11 +92,11 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 
 | 转换器 | hello.pdf | ano.pdf | 999.pdf | intro.pdf | zsbk.pdf | 1000-pages.pdf | GBT_33190-2016.pdf | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| go-zc310-ofd | **33.03MB** | **51.27MB** | 97.26MB | **114.20MB** | 255.19MB | 186.49MB | **142.11MB** | 4 |
-| go-xiaoqidun-ofdgo | 56.64MB | 237.03MB | 190.36MB | 143.11MB | 305.77MB | 1778.42MB | 383.51MB | 0 |
-| java-ofdrw | 192.67MB | 460.63MB | 474.59MB | 529.29MB | 624.09MB | 922.61MB | 1694.16MB | 0 |
-| python-pdf2ofd | 69.08MB | 99.27MB | **82.00MB** | 171.46MB | **148.05MB** | **94.86MB** | 233.27MB | 3 |
-| node-jsofd | 143.92MB | 215.45MB | 180.47MB | 555.07MB | 456.43MB | 651.89MB | 1040.78MB | 0 |
+| go-zc310-ofd | **34.60MB** | **51.97MB** | 101.90MB | **114.84MB** | 256.49MB | 190.09MB | **148.60MB** | 4 |
+| go-xiaoqidun-ofdgo | 57.05MB | 235.99MB | 203.60MB | 156.33MB | 307.21MB | 1713.53MB | 365.73MB | 0 |
+| java-ofdrw | 206.46MB | 461.38MB | 516.64MB | 613.52MB | 711.53MB | 782.85MB | 1703.37MB | 0 |
+| python-pdf2ofd | 69.12MB | 99.30MB | **81.90MB** | 170.86MB | **148.79MB** | **94.88MB** | 233.24MB | 3 |
+| node-jsofd | 144.24MB | 211.98MB | 184.30MB | 547.56MB | 468.40MB | 651.01MB | 1054.37MB | 0 |
 <!-- benchmark-table:pdf-memory:end -->
 
 ## OFD 文件大小
@@ -106,7 +106,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | 转换器 | hello.pdf | ano.pdf | 999.pdf | intro.pdf | zsbk.pdf | 1000-pages.pdf | GBT_33190-2016.pdf | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | go-zc310-ofd | **1.68K** | 406.36K | **62.24K** | **7.33M** | **1.60M** | 4.83M | **7.07M** | 5 |
-| go-xiaoqidun-ofdgo | 5.62K | **393.52K** | 107.44K | 8.80M | 2.68M | 58.63M | 12.99M | 1 |
+| go-xiaoqidun-ofdgo | 5.62K | **296.47K** | 68.53K | 7.82M | 1.89M | 58.55M | 11.58M | 1 |
 | java-ofdrw | 5.55K | 601.33K | 817.57K | 34.24M | 20.45M | **3.48M** | 30.54M | 1 |
 | python-pdf2ofd | 4.64K | 1.26M | 733.68K | 8.92M | 1.64M | 86.51M | 36.83M | 0 |
 | node-jsofd | 2.95K | 2.18M | 590.22K | 34.76M | 12.87M | 31.75M | 34.32M | 0 |
@@ -121,7 +121,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | 转换器 | hello.pdf | ano.pdf | 999.pdf | intro.pdf | zsbk.pdf | 1000-pages.pdf | GBT_33190-2016.pdf |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | go-zc310-ofd | **0.48** | 0.45 | **0.78** | **1.09** | **1.02** | 2.54 | **1.46** |
-| go-xiaoqidun-ofdgo | 1.60 | **0.44** | 1.34 | 1.31 | 1.71 | 30.87 | 2.69 |
+| go-xiaoqidun-ofdgo | 1.60 | **0.33** | 0.86 | 1.17 | 1.20 | 30.83 | 2.39 |
 | java-ofdrw | 1.58 | 0.67 | 10.23 | 5.10 | 13.00 | **1.83** | 6.32 |
 | python-pdf2ofd | 1.32 | 1.43 | 9.18 | 1.33 | 1.04 | 45.55 | 7.62 |
 | node-jsofd | 0.84 | 2.47 | 7.38 | 5.18 | 8.18 | 16.72 | 7.10 |
