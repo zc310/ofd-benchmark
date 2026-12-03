@@ -25,7 +25,7 @@ func main() {
 	}
 	defer outputFile.Close()
 
-	if _, err := ofdgo.ConvertPDF(context.Background(), input, outputFile, ofdgo.PDFImportOptions{}); err != nil {
+	if _, err := ofdgo.Convert(context.Background(), input, outputFile, ofdgo.ConvertOptions{Input: "pdf", Format: "ofd"}); err != nil {
 		log.Fatal(err)
 	}
 }
