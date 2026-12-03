@@ -5,7 +5,7 @@ go 1.27.3
 require (
 	github.com/lihongjie0209/ofdrw-rs/bindings/go v0.5.0
 	github.com/mattn/go-runewidth v0.0.31
-	github.com/xiaoqidun/ofdgo v1.0.2
+	github.com/xiaoqidun/ofdgo v1.0.3-0.20261203021516-996803b09213
 	github.com/zc310/ofd v0.2.4
 	go.yaml.in/yaml/v4 v4.0.0
 )
@@ -17,6 +17,7 @@ require (
 	github.com/BurntSushi/xgb v0.0.0-20210121224620-deaf085860bc // indirect
 	github.com/BurntSushi/xgbutil v0.0.0-20190907113008-ad855c713046 // indirect
 	github.com/ByteArena/poly2tri-go v0.0.0-20170716161910-d102ad91854f // indirect
+	github.com/SeriousBug/webp-go-pure v1.2.0 // indirect
 	github.com/andybalholm/brotli v1.3.0 // indirect
 	github.com/benoitkugler/textlayout v0.3.2 // indirect
 	github.com/benoitkugler/textprocessing v0.0.6 // indirect
@@ -45,7 +46,9 @@ require (
 	github.com/woozymasta/png v1.2.0 // indirect
 	github.com/xiaoqidun/j2kgo v1.0.7 // indirect
 	github.com/xiaoqidun/jbig2 v1.1.13 // indirect
+	github.com/xiaoqidun/jxrgo v1.0.0 // indirect
 	github.com/xiaoqidun/pdfgo v1.0.1 // indirect
+	github.com/xiaoqidun/xpsgo v1.0.0 // indirect
 	github.com/yuin/goldmark v1.8.7 // indirect
 	golang.org/x/crypto v0.59.0 // indirect
 	golang.org/x/image v0.48.0 // indirect
