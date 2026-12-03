@@ -25,9 +25,9 @@ jobs:
       ofdgo: ${{ steps.versions.outputs.ofdgo }}
       ofdrw: ${{ steps.versions.outputs.ofdrw }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version: stable
           check-latest: true
@@ -87,58 +87,58 @@ jobs:
     env:
       BENCHMARK_OUTPUT_DIR: /tmp/ofd-benchmark
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "10.0.x"
 
       - name: Checkout sdhzth/ofdrwnet
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: sdhzth/ofdrwnet
           ref: 85b47e1c3c8c244236658ea3914e421bc2b25c66
           path: ofdrwnet
 
       - name: Checkout btstream/vofdreader
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: btstream/vofdreader
           ref: 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
           path: vofdreader
 
       - name: Checkout OFD fixtures
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: zc310/ofd-fixtures
           path: fixtures
 
       - name: Checkout zc310/ofd converter
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: zc310/ofd
           path: zc-ofd
           ref: ${{ needs.check.outputs.zc310_ref }}
 
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version: stable
           check-latest: true
           cache: true
           cache-dependency-path: go.mod
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
 
@@ -260,7 +260,7 @@ jobs:
         run: python tools/compare_png.py
 
       - name: Upload native PNG benchmark outputs
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ofd-to-png-200dpi
           path: ${{ env.BENCHMARK_OUTPUT_DIR }}/output_png/
@@ -327,7 +327,7 @@ jobs:
 
       - name: Upload benchmark release assets
         if: startsWith(github.ref, 'refs/tags/')
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: benchmark-release
           path: ${{ runner.temp }}/benchmark-release/
@@ -340,11 +340,11 @@ jobs:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: benchmark-release
           path: ${{ runner.temp }}/benchmark-release
