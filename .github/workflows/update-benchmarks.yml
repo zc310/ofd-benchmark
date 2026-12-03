@@ -29,7 +29,8 @@ jobs:
 
       - uses: actions/setup-go@v6
         with:
-          go-version-file: go.mod
+          go-version: stable
+          check-latest: true
           cache: true
           cache-dependency-path: go.mod
 
@@ -123,7 +124,8 @@ jobs:
 
       - uses: actions/setup-go@v6
         with:
-          go-version-file: go.mod
+          go-version: stable
+          check-latest: true
           cache: true
           cache-dependency-path: go.mod
 
