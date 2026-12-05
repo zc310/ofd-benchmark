@@ -8,9 +8,9 @@
 
 | 方向      | 文档                                     | 对比内容                                                                                     |
 |-----------|------------------------------------------|----------------------------------------------------------------------------------------------|
-| OFD → PDF | [docs/ofd-to-pdf.md](docs/ofd-to-pdf.md) | 8 种转换器（Go×3 / Rust×2 / Python / Java / Node）的速度、文件大小、文本提取与数科版式还原度 |
+| OFD → PDF | [docs/ofd-to-pdf.md](docs/ofd-to-pdf.md) | 6 种转换器（Go×2 / Rust / Python / Java / Node）的速度、文件大小、文本提取与数科版式还原度 |
 | PDF → OFD | [docs/pdf-to-ofd.md](docs/pdf-to-ofd.md) | 5 种转换器（zc310 / ofdgo / ofdrw / pdf2ofd / jsOFD）的速度、文件大小与回环还原度 |
-| OFD → PNG | [docs/ofd-to-png.md](docs/ofd-to-png.md) | 10 个原生 200 DPI 转换器的速度、体积与数科直接导出 PNG 的还原度，不使用 PDF 中转 |
+| OFD → PNG | [docs/ofd-to-png.md](docs/ofd-to-png.md) | 11 个原生 200 DPI 转换器的速度、体积与数科直接导出 PNG 的还原度，不使用 PDF 中转 |
 
 基准参考输出来自**数科版式阅读器**（`testdata`），保证同一组文档双向可测。测试用的 PDF/OFD 可在 [zc310/ofd-fixtures](https://github.com/zc310/ofd-fixtures) 下载。
 
@@ -31,7 +31,6 @@ bash tools/install-fonts.sh
 
 ```bash
 # OFD → PDF 基准（详见 docs/ofd-to-pdf.md）
-GOWORK=off go build -o bin/ofdrw-rs-convert ./cmd/ofdrw-rs-convert
 GOWORK=off cargo build --release --locked --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir rust/target
 cp rust/target/release/ofdbox-folio-convert bin/ofdbox-folio-convert
 cargo install sofd-cli --git https://github.com/emfox/sOFD --rev 65cff468ecc2af676180f540899fdf74da849c3a --locked --bin sofd --root /tmp/sofd-install
@@ -49,7 +48,7 @@ cd ../ofd-benchmark && go build -o bin/pdf2ofd-benchmark ./cmd/pdf2ofd-benchmark
 
 OFD→PNG 独立评测见 [运行说明](docs/ofd-to-png.md#运行)，输出到 `/tmp/ofd-benchmark/output_png/`。当前参考图为 `testdata/suwell/{999,intro,zsbk}/` 下数科直接导出的 200 DPI PNG，逐页比较，`intro` 第 14～19 页正常参与；参考图通过 `ofd-fixtures` 同步，不提交到本仓库。
 
-`ofdrw-rs` 使用 Go bindings v0.5.0 和同版本 Linux x64 原生库。首次运行前下载原生库：
+`ofdrw-rs` 仅参与 OFD→PNG 评测，使用 Go bindings v0.5.0 和同版本 Linux x64 原生库。首次运行 PNG 评测前下载原生库：
 
 ```bash
 curl -fL -o /tmp/ofdrw-native.zip https://github.com/lihongjie0209/ofdrw-rs/releases/download/v0.5.0/ofdrw-native-linux-x64-v0.5.0.zip
@@ -89,7 +88,7 @@ GOWORK=off go run ./tools/gen-benchmarks -check  # 校验文档是否最新
 
 报告中的说明文字不由生成器管理；带 `benchmark-table` 和 `benchmark-charts` 标记的表格及图表，以及 `docs/charts/` 下的图表，由 YAML 生成，勿直接编辑。
 
-基准驱动会将转换耗时、输出大小和大小比写回 YAML；对比脚本会补充像素相似度、文本提取和文本相似度。GitHub Actions 每周检查 `zc310/ofd`、`xiaoqidun/ofdgo` 的最新提交及 Maven Central 上 `org.ofdrw:ofdrw-converter` 的最新发布版，`ofdrw-rs` 当前固定使用 v0.5.0；只有受跟踪版本变化时才运行完整基准并提交更新，也可在 Actions 页面手动触发（手动运行不要求有更新）。Workflow 会下载匹配的 Linux x64 原生库。本轮测试的库版本和 runner 的 OS、CPU 型号/逻辑核心数、内存均记入 YAML 并显示在报告中；Go 模块升级只在 workflow runner 临时生效，不会提交 `go.mod` 变更。完整运行会拉取 `zc310/ofd-fixtures` 样例，并在开始时使用 `-reset` 将待测单元重置为 `FAILED`，避免失败或缺失结果沿用旧数据。
+基准驱动会将转换耗时、输出大小和大小比写回 YAML；对比脚本会补充像素相似度、文本提取和文本相似度。GitHub Actions 每周检查 `zc310/ofd`、`xiaoqidun/ofdgo` 的最新提交及 Maven Central 上 `org.ofdrw:ofdrw-converter` 的最新发布版，PNG 评测中的 `ofdrw-rs` 当前固定使用 v0.5.0；只有受跟踪版本变化时才运行完整基准并提交更新，也可在 Actions 页面手动触发（手动运行不要求有更新）。Workflow 会为 PNG 评测下载匹配的 Linux x64 原生库。本轮测试的库版本和 runner 的 OS、CPU 型号/逻辑核心数、内存均记入 YAML 并显示在报告中；Go 模块升级只在 workflow runner 临时生效，不会提交 `go.mod` 变更。完整运行会拉取 `zc310/ofd-fixtures` 样例，并在开始时使用 `-reset` 将待测单元重置为 `FAILED`，避免失败或缺失结果沿用旧数据。
 
 ## 标签发布评测产物
 
@@ -118,7 +117,7 @@ ofd-benchmark/
 ├── bin/
 │   ├── ofd-benchmark       # OFD→PDF 基准测试主程序
 │   ├── ofdgo-convert       # Go xiaoqidun/ofdgo OFD→PDF 转换器
-│   ├── ofdrw-rs-convert    # ofdrw-rs Go binding OFD→PDF 转换器
+│   ├── ofdrw-rs-png        # ofdrw-rs Go binding OFD→PNG 转换器
 │   ├── ofdgo-pdf2ofd       # Go xiaoqidun/ofdgo PDF→OFD 转换器
 │   ├── zc310-convert       # Go zc310/ofd OFD→PDF 转换器
 │   ├── ofd-converter       # Go zc310/ofd 通用转换器（PDF→OFD、OFD→PDF/TXT）
@@ -129,7 +128,7 @@ ofd-benchmark/
 │   ├── output/             # OFD→PDF 转换结果
 ├── cmd/
 │   ├── ofdgo-convert/
-│   ├── ofdrw-rs-convert/
+│   ├── ofdrw-rs-png/
 │   ├── ofdgo-pdf2ofd/
 │   ├── ofd2png-benchmark/
 │   ├── zc310-png/

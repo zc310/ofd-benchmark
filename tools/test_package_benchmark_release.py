@@ -77,7 +77,6 @@ class ReleaseTests(unittest.TestCase):
             'zc310': 'https://github.com/zc310/ofd',
             'ofdgo': 'https://github.com/xiaoqidun/ofdgo',
             'ofdrw-java': 'https://github.com/ofdrw/ofdrw',
-            'ofdrw-rs': 'https://github.com/lihongjie0209/ofdrw-rs',
             'ofdbox-folio': 'https://github.com/ofdbox/ofdbox-folio',
             'easyofd-python': 'https://pypi.org/project/easyofd/',
             'ofd-to-pdf-node': 'https://www.npmjs.com/package/@miconvert/ofd-to-pdf',

@@ -8,7 +8,6 @@ import subprocess
 OFD_CONVERTER_ROWS = {
     "go-zc310": "go-zc310-ofd",
     "go-ofdgo": "go-xiaoqidun-ofdgo",
-    "go-ofdrw-rs": "go-ofdrw-rs",
     "rust-ofdbox-folio": "rust-ofdbox-folio",
     "python-easyofd": "python-easyofd",
     "java-ofdrw": "java-ofdrw",

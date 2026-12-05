@@ -12,7 +12,7 @@ cd /home/go/workspace/ofd-benchmark
 export GOWORK=off  # 上级存在 go.work 时需关闭 workspace，否则报 not one of the workspace modules
 go build -o bin/ofd-benchmark .
 go build -o bin/ofdgo-convert ./cmd/ofdgo-convert
-go build -o bin/ofdrw-rs-convert ./cmd/ofdrw-rs-convert
+go build -o bin/ofdrw-rs-png ./cmd/ofdrw-rs-png
 go build -o bin/zc310-convert ./cmd/zc310-convert
 go build -o bin/ofdgo-pdf2ofd ./cmd/ofdgo-pdf2ofd
 go build -o bin/pdf2ofd-benchmark ./cmd/pdf2ofd-benchmark
@@ -21,7 +21,7 @@ go build -o bin/pdf2ofd-benchmark ./cmd/pdf2ofd-benchmark
 cd /home/go/workspace/ofd
 go build -o ../ofd-benchmark/bin/ofd-converter ./cmd/ofd-converter
 
-# ofdrw-rs Go bindings 运行还需匹配版本的 Linux x64 原生库
+# ofdrw-rs 仅参与 PNG 评测，Go bindings 运行还需匹配版本的 Linux x64 原生库
 curl -fL -o /tmp/ofdrw-native.zip https://github.com/lihongjie0209/ofdrw-rs/releases/download/v0.5.0/ofdrw-native-linux-x64-v0.5.0.zip
 unzip -o /tmp/ofdrw-native.zip -d /tmp/ofdrw-native
 mkdir -p bin/ofdrw-rs
@@ -224,6 +224,7 @@ GOWORK=off go run ./tools/gen-libraries -check   # 校验 md 与数据源一致�
 
 ## 注意事项
 
+- `go-ofdrw-rs` 仅参与原生 200 DPI PNG 评测，已移出 OFD→PDF 评测、PDF 结果表与 Release PDF/OFD 打包；保留 Go bindings 依赖及 PNG 所需原生库。
 - `easyofd-rust` 已移出全部评测、CI 构建及结果表；仅在库汇总表保留介绍，与仍参与 OFD→PDF 评测的 Python easyofd 无关。
 - `python-ofdreader` 已移出基准配置与结果表，也不再作为 easyofd 的回退；旧独立脚本仅保留供参考
 - `python-easyofd` 对部分文件（hello、1000-pages）会 crash（list index out of range）
