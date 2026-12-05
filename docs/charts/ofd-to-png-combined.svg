@@ -8,57 +8,59 @@
 <text x="240" y="95" font-size="15" font-weight="700">总耗时（秒）</text>
 <text x="655" y="95" font-size="15" font-weight="700">输出总大小（MB）</text>
 <text x="28" y="133" font-size="15">rust-sOFD</text>
-<rect x="240" y="115" width="17.82" height="24" rx="4" fill="#4d7c0f"/>
-<text x="265.82" y="133" font-size="14" font-weight="700">3.552</text>
+<rect x="240" y="115" width="20.29" height="24" rx="4" fill="#4d7c0f"/>
+<text x="268.29" y="133" font-size="14" font-weight="700">3.658</text>
 <rect x="655" y="115" width="194.94" height="24" rx="4" fill="#4d7c0f"/>
 <text x="857.94" y="133" font-size="14" font-weight="700">53.630</text>
 <text x="28" y="187" font-size="15">rust-btstream-vofdreader</text>
-<rect x="240" y="169" width="29.75" height="24" rx="4" fill="#0f766e"/>
-<text x="277.75" y="187" font-size="14" font-weight="700">5.928</text>
+<rect x="240" y="169" width="32.20" height="24" rx="4" fill="#0f766e"/>
+<text x="280.20" y="187" font-size="14" font-weight="700">5.804</text>
 <rect x="655" y="169" width="280.00" height="24" rx="4" fill="#0f766e"/>
 <text x="943.00" y="187" font-size="14" font-weight="700">77.030</text>
 <text x="28" y="241" font-size="15">rust-ofdbox-folio</text>
-<rect x="240" y="223" width="41.14" height="24" rx="4" fill="#7e22ce"/>
-<text x="289.14" y="241" font-size="14" font-weight="700">8.199</text>
+<rect x="240" y="223" width="45.45" height="24" rx="4" fill="#7e22ce"/>
+<text x="293.45" y="241" font-size="14" font-weight="700">8.192</text>
 <rect x="655" y="223" width="176.26" height="24" rx="4" fill="#7e22ce"/>
 <text x="839.26" y="241" font-size="14" font-weight="700">48.490</text>
 <text x="28" y="295" font-size="15">go-zc310-ofd</text>
-<rect x="240" y="277" width="48.45" height="24" rx="4" fill="#2563eb"/>
-<text x="296.45" y="295" font-size="14" font-weight="700">9.655</text>
+<rect x="240" y="277" width="53.50" height="24" rx="4" fill="#2563eb"/>
+<text x="301.50" y="295" font-size="14" font-weight="700">9.643</text>
 <rect x="655" y="277" width="186.04" height="24" rx="4" fill="#2563eb"/>
 <text x="849.04" y="295" font-size="14" font-weight="700">51.180</text>
-<text x="28" y="349" font-size="15">dotnet-sdhzth-ofdrwnet</text>
-<rect x="240" y="331" width="55.24" height="24" rx="4" fill="#2563eb"/>
-<text x="303.24" y="349" font-size="14" font-weight="700">11.008</text>
-<rect x="655" y="331" width="100.32" height="24" rx="4" fill="#2563eb"/>
-<text x="763.32" y="349" font-size="14" font-weight="700">27.600</text>
+<text x="28" y="349" font-size="15">go-xiaoqidun-ofdgo</text>
+<rect x="240" y="331" width="69.12" height="24" rx="4" fill="#0f766e"/>
+<text x="317.12" y="349" font-size="14" font-weight="700">12.459</text>
+<rect x="655" y="331" width="201.78" height="24" rx="4" fill="#0f766e"/>
+<text x="864.78" y="349" font-size="14" font-weight="700">55.510</text>
 <text x="28" y="403" font-size="15">rust-ofdmanager</text>
-<rect x="240" y="385" width="67.65" height="24" rx="4" fill="#b45309"/>
-<text x="315.65" y="403" font-size="14" font-weight="700">13.482</text>
+<rect x="240" y="385" width="78.95" height="24" rx="4" fill="#b45309"/>
+<text x="326.95" y="403" font-size="14" font-weight="700">14.231</text>
 <rect x="655" y="385" width="157.25" height="24" rx="4" fill="#b45309"/>
 <text x="820.25" y="403" font-size="14" font-weight="700">43.260</text>
-<text x="28" y="457" font-size="15">java-ofdrw</text>
-<rect x="240" y="439" width="79.33" height="24" rx="4" fill="#0369a1"/>
-<text x="327.33" y="457" font-size="14" font-weight="700">15.810</text>
-<rect x="655" y="439" width="120.85" height="24" rx="4" fill="#0369a1"/>
-<text x="783.85" y="457" font-size="14" font-weight="700">33.248</text>
-<text x="28" y="511" font-size="15">rust-linuxdeepin-rofd</text>
-<rect x="240" y="493" width="84.25" height="24" rx="4" fill="#be185d"/>
-<text x="332.25" y="511" font-size="14" font-weight="700">16.790</text>
-<rect x="655" y="493" width="114.36" height="24" rx="4" fill="#be185d"/>
-<text x="777.36" y="511" font-size="14" font-weight="700">31.460</text>
-<text x="28" y="565" font-size="15">go-xiaoqidun-ofdgo</text>
-<rect x="240" y="547" width="101.76" height="24" rx="4" fill="#0f766e"/>
-<text x="349.76" y="565" font-size="14" font-weight="700">20.280</text>
-<rect x="655" y="547" width="221.91" height="24" rx="4" fill="#0f766e"/>
-<text x="884.91" y="565" font-size="14" font-weight="700">61.050</text>
-<text x="28" y="619" font-size="15">go-ofdrw-rs</text>
-<rect x="240" y="601" width="280.00" height="24" rx="4" fill="#c2410c"/>
-<text x="528.00" y="619" font-size="14" font-weight="700">55.800</text>
-<rect x="655" y="601" width="175.72" height="24" rx="4" fill="#c2410c"/>
-<text x="838.72" y="619" font-size="14" font-weight="700">48.343</text>
-<text x="28" y="673" font-size="15">node-ofdrw-viewer</text>
-<text x="240" y="673" font-size="14" fill="#6b7280">无完整结果</text>
-<text x="655" y="673" font-size="14" fill="#6b7280">无完整结果</text>
+<text x="28" y="457" font-size="15">dotnet-sdhzth-ofdrwnet</text>
+<rect x="240" y="439" width="92.21" height="24" rx="4" fill="#2563eb"/>
+<text x="340.21" y="457" font-size="14" font-weight="700">16.620</text>
+<rect x="655" y="439" width="100.32" height="24" rx="4" fill="#2563eb"/>
+<text x="763.32" y="457" font-size="14" font-weight="700">27.600</text>
+<text x="28" y="511" font-size="15">java-ofdrw</text>
+<rect x="240" y="493" width="96.03" height="24" rx="4" fill="#0369a1"/>
+<text x="344.03" y="511" font-size="14" font-weight="700">17.310</text>
+<rect x="655" y="493" width="120.85" height="24" rx="4" fill="#0369a1"/>
+<text x="783.85" y="511" font-size="14" font-weight="700">33.248</text>
+<text x="28" y="565" font-size="15">rust-linuxdeepin-rofd</text>
+<rect x="240" y="547" width="104.19" height="24" rx="4" fill="#be185d"/>
+<text x="352.19" y="565" font-size="14" font-weight="700">18.780</text>
+<rect x="655" y="547" width="114.36" height="24" rx="4" fill="#be185d"/>
+<text x="777.36" y="565" font-size="14" font-weight="700">31.460</text>
+<text x="28" y="619" font-size="15">node-ofdrw-viewer</text>
+<rect x="240" y="601" width="129.65" height="24" rx="4" fill="#c2410c"/>
+<text x="377.65" y="619" font-size="14" font-weight="700">23.370</text>
+<rect x="655" y="601" width="188.14" height="24" rx="4" fill="#c2410c"/>
+<text x="851.14" y="619" font-size="14" font-weight="700">51.760</text>
+<text x="28" y="673" font-size="15">go-ofdrw-rs</text>
+<rect x="240" y="655" width="280.00" height="24" rx="4" fill="#c2410c"/>
+<text x="528.00" y="673" font-size="14" font-weight="700">50.470</text>
+<rect x="655" y="655" width="175.72" height="24" rx="4" fill="#c2410c"/>
+<text x="838.72" y="673" font-size="14" font-weight="700">48.343</text>
 </g>
 </svg>
