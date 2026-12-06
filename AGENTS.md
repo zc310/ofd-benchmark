@@ -122,7 +122,7 @@ ofd-benchmark/
 │   ├── zc310-convert/         # Go zc310/ofd 转换器封装
 │   └── pdf2ofd-benchmark/     # PDF→OFD 基准测试驱动
 ├── python/
-│   ├── ofd2pdf.py             # Python easyofd 转换脚本
+│   ├── ofd2pdf.py             # 旧独立脚本，仅供参考，不参与评测
 │   ├── ofd2pdf_ofd2pdf.py     # Python ofd2pdf 转换脚本
 │   ├── ofd2pdf_ofdreader.py   # Python ofdreader 转换脚本
 │   └── pdf2ofd_convert.py     # 旧独立脚本，仅供参考，不参与评测
@@ -225,10 +225,10 @@ GOWORK=off go run ./tools/gen-libraries -check   # 校验 md 与数据源一致�
 ## 注意事项
 
 - `go-ofdrw-rs` 仅参与原生 200 DPI PNG 评测，已移出 OFD→PDF 评测、PDF 结果表与 Release PDF/OFD 打包；保留 Go bindings 依赖及 PNG 所需原生库。
-- `easyofd-rust` 已移出全部评测、CI 构建及结果表；仅在库汇总表保留介绍，与仍参与 OFD→PDF 评测的 Python easyofd 无关。
+- `easyofd-rust` 已移出全部评测、CI 构建及结果表；仅在库汇总表保留介绍。
 - `python-ofdreader` 已移出基准配置与结果表，也不再作为 easyofd 的回退；旧独立脚本仅保留供参考
-- `python-easyofd` 对部分文件（hello、1000-pages）会 crash（list index out of range）
-- `ofd2img` 与 `python-ofd2pdf` 已移出评测配置、依赖安装及结果表；easyofd 不再回退到 ofd2img。ofd2img / Python easyofd 的图片接口固定 144 DPI 且经 PDF，故不加入原生 200 DPI PNG 比较（Python easyofd 仍参与现有 PDF 评测）。旧独立 ofd2pdf 脚本仅供参考
+- `python-easyofd` 已移出 OFD→PDF 评测、CI 依赖安装、结果表及 Release 打包；旧独立脚本仅供参考，库汇总表保留介绍。
+- `ofd2img` 与 `python-ofd2pdf` 已移出评测配置、依赖安装及结果表；easyofd 不再回退到 ofd2img。ofd2img / Python easyofd 的图片接口固定 144 DPI 且经 PDF，故不加入原生 200 DPI PNG 比较。旧独立 ofd2pdf 脚本仅供参考
 - Python 依赖按 `python/requirements.txt` 安装（含间接依赖的版本与哈希）；`python-pdf2ofd` 因输出为栅格图片，已移出评测配置、CI 依赖安装、结果表及 Release 打包，旧独立脚本仅供参考，库汇总表保留介绍
 - CI 回环 PDF/TXT 生成由 `tools/roundtrip-pdf2ofd.sh` 执行，每个格式默认限时 15 分钟；`BENCHMARK_ROUNDTRIP_TIMEOUT` 可按 GNU timeout 格式调整（如 `30m`，不接受 `1m30s`）
 - `java/lib/` 中有 3 个损坏占位 jar（jaxen/pdfbox-sandbox/sqlite，554 字节）：`javac` 需排除，运行时 `java` 会自动忽略

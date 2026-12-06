@@ -1,6 +1,4 @@
-# Benchmark renderer and OFD -> PDF converter (Python 3.12).
-# pdf2ofd has incompatible PyMuPDF requirements and uses a separate environment.
-easyofd==20260427
+# Benchmark rendering and quality comparison (Python 3.12).
 PyMuPDF==1.26.7
 numpy==2.3.5
 pillow==12.0.0

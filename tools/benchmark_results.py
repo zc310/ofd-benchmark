@@ -9,7 +9,6 @@ OFD_CONVERTER_ROWS = {
     "go-zc310": "go-zc310-ofd",
     "go-ofdgo": "go-xiaoqidun-ofdgo",
     "rust-ofdbox-folio": "rust-ofdbox-folio",
-    "python-easyofd": "python-easyofd",
     "java-ofdrw": "java-ofdrw",
     "node-ofd2pdf": "node-ofd-to-pdf",
 }

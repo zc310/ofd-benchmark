@@ -63,11 +63,6 @@ func main() {
 			Command:    []string{filepath.Join(binDir, "zc310-convert"), inputFile, filepath.Join(outputDir, "output_zc310.pdf")},
 			OutputFile: filepath.Join(outputDir, "output_zc310.pdf"),
 		},
-		"python": {
-			Name:       "python-easyofd",
-			Command:    []string{"python3", filepath.Join(binDir, "..", "python", "ofd2pdf.py"), inputFile, filepath.Join(outputDir, "output_python.pdf")},
-			OutputFile: filepath.Join(outputDir, "output_python.pdf"),
-		},
 		"java": {
 			Name:       "java-ofdrw",
 			Command:    []string{filepath.Join(binDir, "..", "java", "ofd2pdf_java.sh"), inputFile, filepath.Join(outputDir, "output_java.pdf")},
@@ -82,7 +77,7 @@ func main() {
 
 	selectedConverters := os.Args[2:]
 	if len(selectedConverters) == 0 {
-		selectedConverters = []string{"ofdgo", "ofdbox-folio", "zc310", "python", "java", "node"}
+		selectedConverters = []string{"ofdgo", "ofdbox-folio", "zc310", "java", "node"}
 	}
 
 	fmt.Printf("Input file: %s\n\n", inputFile)
@@ -147,7 +142,7 @@ func main() {
 			continue
 		}
 		rowName, hasRow := map[string]string{
-			"ofdgo": "go-xiaoqidun-ofdgo", "zc310": "go-zc310-ofd", "python": "python-easyofd",
+			"ofdgo": "go-xiaoqidun-ofdgo", "zc310": "go-zc310-ofd",
 			"ofdbox-folio": "rust-ofdbox-folio",
 			"java":         "java-ofdrw", "node": "node-ofd-to-pdf",
 		}[name]

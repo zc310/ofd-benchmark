@@ -18,7 +18,6 @@ LIBRARIES = {
     'ofdgo': ('go-ofdgo', 'pdf2ofd-ofdgo'),
     'ofdrw-java': ('java-ofdrw', 'pdf2ofd-ofdrw'),
     'ofdbox-folio': ('rust-ofdbox-folio', None),
-    'easyofd-python': ('python-easyofd', None),
     'ofd-to-pdf-node': ('node-ofd2pdf', None),
     'jsofd': (None, 'node-jsofd'),
 }
@@ -27,7 +26,6 @@ LIBRARY_URLS = {
     'ofdgo': 'https://github.com/xiaoqidun/ofdgo',
     'ofdrw-java': 'https://github.com/ofdrw/ofdrw',
     'ofdbox-folio': 'https://github.com/ofdbox/ofdbox-folio',
-    'easyofd-python': 'https://pypi.org/project/easyofd/',
     'ofd-to-pdf-node': 'https://www.npmjs.com/package/@miconvert/ofd-to-pdf',
     'jsofd': 'https://github.com/Hufe921/jsOFD',
 }

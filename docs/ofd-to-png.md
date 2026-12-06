@@ -28,7 +28,7 @@ sOFD 与现有 PDF 包装器保持一致：仅在返回码 1 且 stderr 完整�
 
 linuxdeepin-rofd 使用系统字体以及 `Noto Sans CJK SC`、`Noto Sans Mono` 回退字体，逐页输出上游渲染诊断；上游签章绘制可能静默跳过无法解码的印章，因此仍须结合图片质量判断。
 
-Python `ofd2img 0.1.2` 与 Python easyofd 的图片接口均先转 PDF，再固定以 144 DPI 渲染，故不参加本项评测；Node `@miconvert/ofd-to-pdf` 当前发布包仅有 PDF 输出接口，也不参与 PNG 比较。已有 OFD→PDF 评测保持不变。
+Python `ofd2img 0.1.2` 与 Python easyofd 的图片接口均先转 PDF，再固定以 144 DPI 渲染，故不参加本项评测；Node `@miconvert/ofd-to-pdf` 当前发布包仅有 PDF 输出接口，也不参与 PNG 比较。
 
 ## 评测规则
 

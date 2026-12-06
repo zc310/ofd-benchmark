@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+"""Legacy easyofd conversion script; excluded from benchmarks."""
+
 import sys
 import base64
 import warnings

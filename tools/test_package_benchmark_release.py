@@ -78,7 +78,6 @@ class ReleaseTests(unittest.TestCase):
             'ofdgo': 'https://github.com/xiaoqidun/ofdgo',
             'ofdrw-java': 'https://github.com/ofdrw/ofdrw',
             'ofdbox-folio': 'https://github.com/ofdbox/ofdbox-folio',
-            'easyofd-python': 'https://pypi.org/project/easyofd/',
             'ofd-to-pdf-node': 'https://www.npmjs.com/package/@miconvert/ofd-to-pdf',
             'jsofd': 'https://github.com/Hufe921/jsOFD',
         }
@@ -98,7 +97,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn('ofd-to-pdf/ano.pdf', zc310['missing'])
         self.assertNotIn('ofd-to-pdf/hello.pdf', zc310['missing'])
         self.assertIn('roundtrip/hello.pdf', zc310['missing'])
-        failed = manifest['libraries']['easyofd-python']
+        failed = manifest['libraries']['ofdbox-folio']
         self.assertIsNone(failed['archive'])
         self.assertEqual(len(failed['missing']), len(OFD_SAMPLES))
         self.assertEqual(len(list(self.output.glob('*.zip'))), 1)

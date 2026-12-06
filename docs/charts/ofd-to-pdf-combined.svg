@@ -1,41 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="462" viewBox="0 0 1100 462" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="408" viewBox="0 0 1100 408" role="img" aria-labelledby="title desc">
 <title id="title">OFD → PDF 总耗时及输出总大小</title>
 <desc id="desc">按总耗时排序，两项各使用独立线性刻度。</desc>
-<rect width="1100" height="462" rx="12" fill="#ffffff"/>
+<rect width="1100" height="408" rx="12" fill="#ffffff"/>
 <g font-family="Arial, 'Noto Sans CJK SC', sans-serif" fill="#172033">
 <text x="28" y="36" font-size="21" font-weight="700">OFD → PDF 总耗时及输出总大小</text>
 <text x="28" y="62" font-size="14" fill="#5c6a7d">6 个文件合计 · 各栏使用独立刻度</text>
 <text x="240" y="95" font-size="15" font-weight="700">总耗时（秒）</text>
 <text x="655" y="95" font-size="15" font-weight="700">输出总大小（MB）</text>
 <text x="28" y="133" font-size="15">go-zc310-ofd</text>
-<rect x="240" y="115" width="12.63" height="24" rx="4" fill="#2563eb"/>
-<text x="260.63" y="133" font-size="14" font-weight="700">1.276</text>
+<rect x="240" y="115" width="17.31" height="24" rx="4" fill="#2563eb"/>
+<text x="265.31" y="133" font-size="14" font-weight="700">1.276</text>
 <rect x="655" y="115" width="28.31" height="24" rx="4" fill="#2563eb"/>
 <text x="691.31" y="133" font-size="14" font-weight="700">9.427</text>
 <text x="28" y="187" font-size="15">go-xiaoqidun-ofdgo</text>
-<rect x="240" y="169" width="13.72" height="24" rx="4" fill="#0f766e"/>
-<text x="261.72" y="187" font-size="14" font-weight="700">1.386</text>
+<rect x="240" y="169" width="18.80" height="24" rx="4" fill="#0f766e"/>
+<text x="266.80" y="187" font-size="14" font-weight="700">1.386</text>
 <rect x="655" y="169" width="28.03" height="24" rx="4" fill="#0f766e"/>
 <text x="691.03" y="187" font-size="14" font-weight="700">9.334</text>
 <text x="28" y="241" font-size="15">rust-ofdbox-folio</text>
-<rect x="240" y="223" width="88.13" height="24" rx="4" fill="#c2410c"/>
-<text x="336.13" y="241" font-size="14" font-weight="700">8.901</text>
+<rect x="240" y="223" width="120.75" height="24" rx="4" fill="#c2410c"/>
+<text x="368.75" y="241" font-size="14" font-weight="700">8.901</text>
 <rect x="655" y="223" width="134.08" height="24" rx="4" fill="#c2410c"/>
 <text x="797.08" y="241" font-size="14" font-weight="700">44.653</text>
 <text x="28" y="295" font-size="15">node-ofd-to-pdf</text>
-<rect x="240" y="277" width="182.53" height="24" rx="4" fill="#4d7c0f"/>
-<text x="430.53" y="295" font-size="14" font-weight="700">18.436</text>
-<rect x="655" y="277" width="33.33" height="24" rx="4" fill="#4d7c0f"/>
+<rect x="240" y="277" width="250.10" height="24" rx="4" fill="#be185d"/>
+<text x="498.10" y="295" font-size="14" font-weight="700">18.436</text>
+<rect x="655" y="277" width="33.33" height="24" rx="4" fill="#be185d"/>
 <text x="696.33" y="295" font-size="14" font-weight="700">11.100</text>
 <text x="28" y="349" font-size="15">java-ofdrw</text>
-<rect x="240" y="331" width="204.36" height="24" rx="4" fill="#be185d"/>
-<text x="452.36" y="349" font-size="14" font-weight="700">20.640</text>
-<rect x="655" y="331" width="280.00" height="24" rx="4" fill="#be185d"/>
+<rect x="240" y="331" width="280.00" height="24" rx="4" fill="#7e22ce"/>
+<text x="528.00" y="349" font-size="14" font-weight="700">20.640</text>
+<rect x="655" y="331" width="280.00" height="24" rx="4" fill="#7e22ce"/>
 <text x="943.00" y="349" font-size="14" font-weight="700">93.250</text>
-<text x="28" y="403" font-size="15">python-easyofd</text>
-<rect x="240" y="385" width="280.00" height="24" rx="4" fill="#7e22ce"/>
-<text x="528.00" y="403" font-size="14" font-weight="700">28.280</text>
-<rect x="655" y="385" width="157.99" height="24" rx="4" fill="#7e22ce"/>
-<text x="820.99" y="403" font-size="14" font-weight="700">52.617</text>
 </g>
 </svg>

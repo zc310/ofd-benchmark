@@ -280,9 +280,11 @@ class ComparisonScriptTests(unittest.TestCase):
             make_pdf(output / 'hello_go-zc310.pdf')
             make_pdf(output / 'hello_rust-sofd.pdf')
             make_pdf(output / 'hello_rust-easyofd.pdf')  # Ignore retired converter output.
+            make_pdf(output / 'hello_python-easyofd.pdf')
             make_pdf(output / 'hello_node-ofd2pdf.pdf', 1)
             updates = self.run_script(compare_pdf, base)
             self.assertNotIn('rust-easyofd', {converter for converter, _ in updates})
+            self.assertNotIn('python-easyofd', {converter for converter, _ in updates})
             table = 'ofd-pixel-similarity'
             self.assertEqual(updates['go-xiaoqidun-ofdgo', table], 'FAILED')
             self.assertEqual(updates['go-zc310-ofd', table], '100.0000%')
@@ -302,6 +304,7 @@ class ComparisonScriptTests(unittest.TestCase):
             output.mkdir(parents=True)
             make_pdf(output / 'hello_rust-sofd.pdf')
             make_pdf(output / 'hello_rust-easyofd.pdf')  # Ignore retired converter output.
+            make_pdf(output / 'hello_python-easyofd.pdf')
             with patch.dict('os.environ', {'BENCHMARK_OUTPUT_DIR': str(base)}), \
                  patch.object(compare_text, '__file__', str(base / 'tools' / 'script.py')), \
                  patch.object(sys, 'argv', ['script.py', 'hello']), \
@@ -309,6 +312,8 @@ class ComparisonScriptTests(unittest.TestCase):
                  contextlib.redirect_stdout(io.StringIO()):
                 compare_text.main()
             self.assertNotIn('rust-easyofd',
+                             {cell['converter'] for cell in writer.call_args.args[1]})
+            self.assertNotIn('python-easyofd',
                              {cell['converter'] for cell in writer.call_args.args[1]})
             self.assertNotIn('rust-sOFD',
                              {cell['converter'] for cell in writer.call_args.args[1]})
