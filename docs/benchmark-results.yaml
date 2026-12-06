@@ -5,7 +5,7 @@ benchmark_versions:
     github.com/xiaoqidun/ofdgo: v1.3.3-0.20261206072547-d3a082abbeec
     github.com/lihongjie0209/ofdrw-rs/bindings/go: v0.5.0
     github.com/ofdbox/ofdbox-folio: 36e6877bf5d0b989cd824c3c74241533ae1f90ea
-    github.com/emfox/sOFD: 65cff468ecc2af676180f540899fdf74da849c3a
+    github.com/emfox/sOFD: c11e26729e1ebae0f99a965cb5a0db00403cb5f4
     github.com/sdhzth/ofdrwnet: 4b1a2b8751141bde714f5e99efd01a32365606aa
     github.com/btstream/vofdreader: 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
     github.com/feuvan/ofdmanager: a9b1d29ef90141a369ad47cc32fd6c62dd8b8450
