@@ -103,6 +103,7 @@
 |      [ofdReader](https://github.com/Micats/ofdReader)      |      无      |  ✅  |  ✅  |  ❌  |   ✅   |  ❌   |  ❌   |  ❌   |  ❌  |   ❌   |    ❌     |  ❌  |  ⚠️  |    ❌    |  ❌  |  ❌  |  ✅  |  ❌  |  ❌  |   ❌   |
 |   [XilouReader](https://github.com/Chingliu/XilouReader)   | BSD-3-Clause |  ✅  |  ✅  |  ✅  |   ✅   |  ✅   |  ❌   |  ❌   |  ❌  |   ❌   |    ✅     |  ✅  |  ✅  |    ❌    |  ❌  |  ❌  |  ✅  |  ❌  |  ✅  |   ❌   |
 |    [xilou_core](https://github.com/Chingliu/xilou_core)    | BSD-3-Clause |  ✅  |  ✅  |  ⚠️  |   ✅   |  ❌   |  ❌   |  ❌   |  ❌  |   ❌   |    ❌     |  ❌  |  ❌  |    ❌    |  ❌  |  ❌  |  ❌  |  ❌  |  ❌  |   ❌   |
+|  [XinYuReader](https://github.com/xycwr92xiao/OFD-Reader)  | BSD-3-Clause |  ✅  |  ✅  |  ⚠️  |   ❌   |  ✅   |  ❌   |  ❌   |  ❌  |   ❌   |    ⚠️     |  ✅  |  ✅  |    ❌    |  ✅  |  ❌  |  ✅  |  ❌  |  ✅  |   ✅   |
 |      [docwriter](https://github.com/isee15/docwriter)      |     MIT      |  ❌  |  ❌  |  ❌  |   ❌   |  ❌   |  ❌   |  ❌   |  ❌  |   ❌   |    ❌     |  ✅  |  ❌  |    ❌    |  ❌  |  ❌  |  ❌  |  ❌  |  ❌  |   ❌   |
 |        [libofd](https://github.com/uukuguy/libofd)         |     MIT      |  ✅  |  ✅  |  ❌  |   ✅   |  ❌   |  ❌   |  ❌   |  ❌  |   ❌   |    ✅     |  ✅  |  ❌  |    ❌    |  ❌  |  ❌  |  ❌  |  ❌  |  ✅  |   ❌   |
 |    [OFDEditor](https://github.com/KikyoShaw/OFDEditor)     |  Apache-2.0  |  ✅  |  ✅  |  ❌  |   ❌   |  ❌   |  ❌   |  ❌   |  ❌  |   ❌   |    ❌     |  ✅  |  ❌  |    ❌    |  ✅  |  ❌  |  ❌  |  ❌  |  ✅  |   ✅   |
