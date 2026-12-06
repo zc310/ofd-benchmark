@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"io"
 	"log"
 	"os"
 	"path/filepath"
@@ -20,41 +21,31 @@ func main() {
 }
 
 func convert(inputFile, outputDir string) error {
-	input, err := ofdgo.OpenFile(context.Background(), inputFile, ofdgo.InputOptions{})
+	ctx := context.Background()
+	input, err := ofdgo.OpenFile(ctx, inputFile, ofdgo.InputOptions{})
 	if err != nil {
 		return err
 	}
 	defer input.Close()
-	reader, err := ofdgo.NewReader(input)
-	if err != nil {
-		return err
-	}
-	defer reader.Close()
-	count, err := reader.PageCount()
-	if err != nil {
-		return err
-	}
 	if err := os.MkdirAll(outputDir, 0o755); err != nil {
 		return err
 	}
-	renderer := ofdgo.NewRenderer(reader, ofdgo.WithDPI(200), ofdgo.WithAnnotations(true))
-	for i := 0; i < count; i++ {
-		page, err := reader.PageContentByIndex(i)
-		if err != nil {
-			return err
-		}
-		file, err := os.Create(filepath.Join(outputDir, fmt.Sprintf("page_%d.png", i+1)))
-		if err != nil {
-			return err
-		}
-		renderErr := renderer.RenderToPNG(page, file)
-		closeErr := file.Close()
-		if renderErr != nil {
-			return renderErr
-		}
-		if closeErr != nil {
+	_, err = ofdgo.Convert(ctx, input, nil, ofdgo.ConvertOptions{
+		InputFormat:     ofdgo.FormatOFD,
+		OutputFormat:    ofdgo.FormatPNG,
+		RendererOptions: []ofdgo.RendererOption{ofdgo.WithDPI(200)},
+		PageOutput: func(index int, export func(io.Writer) error) error {
+			file, err := os.Create(filepath.Join(outputDir, fmt.Sprintf("page_%d.png", index+1)))
+			if err != nil {
+				return err
+			}
+			exportErr := export(file)
+			closeErr := file.Close()
+			if exportErr != nil {
+				return exportErr
+			}
 			return closeErr
-		}
-	}
-	return nil
+		},
+	})
+	return err
 }
