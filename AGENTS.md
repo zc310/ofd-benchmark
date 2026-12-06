@@ -63,7 +63,7 @@ done
 ## 运行 PDF→OFD 基准测试
 
 ```bash
-# 运行全部转换器（zc310 / ofdgo / java-ofdrw / python-pdf2ofd / node-jsofd）
+# 运行全部转换器（zc310 / ofdgo / java-ofdrw / node-jsofd）
 ./bin/pdf2ofd-benchmark testdata/suwell/hello.pdf
 
 # 运行指定转换器
@@ -125,7 +125,7 @@ ofd-benchmark/
 │   ├── ofd2pdf.py             # Python easyofd 转换脚本
 │   ├── ofd2pdf_ofd2pdf.py     # Python ofd2pdf 转换脚本
 │   ├── ofd2pdf_ofdreader.py   # Python ofdreader 转换脚本
-│   └── pdf2ofd_convert.py     # Python pdf2ofd 转换脚本（PDF→OFD）
+│   └── pdf2ofd_convert.py     # 旧独立脚本，仅供参考，不参与评测
 ├── java/
 │   ├── Ofd2Pdf.java           # Java ofdrw OFD→PDF 转换器
 │   ├── Pdf2Ofd.java           # Java ofdrw PDF→OFD 转换器
@@ -229,11 +229,11 @@ GOWORK=off go run ./tools/gen-libraries -check   # 校验 md 与数据源一致�
 - `python-ofdreader` 已移出基准配置与结果表，也不再作为 easyofd 的回退；旧独立脚本仅保留供参考
 - `python-easyofd` 对部分文件（hello、1000-pages）会 crash（list index out of range）
 - `ofd2img` 与 `python-ofd2pdf` 已移出评测配置、依赖安装及结果表；easyofd 不再回退到 ofd2img。ofd2img / Python easyofd 的图片接口固定 144 DPI 且经 PDF，故不加入原生 200 DPI PNG 比较（Python easyofd 仍参与现有 PDF 评测）。旧独立 ofd2pdf 脚本仅供参考
-- Python 依赖按 `python/requirements.txt` 安装（含间接依赖的版本与哈希）；`python-pdf2ofd` 按 `python/requirements-pdf2ofd.txt` 装入独立 venv，并用 `PDF2OFD_PYTHON` 指定解释器，避免其旧版 PyMuPDF 降级评测渲染器
+- Python 依赖按 `python/requirements.txt` 安装（含间接依赖的版本与哈希）；`python-pdf2ofd` 因输出为栅格图片，已移出评测配置、CI 依赖安装、结果表及 Release 打包，旧独立脚本仅供参考，库汇总表保留介绍
 - CI 回环 PDF/TXT 生成由 `tools/roundtrip-pdf2ofd.sh` 执行，每个格式默认限时 15 分钟；`BENCHMARK_ROUNDTRIP_TIMEOUT` 可按 GNU timeout 格式调整（如 `30m`，不接受 `1m30s`）
 - `java/lib/` 中有 3 个损坏占位 jar（jaxen/pdfbox-sandbox/sqlite，554 字节）：`javac` 需排除，运行时 `java` 会自动忽略
 - ofdrw PDF→OFD（Pdf2Ofd.java）运行需要 `zip4j.jar`（已下载到 java/lib 与 bin/java/lib）
-- ofdrw / pdf2ofd 的 PDF→OFD 输出不含可提取文本（转矢量轮廓 / 位图），仅 go-zc310 保留 TextObject
+- Java ofdrw 的 PDF→OFD 输出不含可提取文本（转矢量轮廓）
 - ofdgo 的 PDF→OFD（ConvertPDF + pdfgo）7 个测试文件 7/7 全部成功（2026-09-25 15:21 版修复非 Identity-H 复合字体编码、Stamp 注解、nil panic）；输出 OFD 写 16 位色值，新版 zc310 ofd-converter 已兼容读取（回环可测）
 - node-jsofd（@hufe921/jsofd + pdfjs-dist）：`npm install` 在 node/ 下；Node <22 需补 `process.getBuiltinModule`（见 `node/pdf2ofd_jsofd.mjs`）否则 CMap 加载失败丢 CJK；不转换注解/渐变/图案
 - 构建 ofd-benchmark 时若存在上级 `go.work`（workspace 模式），需 `GOWORK=off` 否则报 “not one of the workspace modules”

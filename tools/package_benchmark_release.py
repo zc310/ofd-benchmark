@@ -20,7 +20,6 @@ LIBRARIES = {
     'ofdbox-folio': ('rust-ofdbox-folio', None),
     'easyofd-python': ('python-easyofd', None),
     'ofd-to-pdf-node': ('node-ofd2pdf', None),
-    'pdf2ofd-python': (None, 'python-pdf2ofd'),
     'jsofd': (None, 'node-jsofd'),
 }
 LIBRARY_URLS = {
@@ -30,7 +29,6 @@ LIBRARY_URLS = {
     'ofdbox-folio': 'https://github.com/ofdbox/ofdbox-folio',
     'easyofd-python': 'https://pypi.org/project/easyofd/',
     'ofd-to-pdf-node': 'https://www.npmjs.com/package/@miconvert/ofd-to-pdf',
-    'pdf2ofd-python': 'https://github.com/wanglrebe/pdf2ofd',
     'jsofd': 'https://github.com/Hufe921/jsOFD',
 }
 OFD_SAMPLES = ('hello', 'ano', 'intro', '1000-pages', '999', 'zsbk')

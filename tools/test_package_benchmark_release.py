@@ -80,7 +80,6 @@ class ReleaseTests(unittest.TestCase):
             'ofdbox-folio': 'https://github.com/ofdbox/ofdbox-folio',
             'easyofd-python': 'https://pypi.org/project/easyofd/',
             'ofd-to-pdf-node': 'https://www.npmjs.com/package/@miconvert/ofd-to-pdf',
-            'pdf2ofd-python': 'https://github.com/wanglrebe/pdf2ofd',
             'jsofd': 'https://github.com/Hufe921/jsOFD',
         }
         self.assertEqual(set(urls), set(LIBRARIES))

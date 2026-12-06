@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """PDF -> OFD converter using the pdf2ofd pip package.
 
+Legacy reference script; raster output is excluded from benchmarks.
+
 Usage:
     python3 pdf2ofd_convert.py <input.pdf> <output.ofd>
 """

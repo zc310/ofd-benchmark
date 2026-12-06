@@ -154,10 +154,6 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: --require-hashes -r python/requirements.txt
           python -m pip check
-          python -m venv "$RUNNER_TEMP/pdf2ofd-venv"
-          "$RUNNER_TEMP/pdf2ofd-venv/bin/python" -m pip install --only-binary=:all: --require-hashes -r python/requirements-pdf2ofd.txt
-          "$RUNNER_TEMP/pdf2ofd-venv/bin/python" -m pip check
-          echo "PDF2OFD_PYTHON=$RUNNER_TEMP/pdf2ofd-venv/bin/python" >> "$GITHUB_ENV"
           npm --prefix node ci
           mkdir -p java/lib
           mvn -B -f java/pom.xml -Dofdrw.version="${{ needs.check.outputs.ofdrw }}" dependency:copy-dependencies -DoutputDirectory="$GITHUB_WORKSPACE/java/lib"

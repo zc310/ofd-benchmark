@@ -9,7 +9,7 @@
 | 方向      | 文档                                     | 对比内容                                                                                     |
 |-----------|------------------------------------------|----------------------------------------------------------------------------------------------|
 | OFD → PDF | [docs/ofd-to-pdf.md](docs/ofd-to-pdf.md) | 6 种转换器（Go×2 / Rust / Python / Java / Node）的速度、文件大小、文本提取与数科版式还原度 |
-| PDF → OFD | [docs/pdf-to-ofd.md](docs/pdf-to-ofd.md) | 5 种转换器（zc310 / ofdgo / ofdrw / pdf2ofd / jsOFD）的速度、文件大小与回环还原度 |
+| PDF → OFD | [docs/pdf-to-ofd.md](docs/pdf-to-ofd.md) | 4 种转换器（zc310 / ofdgo / ofdrw / jsOFD）的速度、文件大小与回环还原度 |
 | OFD → PNG | [docs/ofd-to-png.md](docs/ofd-to-png.md) | 11 个原生 200 DPI 转换器的速度、体积与数科直接导出 PNG 的还原度，不使用 PDF 中转 |
 
 基准参考输出来自**数科版式阅读器**（`testdata`），保证同一组文档双向可测。测试用的 PDF/OFD 可在 [zc310/ofd-fixtures](https://github.com/zc310/ofd-fixtures) 下载。
@@ -63,14 +63,11 @@ cp /tmp/ofdrw-native/ofdrw-native-linux-x64-v0.5.0/libofdrw_ffi.so bin/ofdrw-rs/
 
 回环 PDF/TXT 生成使用 `bash tools/roundtrip-pdf2ofd.sh bin/ofd-converter /tmp/ofd-benchmark/output_ofd`，每个格式单独限时 15 分钟；可通过 `BENCHMARK_ROUNDTRIP_TIMEOUT=30m` 调整（GNU timeout 时长格式）。失败或超时会删除该格式的部分输出并继续。
 
-CI 的 Python 依赖（含间接依赖）由 `python/requirements.txt` 锁定版本及哈希，Node 由 `node/package-lock.json` 锁定并用 `npm ci` 安装。pdf2ofd 依赖旧版 PyMuPDF，须安装到独立环境，避免将像素评测渲染器降级：
+CI 的 Python 依赖（含间接依赖）由 `python/requirements.txt` 锁定版本及哈希，Node 由 `node/package-lock.json` 锁定并用 `npm ci` 安装：
 
 ```bash
 python3.12 -m venv .venv-benchmark
 .venv-benchmark/bin/python -m pip install --only-binary=:all: --require-hashes -r python/requirements.txt
-python3.12 -m venv .venv-pdf2ofd
-.venv-pdf2ofd/bin/python -m pip install --only-binary=:all: --require-hashes -r python/requirements-pdf2ofd.txt
-export PDF2OFD_PYTHON="$PWD/.venv-pdf2ofd/bin/python"
 export PATH="$PWD/.venv-benchmark/bin:$PATH"
 npm --prefix node ci
 ```
@@ -141,7 +138,7 @@ ofd-benchmark/
 ├── python/
 │   ├── ofd2pdf.py          # Python 转换器（仅 easyofd）
 │   ├── ofd2pdf_ofd2pdf.py  # 旧独立脚本，仅供参考，不参与评测
-│   └── pdf2ofd_convert.py  # Python pdf2ofd 转换器
+│   └── pdf2ofd_convert.py  # 旧独立脚本，仅供参考，不参与评测
 ├── java/
 │   ├── Ofd2Pdf.java        # Java ofdrw OFD→PDF 转换器
 │   ├── Pdf2Ofd.java        # Java ofdrw PDF→OFD 转换器（PDFConverter）

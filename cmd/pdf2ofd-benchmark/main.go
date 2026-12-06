@@ -17,13 +17,6 @@ type Converter struct {
 	OutputFile string
 }
 
-func pdf2ofdPython() string {
-	if path := os.Getenv("PDF2OFD_PYTHON"); path != "" {
-		return path
-	}
-	return "python3"
-}
-
 func main() {
 	if len(os.Args) < 2 {
 		log.Fatal("Usage: pdf2ofd-benchmark <file.pdf> [converter1] [converter2] ...")
@@ -70,11 +63,6 @@ func main() {
 			Command:    []string{filepath.Join(binDir, "..", "java", "pdf2ofd_java.sh"), inputFile, filepath.Join(outputDir, "output_java.ofd")},
 			OutputFile: filepath.Join(outputDir, "output_java.ofd"),
 		},
-		"pdf2ofd": {
-			Name:       "python-pdf2ofd",
-			Command:    []string{pdf2ofdPython(), filepath.Join(binDir, "..", "python", "pdf2ofd_convert.py"), inputFile, filepath.Join(outputDir, "output_pdf2ofd.ofd")},
-			OutputFile: filepath.Join(outputDir, "output_pdf2ofd.ofd"),
-		},
 		"jsofd": {
 			Name:       "node-jsofd",
 			Command:    []string{"node", filepath.Join(binDir, "..", "node", "pdf2ofd_jsofd.mjs"), inputFile, filepath.Join(outputDir, "output_jsofd.ofd")},
@@ -84,7 +72,7 @@ func main() {
 
 	selectedConverters := os.Args[2:]
 	if len(selectedConverters) == 0 {
-		selectedConverters = []string{"zc310", "ofdgo", "java", "pdf2ofd", "jsofd"}
+		selectedConverters = []string{"zc310", "ofdgo", "java", "jsofd"}
 	}
 
 	fmt.Printf("Input file: %s\n\n", inputFile)
@@ -138,11 +126,10 @@ func main() {
 		refSize = info.Size()
 	}
 	rowNames := map[string]string{
-		"zc310":   "go-zc310-ofd",
-		"ofdgo":   "go-xiaoqidun-ofdgo",
-		"java":    "java-ofdrw",
-		"pdf2ofd": "python-pdf2ofd",
-		"jsofd":   "node-jsofd",
+		"zc310": "go-zc310-ofd",
+		"ofdgo": "go-xiaoqidun-ofdgo",
+		"java":  "java-ofdrw",
+		"jsofd": "node-jsofd",
 	}
 	var updates []benchmarkdata.CellUpdate
 	for _, name := range selectedConverters {

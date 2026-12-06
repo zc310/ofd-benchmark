@@ -360,10 +360,10 @@ class ComparisonScriptTests(unittest.TestCase):
             self.assertEqual(updates['go-zc310-ofd', table], '100.0000%')
             self.assertEqual(updates['go-xiaoqidun-ofdgo', table], '100.0000%')
             self.assertEqual(updates['node-jsofd', table], 'FAILED')
-            self.assertEqual(updates['python-pdf2ofd', table], 'FAILED')
-            for converter in ('java-ofdrw', 'go-zc310-ofd', 'node-jsofd', 'python-pdf2ofd', 'go-xiaoqidun-ofdgo'):
+            self.assertNotIn('python-pdf2ofd', {converter for converter, _ in updates})
+            for converter in ('java-ofdrw', 'go-zc310-ofd', 'node-jsofd', 'go-xiaoqidun-ofdgo'):
                 self.assertEqual(updates[converter, 'pdf-ssim'], updates[converter, table])
-            for converter in ('java-ofdrw', 'go-zc310-ofd', 'node-jsofd', 'python-pdf2ofd', 'go-xiaoqidun-ofdgo'):
+            for converter in ('java-ofdrw', 'go-zc310-ofd', 'node-jsofd', 'go-xiaoqidun-ofdgo'):
                 self.assertEqual(updates[converter, 'pdf-text-extraction'], '18')
 
 

@@ -18,7 +18,6 @@ PDF_CONVERTER_ROWS = {
     "pdf2ofd-zc310": "go-zc310-ofd",
     "pdf2ofd-ofdgo": "go-xiaoqidun-ofdgo",
     "pdf2ofd-ofdrw": "java-ofdrw",
-    "python-pdf2ofd": "python-pdf2ofd",
     "node-jsofd": "node-jsofd",
 }
 
