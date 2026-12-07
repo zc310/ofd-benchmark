@@ -7,30 +7,30 @@
 <text x="28" y="62" font-size="14" fill="#5c6a7d">6 个文件合计 · 各栏使用独立刻度</text>
 <text x="240" y="95" font-size="15" font-weight="700">总耗时（秒）</text>
 <text x="655" y="95" font-size="15" font-weight="700">输出总大小（MB）</text>
-<text x="28" y="133" font-size="15">go-xiaoqidun-ofdgo</text>
-<rect x="240" y="115" width="15.41" height="24" rx="4" fill="#0f766e"/>
-<text x="263.41" y="133" font-size="14" font-weight="700">0.934</text>
-<rect x="655" y="115" width="28.03" height="24" rx="4" fill="#0f766e"/>
-<text x="691.03" y="133" font-size="14" font-weight="700">9.334</text>
-<text x="28" y="187" font-size="15">go-zc310-ofd</text>
-<rect x="240" y="169" width="17.03" height="24" rx="4" fill="#2563eb"/>
-<text x="265.03" y="187" font-size="14" font-weight="700">1.032</text>
-<rect x="655" y="169" width="28.31" height="24" rx="4" fill="#2563eb"/>
-<text x="691.31" y="187" font-size="14" font-weight="700">9.427</text>
+<text x="28" y="133" font-size="15">go-zc310-ofd</text>
+<rect x="240" y="115" width="19.76" height="24" rx="4" fill="#2563eb"/>
+<text x="267.76" y="133" font-size="14" font-weight="700">0.914</text>
+<rect x="655" y="115" width="28.81" height="24" rx="4" fill="#2563eb"/>
+<text x="691.81" y="133" font-size="14" font-weight="700">9.427</text>
+<text x="28" y="187" font-size="15">go-xiaoqidun-ofdgo</text>
+<rect x="240" y="169" width="26.34" height="24" rx="4" fill="#0f766e"/>
+<text x="274.34" y="187" font-size="14" font-weight="700">1.218</text>
+<rect x="655" y="169" width="28.52" height="24" rx="4" fill="#0f766e"/>
+<text x="691.52" y="187" font-size="14" font-weight="700">9.334</text>
 <text x="28" y="241" font-size="15">rust-ofdbox-folio</text>
-<rect x="240" y="223" width="117.68" height="24" rx="4" fill="#c2410c"/>
-<text x="365.68" y="241" font-size="14" font-weight="700">7.132</text>
-<rect x="655" y="223" width="134.08" height="24" rx="4" fill="#c2410c"/>
-<text x="797.08" y="241" font-size="14" font-weight="700">44.653</text>
+<rect x="240" y="223" width="145.66" height="24" rx="4" fill="#c2410c"/>
+<text x="393.66" y="241" font-size="14" font-weight="700">6.737</text>
+<rect x="655" y="223" width="136.45" height="24" rx="4" fill="#c2410c"/>
+<text x="799.45" y="241" font-size="14" font-weight="700">44.653</text>
 <text x="28" y="295" font-size="15">node-ofd-to-pdf</text>
-<rect x="240" y="277" width="234.94" height="24" rx="4" fill="#be185d"/>
-<text x="482.94" y="295" font-size="14" font-weight="700">14.239</text>
-<rect x="655" y="277" width="33.33" height="24" rx="4" fill="#be185d"/>
-<text x="696.33" y="295" font-size="14" font-weight="700">11.100</text>
+<rect x="240" y="277" width="271.26" height="24" rx="4" fill="#be185d"/>
+<text x="519.26" y="295" font-size="14" font-weight="700">12.546</text>
+<rect x="655" y="277" width="33.92" height="24" rx="4" fill="#be185d"/>
+<text x="696.92" y="295" font-size="14" font-weight="700">11.100</text>
 <text x="28" y="349" font-size="15">java-ofdrw</text>
 <rect x="240" y="331" width="280.00" height="24" rx="4" fill="#7e22ce"/>
-<text x="528.00" y="349" font-size="14" font-weight="700">16.970</text>
+<text x="528.00" y="349" font-size="14" font-weight="700">12.950</text>
 <rect x="655" y="331" width="280.00" height="24" rx="4" fill="#7e22ce"/>
-<text x="943.00" y="349" font-size="14" font-weight="700">93.250</text>
+<text x="943.00" y="349" font-size="14" font-weight="700">91.630</text>
 </g>
 </svg>
