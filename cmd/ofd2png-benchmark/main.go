@@ -143,7 +143,7 @@ func pngConverters(bin, base string) map[string]pngConverter {
 		"ofdbox-folio":     {"rust-ofdbox-folio", []string{filepath.Join(bin, "ofdbox-folio-convert"), "--png"}, "png"},
 		"sofd":             {"rust-sofd", []string{"python3", filepath.Join(base, "tools", "native_cli_png.py"), "sofd"}, "png"},
 		"java":             {"java-ofdrw", []string{"bash", filepath.Join(base, "java", "ofd2png_java.sh")}, "png"},
-		"ofdmanager":       {"rust-ofdmanager", []string{"python3", filepath.Join(base, "tools", "native_cli_png.py"), "ofdmanager"}, "png"},
+		"ofdmanager":       {"rust-feuvan-ofdmanager", []string{"python3", filepath.Join(base, "tools", "native_cli_png.py"), "ofdmanager"}, "png"},
 		"linuxdeepin-rofd": {"rust-linuxdeepin-rofd", []string{filepath.Join(bin, "linuxdeepin-rofd-png")}, "png"},
 		"sdhzth-ofdrwnet":  {"dotnet-sdhzth-ofdrwnet", []string{filepath.Join(bin, "sdhzth-ofdrwnet-png", "OfdrwNetPng")}, "png"},
 		"vofdreader":       {"rust-btstream-vofdreader", []string{filepath.Join(bin, "btstream-vofdreader-png")}, "png"},

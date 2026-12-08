@@ -14,6 +14,7 @@
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.5.3 | ✅ | 需手动下载依赖，全部成功 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 0.2.3 | ✅ | 全部成功 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | c0f1ed183b9a4502d5ac7b4f203bef9cabfe7307 | ✅ | 取默认分支最新，PDF 体积偏大 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 183e7521df714cfdb4e41705667c8e166086a2b4 | ✅ | 取默认分支最新，CLI `convert` 输出可搜索 PDF |
 
 ## 测试环境
 
@@ -55,9 +56,9 @@
 
 每项仅在全部文件有有效结果时显示；缺失项标为“无完整结果”。大小按表格中的取整数值累加，MB 为 100 万字节。文件较小不一定表示质量更好，请结合还原度等结果查看。
 
-耗时无完整结果：`dotnet-sdhzth-ofdrwnet`（hello.ofd、ano.ofd、intro.ofd、1000-pages.ofd、999.ofd、zsbk.ofd）。
+耗时无完整结果：`dotnet-sdhzth-ofdrwnet`（hello.ofd、ano.ofd、intro.ofd、1000-pages.ofd、999.ofd、zsbk.ofd）；`rust-feuvan-ofdmanager`（hello.ofd、ano.ofd、intro.ofd、1000-pages.ofd、999.ofd、zsbk.ofd）。
 
-大小无完整结果：`dotnet-sdhzth-ofdrwnet`（hello.ofd、ano.ofd、intro.ofd、1000-pages.ofd、999.ofd、zsbk.ofd）。
+大小无完整结果：`dotnet-sdhzth-ofdrwnet`（hello.ofd、ano.ofd、intro.ofd、1000-pages.ofd、999.ofd、zsbk.ofd）；`rust-feuvan-ofdmanager`（hello.ofd、ano.ofd、intro.ofd、1000-pages.ofd、999.ofd、zsbk.ofd）。
 <!-- benchmark-charts:ofd:end -->
 
 <!-- benchmark-table:ofd-speed:start -->
@@ -70,6 +71,7 @@
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 1.22s | 1.42s | 2.65s | 3.18s | 2.57s | 2.02s | 0 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 257ms | 580ms | 1.47s | 8.69s | 423ms | 922ms | 0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | FAILED | FAILED | FAILED | FAILED | FAILED | FAILED | 0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | FAILED | FAILED | FAILED | FAILED | FAILED | FAILED | 0 |
 <!-- benchmark-table:ofd-speed:end -->
 
 ### CPU 总时间
@@ -86,6 +88,7 @@ CPU 总时间为进程用户态与内核态时间之和，累加所有线程及�
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.15s | 3.83s | 6.96s | 9.77s | 5.53s | 5.61s | 0 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 421ms | 1.26s | 2.52s | 13.55s | 872ms | 1.71s | 0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | FAILED | FAILED | FAILED | FAILED | FAILED | FAILED | 0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | FAILED | FAILED | FAILED | FAILED | FAILED | FAILED | 0 |
 <!-- benchmark-table:ofd-cpu:end -->
 
 ### 进程树内存峰值
@@ -102,6 +105,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 303.44MB | 583.31MB | 537.24MB | 548.91MB | 972.57MB | 710.39MB | 0 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 100.00MB | 148.82MB | 269.46MB | 1076.36MB | 133.90MB | 188.36MB | 0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | FAILED | FAILED | FAILED | FAILED | FAILED | FAILED | 0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | FAILED | FAILED | FAILED | FAILED | FAILED | FAILED | 0 |
 <!-- benchmark-table:ofd-memory:end -->
 
 > - `java-ofdrw`: `org.ofdrw:ofdrw-converter:2.5.3`
@@ -122,6 +126,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 11.31MB | 18.93MB | 9.38MB | 2.00MB | 28.98MB | 21.03MB | 0 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | **1.64KB** | 196.51KB | **1.08MB** | 9.18MB | 82.92KB | **559.27KB** | 3 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | FAILED | FAILED | FAILED | FAILED | FAILED | FAILED | 0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | FAILED | FAILED | FAILED | FAILED | FAILED | FAILED | 0 |
 <!-- benchmark-table:ofd-pdf-size:end -->
 
 ### 提取文本字符数
@@ -136,6 +141,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 22 | **7282** | 5550 | 242999 | 3934 | 1162 | 1 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | **31** | 6489 | **9614** | **325999** | **4249** | **1938** | 5 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | FAILED | FAILED | FAILED | FAILED | FAILED | FAILED | 0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | FAILED | FAILED | FAILED | FAILED | FAILED | FAILED | 0 |
 <!-- benchmark-table:ofd-text-extraction:end -->
 
 > - 单位为字符数（chars）
@@ -158,6 +164,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     99.6254% |     99.7121% |     99.2703% |   **99.7592%** |     98.4226% |     99.3930% |        1 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |     99.0101% |     97.5476% |     96.3040% |       97.5646% |     95.8150% |     94.3882% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |       FAILED |       FAILED |       FAILED |         FAILED |       FAILED |       FAILED |        0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)         |       FAILED |       FAILED |       FAILED |         FAILED |       FAILED |       FAILED |        0 |
 <!-- benchmark-table:ofd-pixel-similarity:end -->
 
 **SSIM 结构相似度**（96 DPI）：原尺寸 RGB 三通道分别计算 7×7 均匀窗口 SSIM，使用样本协方差、`K1=0.01`、`K2=0.03`、`data_range=255`；对有效窗口及通道取平均，负分截为 0 后乘 100%，再对页面等权平均。不缩放、不平移，图片至少为 7×7 像素。白底仍可能抬高 SSIM，应结合内容相似度及前景 F1 阅读。新增指标，尚未统一重测的单元格记为 `FAILED`，不将旧像素分数当作 SSIM。
@@ -172,6 +179,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     98.4593% |     96.4976% |     96.4117% |   **99.7294%** |     94.1317% |     97.7588% |        1 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |     96.6270% |     73.1689% |     89.2050% |       90.1236% |     73.7348% |     79.3245% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |       FAILED |       FAILED |       FAILED |         FAILED |       FAILED |       FAILED |        0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)         |       FAILED |       FAILED |       FAILED |         FAILED |       FAILED |       FAILED |        0 |
 <!-- benchmark-table:ofd-ssim:end -->
 
 **内容区域像素相似度**（96 DPI）：RGB 任一通道低于 250 视为非白内容。参考内容处的颜色误差与参考内容外的额外输出误差相加，仅除以参考非白像素数；分数为 `max(0, 1 - 归一化误差) × 100%`。不扩边、不裁剪，不允许输出扩大掩码分母稀释误差。双方空白页不参与内容分数平均，全空白文档无内容分数（记 `FAILED`）。此指标有方向性，始终以数科输出为参考；与旧并集扩边分数不可混用。
@@ -186,6 +194,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     67.0568% |     96.6954% |     98.7733% |   **99.7238%** |     79.4245% |     99.2765% |        1 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |     12.9386% |     62.6689% |     91.9556% |       97.2061% |     43.5136% |     93.3086% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |       FAILED |       FAILED |       FAILED |         FAILED |       FAILED |       FAILED |        0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)         |       FAILED |       FAILED |       FAILED |         FAILED |       FAILED |       FAILED |        0 |
 <!-- benchmark-table:ofd-content-similarity:end -->
 
 **前景覆盖 F1**：独立衡量形状覆盖，允许约 0.265 mm 的邻域距离（96 DPI 时为 1 像素），兼顾漏画召回率与多画精确率，不替代颜色误差。双方空白页不参与平均。
@@ -200,6 +209,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     84.5922% | **98.3994%** |     99.7659% |  **100.0000%** |     98.0404% |      99.9994% |        2 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |      6.0813% |      4.8266% |     92.9024% |       99.2122% |     11.4722% |      20.4144% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |       FAILED |       FAILED |       FAILED |         FAILED |       FAILED |        FAILED |        0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)         |       FAILED |       FAILED |       FAILED |         FAILED |       FAILED |        FAILED |        0 |
 <!-- benchmark-table:ofd-foreground-f1:end -->
 
 > 页面显示尺寸相差超过 0.5 pt 时判失败；像素尺寸仅允许 1 像素舍入差异，差异部分用白色补齐。MuPDF 渲染警告或错误判为 `FAILED`，不对不完整渲染给分。
@@ -219,6 +229,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 3289.73 | 21.44 | 1.40 | 1.05 | 371.25 | 13.37 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | **0.47** | 0.22 | **0.16** | 4.83 | 1.04 | **0.35** |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | FAILED | FAILED | FAILED | FAILED | FAILED | FAILED |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | FAILED | FAILED | FAILED | FAILED | FAILED | FAILED |
 <!-- benchmark-table:ofd-size-ratio:end -->
 
 > - 仿色、抗锯齿等渲染差异会影响像素相似度
@@ -241,6 +252,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [java-ofdrw](https://github.com/ofdrw/ofdrw)                           | **100.0000%** |      72.6644% |     38.2801% |  **100.0000%** | **100.0000%** |      93.4673% |        1 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |      10.8108% |      97.3262% |      5.8607% |       83.3078% |      41.2362% |       4.8555% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |        FAILED |        FAILED |       FAILED |         FAILED |        FAILED |        FAILED |        0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)         |        FAILED |        FAILED |       FAILED |         FAILED |        FAILED |        FAILED |        0 |
 <!-- benchmark-table:ofd-text-similarity:end -->
 
 > - 复现命令：`python3 tools/compare_text.py <file>`
@@ -267,6 +279,10 @@ cd node && npm ci && cd ..
 # 编译 .NET ofdrwnet 转换器（需先 git clone https://github.com/sdhzth/ofdrwnet.git ofdrwnet）
 dotnet publish dotnet/sdhzth-ofdrwnet-pdf/OfdrwNetPdf.csproj -c Release -o bin/sdhzth-ofdrwnet-pdf
 
+# 构建 ofdmanager CLI（Rust；取默认分支最新）
+cargo install --git https://github.com/feuvan/ofdmanager --locked --bin ofd-cli --root /tmp/ofdmanager-install ofd-cli
+cp /tmp/ofdmanager-install/bin/ofd-cli bin/ofdmanager-cli
+
 # 运行测试（默认测试所有转换器）
 ./bin/ofd-benchmark <file.ofd>
 
@@ -277,6 +293,7 @@ dotnet publish dotnet/sdhzth-ofdrwnet-pdf/OfdrwNetPdf.csproj -c Release -o bin/s
 ./bin/ofd-benchmark <file.ofd> java
 ./bin/ofd-benchmark <file.ofd> node
 ./bin/ofd-benchmark <file.ofd> ofdrwnet
+./bin/ofd-benchmark <file.ofd> ofdmanager
 ```
 
 转换后的 PDF 文件保存在 `/tmp/ofd-benchmark/output/` 目录，命名格式：`{原文件名}_{转换器}.pdf`
@@ -289,6 +306,7 @@ dotnet publish dotnet/sdhzth-ofdrwnet-pdf/OfdrwNetPdf.csproj -c Release -o bin/s
 - `java-ofdrw`
 - `node-ofd2pdf`
 - `dotnet-sdhzth-ofdrwnet`
+- `rust-feuvan-ofdmanager`
 
 ## 项目结构
 

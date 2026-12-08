@@ -413,7 +413,7 @@ func updateLibraryVersions(doc *string, reportID string, versions map[string]str
 			{"| [go-xiaoqidun-ofdgo]", ofdgo},
 			{"| [go-ofdrw-rs]", ofdrwRS},
 			{"| [java-ofdrw]", ofdrw},
-			{"| [rust-ofdmanager]", versions["github.com/feuvan/ofdmanager"]},
+			{"| [rust-feuvan-ofdmanager]", versions["github.com/feuvan/ofdmanager"]},
 			{"| [dotnet-sdhzth-ofdrwnet]", versions["github.com/sdhzth/ofdrwnet"]},
 		} {
 			if update.version == "" {
@@ -435,6 +435,7 @@ func updateLibraryVersions(doc *string, reportID string, versions map[string]str
 			{"| [go-xiaoqidun-ofdgo]", "✅", 2, ofdgo},
 			{"| [java-ofdrw]", "✅", 2, ofdrw},
 			{"| [dotnet-sdhzth-ofdrwnet]", "✅", 2, versions["github.com/sdhzth/ofdrwnet"]},
+			{"| [rust-feuvan-ofdmanager]", "✅", 2, versions["github.com/feuvan/ofdmanager"]},
 		} {
 			if err := replaceMarkdownRowCell(doc, update.prefix, update.marker, update.column, update.version); err != nil {
 				return err

@@ -37,7 +37,7 @@
 <text x="322.61" y="403" font-size="14" font-weight="700">11.370</text>
 <rect x="655" y="385" width="120.85" height="24" rx="4" fill="#0369a1"/>
 <text x="783.85" y="403" font-size="14" font-weight="700">33.248</text>
-<text x="28" y="457" font-size="15">rust-ofdmanager</text>
+<text x="28" y="457" font-size="15">rust-feuvan-ofdmanager</text>
 <rect x="240" y="439" width="76.83" height="24" rx="4" fill="#b45309"/>
 <text x="324.83" y="457" font-size="14" font-weight="700">11.709</text>
 <rect x="655" y="439" width="157.25" height="24" rx="4" fill="#b45309"/>
