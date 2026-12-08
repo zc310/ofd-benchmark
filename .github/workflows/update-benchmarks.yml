@@ -210,8 +210,6 @@ jobs:
           cp rust/target/release/linuxdeepin-rofd-png bin/linuxdeepin-rofd-png
           cargo install sofd-cli --git https://github.com/emfox/sOFD --rev c11e26729e1ebae0f99a965cb5a0db00403cb5f4 --locked --bin sofd --root "$RUNNER_TEMP/sofd-install"
           cp "$RUNNER_TEMP/sofd-install/bin/sofd" bin/sofd-cli
-          cargo install --git https://github.com/feuvan/ofdmanager --locked --bin ofd-cli --root "$RUNNER_TEMP/ofdmanager-install" ofdmanager-cli
-          cp "$RUNNER_TEMP/ofdmanager-install/bin/ofd-cli" bin/feuvan-ofdmanager-cli
           go build -o bin/ofdgo-convert ./cmd/ofdgo-convert
           go build -o bin/zc310-convert ./cmd/zc310-convert
           go build -o bin/ofdgo-pdf2ofd ./cmd/ofdgo-pdf2ofd

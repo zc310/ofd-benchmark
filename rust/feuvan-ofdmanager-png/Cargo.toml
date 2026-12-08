@@ -9,6 +9,6 @@ name = "feuvan-ofdmanager-cli"
 path = "src/main.rs"
 
 [dependencies]
-ofd-core = { git = "https://github.com/feuvan/ofdmanager", branch = "main" }
+ofdmanager-core = { git = "https://github.com/feuvan/ofdmanager", branch = "main" }
 fontdb = { version = "0.24", default-features = false, features = ["std", "fs", "memmap", "fontconfig"] }
 image = { version = "0.25", default-features = false, features = ["png"] }

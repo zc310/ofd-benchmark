@@ -14,7 +14,7 @@
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 36e6877bf5d0b989cd824c3c74241533ae1f90ea | 原生 CPU 渲染，200 DPI |
 | [rust-sOFD](https://github.com/emfox/sOFD) | c11e26729e1ebae0f99a965cb5a0db00403cb5f4 | 原生 CLI `convert --format png --dpi 200` |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.5.3 | 原生 AWT `ImageMaker(reader, 200.0 / 25.4)`（200 DPI） |
-| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 1575cbb3e250334c4e16f12122af2db8ac1d8854 | 自建 CLI（`rust/feuvan-ofdmanager-png`，基于 ofd-core）一次解析逐页渲染，200 DPI，mask 上限 8 GiB |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 1575cbb3e250334c4e16f12122af2db8ac1d8854 | 自建 CLI（`rust/feuvan-ofdmanager-png`，基于 ofdmanager-core）一次解析逐页渲染，200 DPI，mask 上限 8 GiB |
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | af6d562a649df85487e91b88375894a6049ad4de | `rofd-render` Cairo 原生渲染，200 DPI / 白底 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 268de6a6870c351eca02d2bc9d7297063ac473d9 | `OfdImageMaker` Skia 原生渲染，200 DPI / 白底 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36 | `ofd-core::render_page_png`，200 DPI |
@@ -22,7 +22,7 @@
 
 选择键为 `zc310`、`ofdgo`、`ofdrw-rs`、`ofdbox-folio`、`sofd`、`java`、`ofdmanager`、`linuxdeepin-rofd`、`sdhzth-ofdrwnet`、`vofdreader`、`ofdrw-viewer`，不指定时全部运行。
 
-`rust-feuvan-ofdmanager` 使用项目自建 CLI（`rust/feuvan-ofdmanager-png`，基于 ofd-core）：一次解析文档后逐页渲染，重复解析/字体加载不计入耗时；多文档 OFD 会明确拒绝，不静默只测第一个文档。原生 Java `ImageMaker` 的构造参数是**像素/毫米，不是 DPI**。
+`rust-feuvan-ofdmanager` 使用项目自建 CLI（`rust/feuvan-ofdmanager-png`，基于 ofdmanager-core）：一次解析文档后逐页渲染，重复解析/字体加载不计入耗时；多文档 OFD 会明确拒绝，不静默只测第一个文档。原生 Java `ImageMaker` 的构造参数是**像素/毫米，不是 DPI**。
 
 `rust-feuvan-ofdmanager` 与 `dotnet-sdhzth-ofdrwnet` 不固定源码 commit：CI 每次构建取各自 GitHub 默认分支最新代码，并把当次实际 commit 记录到 `docs/benchmark-results.yaml` 与上方版本表（因此这两个版本号会随每次运行更新）。
 
@@ -262,10 +262,9 @@ cp rust/target/release/linuxdeepin-rofd-png bin/
 CP=$(find java/lib -name '*.jar' ! -name 'jaxen.jar' ! -name 'pdfbox-sandbox.jar' ! -name 'sqlite.jar' -printf '%p:')
 javac -cp "$CP" java/Ofd2Png.java
 
-# Rust 1.93+；ofdmanager 取 GitHub 默认分支最新代码，使用上游 Cargo.lock。
-cargo install --git https://github.com/feuvan/ofdmanager \
-  --locked --bin ofd-cli --root /tmp/ofdmanager-install ofdmanager-cli
-cp /tmp/ofdmanager-install/bin/ofd-cli bin/feuvan-ofdmanager-cli
+# Rust 1.93+；ofdmanager 取 GitHub 默认分支最新代码，构建自建 200 DPI PNG CLI。
+cargo build --release --manifest-path rust/feuvan-ofdmanager-png/Cargo.toml --target-dir rust/target
+cp rust/target/release/feuvan-ofdmanager-cli bin/feuvan-ofdmanager-cli
 # sOFD CLI、ofdrw-rs 原生库按 README 的现有构建说明准备。
 
 # 全部 11 个原生转换器，固定 200 DPI。

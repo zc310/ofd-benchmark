@@ -11,8 +11,8 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::Arc;
 
-use ofd_core::render::{render_page_with, RenderOptions};
-use ofd_core::{open, Document};
+use ofdmanager_core::render::{render_page_with, RenderOptions};
+use ofdmanager_core::{open, Document};
 
 const MAX_FONT_FAMILY_QUERIES: usize = 4096;
 const MAX_FALLBACK_FONT_FACES: usize = 256;
@@ -66,7 +66,7 @@ fn convert(input: &Path, output: &Path, max_mask_pixels: u64) -> Result<(), Box<
         return Err(format!("expected exactly one document, found {}", package.documents.len()).into());
     }
     let document = &package.documents[0];
-    let mut limits = ofd_core::render::RenderLimits::default();
+    let mut limits = ofdmanager_core::render::RenderLimits::default();
     limits.max_mask_pixels = max_mask_pixels;
     let options = RenderOptions {
         fallback_fonts: load_fallback_fonts(document),
