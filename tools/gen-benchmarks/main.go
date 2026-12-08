@@ -426,18 +426,17 @@ func updateLibraryVersions(doc *string, reportID string, versions map[string]str
 		}
 	}
 	if reportID == "ofd-to-pdf" {
-		for _, update := range []struct {
-			prefix, marker string
-			column         int
-			version        string
-		}{
-			{"| [go-zc310-ofd]", "✅", 2, zc310},
-			{"| [go-xiaoqidun-ofdgo]", "✅", 2, ofdgo},
-			{"| [java-ofdrw]", "✅", 2, ofdrw},
-			{"| [dotnet-sdhzth-ofdrwnet]", "✅", 2, versions["github.com/sdhzth/ofdrwnet"]},
-			{"| [rust-feuvan-ofdmanager]", "✅", 2, versions["github.com/feuvan/ofdmanager"]},
+		for _, update := range []struct{ prefix, version string }{
+			{"| [go-zc310-ofd]", zc310},
+			{"| [go-xiaoqidun-ofdgo]", ofdgo},
+			{"| [java-ofdrw]", ofdrw},
+			{"| [dotnet-sdhzth-ofdrwnet]", versions["github.com/sdhzth/ofdrwnet"]},
+			{"| [rust-feuvan-ofdmanager]", versions["github.com/feuvan/ofdmanager"]},
 		} {
-			if err := replaceMarkdownRowCell(doc, update.prefix, update.marker, update.column, update.version); err != nil {
+			if update.version == "" {
+				return fmt.Errorf("missing PDF converter version for %s", update.prefix)
+			}
+			if err := replaceMarkdownTwoColumnRow(doc, update.prefix, update.version); err != nil {
 				return err
 			}
 		}
@@ -457,6 +456,29 @@ func updateLibraryVersions(doc *string, reportID string, versions map[string]str
 			}
 		}
 	}
+	return nil
+}
+
+func replaceMarkdownTwoColumnRow(doc *string, rowPrefix, version string) error {
+	lines := strings.SplitAfter(*doc, "\n")
+	matches := 0
+	for i, line := range lines {
+		if !strings.HasPrefix(line, rowPrefix) {
+			continue
+		}
+		// 版本表每行只有库和版本两列；结果表有多列，用 | 数量区分。
+		if strings.Count(line, "|") != 3 {
+			continue
+		}
+		cells := strings.Split(line, "|")
+		cells[2] = " " + version + " "
+		lines[i] = strings.Join(cells, "|")
+		matches++
+	}
+	if matches != 1 {
+		return fmt.Errorf("expected one Markdown version row for %s, found %d", rowPrefix, matches)
+	}
+	*doc = strings.Join(lines, "")
 	return nil
 }
 
