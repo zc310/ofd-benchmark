@@ -8,23 +8,23 @@
 <text x="240" y="95" font-size="15" font-weight="700">总耗时（秒）</text>
 <text x="655" y="95" font-size="15" font-weight="700">输出总大小（MB）</text>
 <text x="28" y="133" font-size="15">go-zc310-ofd</text>
-<rect x="240" y="115" width="8.69" height="24" rx="4" fill="#2563eb"/>
-<text x="256.69" y="133" font-size="14" font-weight="700">3.164</text>
+<rect x="240" y="115" width="10.81" height="24" rx="4" fill="#2563eb"/>
+<text x="258.81" y="133" font-size="14" font-weight="700">4.600</text>
 <rect x="655" y="115" width="51.03" height="24" rx="4" fill="#2563eb"/>
 <text x="714.03" y="133" font-size="14" font-weight="700">21.229</text>
 <text x="28" y="187" font-size="15">go-xiaoqidun-ofdgo</text>
-<rect x="240" y="169" width="10.04" height="24" rx="4" fill="#0f766e"/>
-<text x="258.04" y="187" font-size="14" font-weight="700">3.655</text>
+<rect x="240" y="169" width="12.90" height="24" rx="4" fill="#0f766e"/>
+<text x="260.90" y="187" font-size="14" font-weight="700">5.489</text>
 <rect x="655" y="169" width="63.98" height="24" rx="4" fill="#0f766e"/>
 <text x="726.98" y="187" font-size="14" font-weight="700">26.615</text>
 <text x="28" y="241" font-size="15">node-jsofd</text>
-<rect x="240" y="223" width="77.98" height="24" rx="4" fill="#7e22ce"/>
-<text x="325.98" y="241" font-size="14" font-weight="700">28.397</text>
+<rect x="240" y="223" width="79.76" height="24" rx="4" fill="#7e22ce"/>
+<text x="327.76" y="241" font-size="14" font-weight="700">33.946</text>
 <rect x="655" y="223" width="280.00" height="24" rx="4" fill="#7e22ce"/>
 <text x="943.00" y="241" font-size="14" font-weight="700">116.473</text>
 <text x="28" y="295" font-size="15">java-ofdrw</text>
 <rect x="240" y="277" width="280.00" height="24" rx="4" fill="#c2410c"/>
-<text x="528.00" y="295" font-size="14" font-weight="700">101.970</text>
+<text x="528.00" y="295" font-size="14" font-weight="700">119.170</text>
 <rect x="655" y="277" width="216.68" height="24" rx="4" fill="#c2410c"/>
 <text x="879.68" y="295" font-size="14" font-weight="700">90.134</text>
 </g>
