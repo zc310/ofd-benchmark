@@ -138,8 +138,7 @@ ofd-benchmark/
 │   └── pdf2ofd-benchmark/  # PDF→OFD 基准驱动
 ├── rust/
 │   ├── ofdbox-folio-convert/ # Rust ofdbox-folio OFD→PDF 转换器
-│   ├── feuvan-ofdmanager-png/ # 自建 ofdmanager 200 DPI PNG 渲染 CLI
-│   └── sofd-convert.sh       # sOFD CLI 结果适配器
+│   └── feuvan-ofdmanager-png/ # 自建 ofdmanager 200 DPI PNG 渲染 CLI
 ├── dotnet/
 │   ├── sdhzth-ofdrwnet-pdf/ # .NET NetOfd OFD→PDF 转换器
 │   └── sdhzth-ofdrwnet-png/ # .NET NetOfd 原生 200 DPI PNG 适配器
