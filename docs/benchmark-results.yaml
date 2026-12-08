@@ -8,7 +8,7 @@ benchmark_versions:
     github.com/emfox/sOFD: c11e26729e1ebae0f99a965cb5a0db00403cb5f4
     github.com/sdhzth/ofdrwnet: 4b1a2b8751141bde714f5e99efd01a32365606aa
     github.com/btstream/vofdreader: 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
-    github.com/feuvan/ofdmanager: a9b1d29ef90141a369ad47cc32fd6c62dd8b8450
+    github.com/feuvan/ofdmanager: 414227efcf6477f90caaef57709dcd1fbf88857a
     org.ofdrw:ofdrw-converter: 2.5.3
 benchmark_environment:
     os: Ubuntu 24.04.5 LTS (x86_64)
