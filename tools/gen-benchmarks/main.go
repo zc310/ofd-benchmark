@@ -434,6 +434,7 @@ func updateLibraryVersions(doc *string, reportID string, versions map[string]str
 			{"| [go-zc310-ofd]", "✅", 2, zc310},
 			{"| [go-xiaoqidun-ofdgo]", "✅", 2, ofdgo},
 			{"| [java-ofdrw]", "✅", 2, ofdrw},
+			{"| [dotnet-sdhzth-ofdrwnet]", "✅", 2, versions["github.com/sdhzth/ofdrwnet"]},
 		} {
 			if err := replaceMarkdownRowCell(doc, update.prefix, update.marker, update.column, update.version); err != nil {
 				return err

@@ -73,11 +73,16 @@ func main() {
 			Command:    []string{filepath.Join(binDir, "..", "node", "ofd2pdf_node.sh"), inputFile, filepath.Join(outputDir, "output_node.pdf")},
 			OutputFile: filepath.Join(outputDir, "output_node.pdf"),
 		},
+		"ofdrwnet": {
+			Name:       "dotnet-sdhzth-ofdrwnet",
+			Command:    []string{filepath.Join(binDir, "sdhzth-ofdrwnet-pdf", "OfdrwNetPdf"), inputFile, filepath.Join(outputDir, "output_ofdrwnet.pdf")},
+			OutputFile: filepath.Join(outputDir, "output_ofdrwnet.pdf"),
+		},
 	}
 
 	selectedConverters := os.Args[2:]
 	if len(selectedConverters) == 0 {
-		selectedConverters = []string{"ofdgo", "ofdbox-folio", "zc310", "java", "node"}
+		selectedConverters = []string{"ofdgo", "ofdbox-folio", "zc310", "java", "node", "ofdrwnet"}
 	}
 
 	fmt.Printf("Input file: %s\n\n", inputFile)
@@ -145,6 +150,7 @@ func main() {
 			"ofdgo": "go-xiaoqidun-ofdgo", "zc310": "go-zc310-ofd",
 			"ofdbox-folio": "rust-ofdbox-folio",
 			"java":         "java-ofdrw", "node": "node-ofd-to-pdf",
+			"ofdrwnet": "dotnet-sdhzth-ofdrwnet",
 		}[name]
 		if !hasRow {
 			continue

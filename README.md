@@ -8,7 +8,7 @@
 
 | 方向      | 文档                                     | 对比内容                                                                                     |
 |-----------|------------------------------------------|----------------------------------------------------------------------------------------------|
-| OFD → PDF | [docs/ofd-to-pdf.md](docs/ofd-to-pdf.md) | 5 种转换器（Go×2 / Rust / Java / Node）的速度、文件大小、文本提取与数科版式还原度 |
+| OFD → PDF | [docs/ofd-to-pdf.md](docs/ofd-to-pdf.md) | 6 种转换器（Go×2 / Rust / Java / Node / .NET）的速度、文件大小、文本提取与数科版式还原度 |
 | PDF → OFD | [docs/pdf-to-ofd.md](docs/pdf-to-ofd.md) | 4 种转换器（zc310 / ofdgo / ofdrw / jsOFD）的速度、文件大小与回环还原度 |
 | OFD → PNG | [docs/ofd-to-png.md](docs/ofd-to-png.md) | 11 个原生 200 DPI 转换器的速度、体积与数科直接导出 PNG 的还原度，不使用 PDF 中转 |
 
@@ -135,6 +135,9 @@ ofd-benchmark/
 ├── rust/
 │   ├── ofdbox-folio-convert/ # Rust ofdbox-folio OFD→PDF 转换器
 │   └── sofd-convert.sh       # sOFD CLI 结果适配器
+├── dotnet/
+│   ├── sdhzth-ofdrwnet-pdf/ # .NET NetOfd OFD→PDF 转换器
+│   └── sdhzth-ofdrwnet-png/ # .NET NetOfd 原生 200 DPI PNG 适配器
 ├── python/
 │   ├── ofd2pdf.py          # 旧独立脚本，仅供参考，不参与评测
 │   ├── ofd2pdf_ofd2pdf.py  # 旧独立脚本，仅供参考，不参与评测

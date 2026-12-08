@@ -11,6 +11,7 @@ OFD_CONVERTER_ROWS = {
     "rust-ofdbox-folio": "rust-ofdbox-folio",
     "java-ofdrw": "java-ofdrw",
     "node-ofd2pdf": "node-ofd-to-pdf",
+    "dotnet-sdhzth-ofdrwnet": "dotnet-sdhzth-ofdrwnet",
 }
 
 PDF_CONVERTER_ROWS = {

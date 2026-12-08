@@ -199,6 +199,7 @@ jobs:
           go build -o bin/ofdgo-png ./cmd/ofdgo-png
           go build -o bin/ofdrw-rs-png ./cmd/ofdrw-rs-png
           dotnet publish dotnet/sdhzth-ofdrwnet-png/OfdrwNetPng.csproj -c Release -o bin/sdhzth-ofdrwnet-png
+          dotnet publish dotnet/sdhzth-ofdrwnet-pdf/OfdrwNetPdf.csproj -c Release -o bin/sdhzth-ofdrwnet-pdf
           cargo build --release --locked --manifest-path rust/btstream-vofdreader-png/Cargo.toml --target-dir rust/target
           cp rust/target/release/btstream-vofdreader-png bin/btstream-vofdreader-png
           cargo build --release --locked --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir rust/target
