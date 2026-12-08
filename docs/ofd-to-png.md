@@ -9,7 +9,7 @@
 | 转换器 | 版本 | 路径 |
 |---|---|---|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | v0.2.8-0.20261207131628-a59b2e992b2b | `converter.Image`，PNG / 200 DPI / 白底 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.3.4-0.20261207121127-01f97a390a6f | `RenderToPNG`，200 DPI / 包含注释 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.3.4-0.20261207121127-01f97a390a6f | `ofdgo.Convert`（`FormatPNG` / `PageOutput`），200 DPI |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | v0.5.0 | 原生 `PagePNG(index, 200)`（200 DPI） |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 36e6877bf5d0b989cd824c3c74241533ae1f90ea | 原生 CPU 渲染，200 DPI |
 | [rust-sOFD](https://github.com/emfox/sOFD) | c11e26729e1ebae0f99a965cb5a0db00403cb5f4 | 原生 CLI `convert --format png --dpi 200` |
