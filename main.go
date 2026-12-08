@@ -5,6 +5,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"sort"
 	"time"
 
 	"github.com/zc310/ofd-benchmark/internal/benchmarkdata"
@@ -84,6 +85,7 @@ func main() {
 	if len(selectedConverters) == 0 {
 		selectedConverters = []string{"ofdgo", "ofdbox-folio", "zc310", "java", "node", "ofdrwnet"}
 	}
+	sort.Strings(selectedConverters)
 
 	fmt.Printf("Input file: %s\n\n", inputFile)
 
