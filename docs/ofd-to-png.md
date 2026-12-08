@@ -16,7 +16,7 @@
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.5.3 | 原生 AWT `ImageMaker(reader, 200.0 / 25.4)`（200 DPI） |
 | [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 414227efcf6477f90caaef57709dcd1fbf88857a | 原生 CLI `render --dpi 200 --page n`（200 DPI） |
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | af6d562a649df85487e91b88375894a6049ad4de | `rofd-render` Cairo 原生渲染，200 DPI / 白底 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 4b1a2b8751141bde714f5e99efd01a32365606aa | `OfdImageMaker` Skia 原生渲染，200 DPI / 白底 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | c0f1ed183b9a4502d5ac7b4f203bef9cabfe7307 | `OfdImageMaker` Skia 原生渲染，200 DPI / 白底 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36 | `ofd-core::render_page_png`，200 DPI |
 | [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | 0.3.1 | 原生 Canvas CLI `--format png --dpi 200` |
 
@@ -246,7 +246,7 @@ GOWORK=off go build -o bin/ofdrw-rs-png ./cmd/ofdrw-rs-png
 npm --prefix node ci
 # .NET 10；固定 ofdrwnet 源码版本。
 git clone https://github.com/sdhzth/ofdrwnet.git ofdrwnet
-git -C ofdrwnet checkout 4b1a2b8751141bde714f5e99efd01a32365606aa
+git -C ofdrwnet checkout c0f1ed183b9a4502d5ac7b4f203bef9cabfe7307
 dotnet publish dotnet/sdhzth-ofdrwnet-png/OfdrwNetPng.csproj -c Release -o bin/sdhzth-ofdrwnet-png
 # Rust；固定 vofdreader 源码版本。
 git clone https://github.com/btstream/vofdreader.git vofdreader
