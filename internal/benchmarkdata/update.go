@@ -54,6 +54,8 @@ const (
 	ZC310Module       = "github.com/zc310/ofd"
 	OfdgoModule       = "github.com/xiaoqidun/ofdgo"
 	OfdrwArtifact     = "org.ofdrw:ofdrw-converter"
+	OfdmanagerRepo    = "github.com/feuvan/ofdmanager"
+	OfdrwnetRepo      = "github.com/sdhzth/ofdrwnet"
 	EnvironmentOS     = "os"
 	EnvironmentCPU    = "cpu_model"
 	EnvironmentCores  = "logical_cores"
@@ -106,6 +108,21 @@ func WriteVersions(path, zc310, ofdgo, ofdrw string) error {
 		setMappingScalar(versions, ZC310Module, zc310)
 		setMappingScalar(versions, OfdgoModule, ofdgo)
 		setMappingScalar(versions, OfdrwArtifact, ofdrw)
+		return nil
+	})
+}
+
+// WriteVersionsExtra records additional benchmarked library versions, such as
+// converters tracked from a moving default branch.
+func WriteVersionsExtra(path string, extras map[string]string) error {
+	return mutate(path, func(root *yaml.Node) error {
+		versions := mapValue(root, "benchmark_versions")
+		if versions == nil {
+			return fmt.Errorf("benchmark_versions missing from YAML")
+		}
+		for key, value := range extras {
+			setMappingScalar(versions, key, value)
+		}
 		return nil
 	})
 }

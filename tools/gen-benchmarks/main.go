@@ -414,6 +414,7 @@ func updateLibraryVersions(doc *string, reportID string, versions map[string]str
 			{"| [go-ofdrw-rs]", ofdrwRS},
 			{"| [java-ofdrw]", ofdrw},
 			{"| [rust-ofdmanager]", versions["github.com/feuvan/ofdmanager"]},
+			{"| [dotnet-sdhzth-ofdrwnet]", versions["github.com/sdhzth/ofdrwnet"]},
 		} {
 			if update.version == "" {
 				return fmt.Errorf("missing PNG converter version for %s", update.prefix)

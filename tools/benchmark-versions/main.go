@@ -13,6 +13,8 @@ func main() {
 	zc310 := flag.String("zc310", "", "tested github.com/zc310/ofd version")
 	ofdgo := flag.String("ofdgo", "", "tested github.com/xiaoqidun/ofdgo version")
 	ofdrw := flag.String("ofdrw", "", "tested org.ofdrw:ofdrw-converter version")
+	ofdmanager := flag.String("ofdmanager", "", "tested github.com/feuvan/ofdmanager commit (default branch HEAD)")
+	ofdrwnet := flag.String("ofdrwnet", "", "tested github.com/sdhzth/ofdrwnet commit (default branch HEAD)")
 	osName := flag.String("os", "", "tested operating system")
 	cpu := flag.String("cpu", "", "tested CPU model and architecture")
 	cores := flag.String("cores", "", "number of logical CPU cores")
@@ -35,6 +37,12 @@ func main() {
 		changed := versions[benchmarkdata.ZC310Module] != *zc310 ||
 			versions[benchmarkdata.OfdgoModule] != *ofdgo ||
 			versions[benchmarkdata.OfdrwArtifact] != *ofdrw
+		if *ofdmanager != "" && versions[benchmarkdata.OfdmanagerRepo] != *ofdmanager {
+			changed = true
+		}
+		if *ofdrwnet != "" && versions[benchmarkdata.OfdrwnetRepo] != *ofdrwnet {
+			changed = true
+		}
 		if changed {
 			fmt.Println("true")
 		} else {
@@ -44,6 +52,18 @@ func main() {
 	}
 	if err := benchmarkdata.WriteVersions(*path, *zc310, *ofdgo, *ofdrw); err != nil {
 		fatal(err)
+	}
+	extras := map[string]string{}
+	if *ofdmanager != "" {
+		extras[benchmarkdata.OfdmanagerRepo] = *ofdmanager
+	}
+	if *ofdrwnet != "" {
+		extras[benchmarkdata.OfdrwnetRepo] = *ofdrwnet
+	}
+	if len(extras) > 0 {
+		if err := benchmarkdata.WriteVersionsExtra(*path, extras); err != nil {
+			fatal(err)
+		}
 	}
 	if *osName != "" || *cpu != "" || *cores != "" || *memory != "" {
 		if *osName == "" || *cpu == "" || *cores == "" || *memory == "" {

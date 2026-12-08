@@ -24,6 +24,8 @@
 
 `ofdmanager` 上游 CLI 一次只渲染一页，适配器按 OFD 中的页数循环调用，重复解析/字体加载计入耗时；多文档 OFD 会明确拒绝，不静默只测第一个文档。原生 Java `ImageMaker` 的构造参数是**像素/毫米，不是 DPI**。
 
+`rust-ofdmanager` 与 `dotnet-sdhzth-ofdrwnet` 不固定源码 commit：CI 每次构建取各自 GitHub 默认分支最新代码，并把当次实际 commit 记录到 `docs/benchmark-results.yaml` 与上方版本表（因此这两个版本号会随每次运行更新）。
+
 sOFD 与现有 PDF 包装器保持一致：仅在返回码 1 且 stderr 完整匹配缺字警告时，保留完整 PNG 继续质量比较，让缺字反映在画质得分中；其他非零退出、缺页及损坏文件仍记失败。
 
 linuxdeepin-rofd 使用系统字体以及 `Noto Sans CJK SC`、`Noto Sans Mono` 回退字体，逐页输出上游渲染诊断；上游签章绘制可能静默跳过无法解码的印章，因此仍须结合图片质量判断。
@@ -244,9 +246,8 @@ GOWORK=off go build -o bin/ofdgo-png ./cmd/ofdgo-png
 GOWORK=off go build -o bin/ofdrw-rs-png ./cmd/ofdrw-rs-png
 # Node.js 22+；按锁文件安装 ofdrw-viewer CLI。
 npm --prefix node ci
-# .NET 10；固定 ofdrwnet 源码版本。
+# .NET 10；ofdrwnet 取 GitHub 默认分支最新代码（不固定 commit）。
 git clone https://github.com/sdhzth/ofdrwnet.git ofdrwnet
-git -C ofdrwnet checkout c0f1ed183b9a4502d5ac7b4f203bef9cabfe7307
 dotnet publish dotnet/sdhzth-ofdrwnet-png/OfdrwNetPng.csproj -c Release -o bin/sdhzth-ofdrwnet-png
 # Rust；固定 vofdreader 源码版本。
 git clone https://github.com/btstream/vofdreader.git vofdreader
@@ -261,9 +262,8 @@ cp rust/target/release/linuxdeepin-rofd-png bin/
 CP=$(find java/lib -name '*.jar' ! -name 'jaxen.jar' ! -name 'pdfbox-sandbox.jar' ! -name 'sqlite.jar' -printf '%p:')
 javac -cp "$CP" java/Ofd2Png.java
 
-# Rust 1.93+；固定源码 revision，使用上游 Cargo.lock。
+# Rust 1.93+；ofdmanager 取 GitHub 默认分支最新代码，使用上游 Cargo.lock。
 cargo install --git https://github.com/feuvan/ofdmanager \
-  --rev 183e7521df714cfdb4e41705667c8e166086a2b4 \
   --locked --bin ofd-cli --root /tmp/ofdmanager-install ofd-cli
 cp /tmp/ofdmanager-install/bin/ofd-cli bin/ofdmanager-cli
 # sOFD CLI、ofdrw-rs 原生库按 README 的现有构建说明准备。

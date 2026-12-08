@@ -66,7 +66,12 @@ jobs:
           print(version)
           PY
           )"
-          changed="$(GOWORK=off go run ./tools/benchmark-versions -yaml docs/benchmark-results.yaml -zc310 "$zc310" -ofdgo "$ofdgo" -ofdrw "$ofdrw" -check)"
+          # Moving default-branch converters: compare the remote HEAD so a new
+          # upstream commit triggers a benchmark run even when the pinned
+          # libraries are unchanged.
+          ofdmanager_ref="$(git ls-remote https://github.com/feuvan/ofdmanager HEAD | awk '{print $1}')"
+          ofdrwnet_ref="$(git ls-remote https://github.com/sdhzth/ofdrwnet HEAD | awk '{print $1}')"
+          changed="$(GOWORK=off go run ./tools/benchmark-versions -yaml docs/benchmark-results.yaml -zc310 "$zc310" -ofdgo "$ofdgo" -ofdrw "$ofdrw" -ofdmanager "$ofdmanager_ref" -ofdrwnet "$ofdrwnet_ref" -check)"
           zc310_ref="$zc310"
           if [[ "$zc310" =~ -([0-9a-f]{12})$ ]]; then
             short_sha="${BASH_REMATCH[1]}"
@@ -99,7 +104,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: sdhzth/ofdrwnet
-          ref: c0f1ed183b9a4502d5ac7b4f203bef9cabfe7307
           path: ofdrwnet
 
       - name: Checkout btstream/vofdreader
@@ -203,7 +207,7 @@ jobs:
           cp rust/target/release/linuxdeepin-rofd-png bin/linuxdeepin-rofd-png
           cargo install sofd-cli --git https://github.com/emfox/sOFD --rev c11e26729e1ebae0f99a965cb5a0db00403cb5f4 --locked --bin sofd --root "$RUNNER_TEMP/sofd-install"
           cp "$RUNNER_TEMP/sofd-install/bin/sofd" bin/sofd-cli
-          cargo install --git https://github.com/feuvan/ofdmanager --rev 183e7521df714cfdb4e41705667c8e166086a2b4 --locked --bin ofd-cli --root "$RUNNER_TEMP/ofdmanager-install" ofd-cli
+          cargo install --git https://github.com/feuvan/ofdmanager --locked --bin ofd-cli --root "$RUNNER_TEMP/ofdmanager-install" ofd-cli
           cp "$RUNNER_TEMP/ofdmanager-install/bin/ofd-cli" bin/ofdmanager-cli
           go build -o bin/ofdgo-convert ./cmd/ofdgo-convert
           go build -o bin/zc310-convert ./cmd/zc310-convert
@@ -288,7 +292,11 @@ jobs:
           cpu_model="$(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -n 1)"
           cores="$(nproc)"
           memory="$(awk '/MemTotal/ {printf "%.1f GiB", $2/1024/1024}' /proc/meminfo)"
-          bin/benchmark-versions -yaml docs/benchmark-results.yaml -zc310 "$ZC310_VERSION" -ofdgo "$OFDGO_VERSION" -ofdrw "$OFDRW_VERSION" -os "$os_name" -cpu "$cpu_model" -cores "$cores" -memory "$memory" -write
+          # These two converters are tracked from their default branch; record the
+          # commit each run actually built instead of pinning it in the workflow.
+          ofdmanager_commit="$(git ls-remote https://github.com/feuvan/ofdmanager HEAD | awk '{print $1}')"
+          ofdrwnet_commit="$(git -C ofdrwnet rev-parse HEAD)"
+          bin/benchmark-versions -yaml docs/benchmark-results.yaml -zc310 "$ZC310_VERSION" -ofdgo "$OFDGO_VERSION" -ofdrw "$OFDRW_VERSION" -ofdmanager "$ofdmanager_commit" -ofdrwnet "$ofdrwnet_commit" -os "$os_name" -cpu "$cpu_model" -cores "$cores" -memory "$memory" -write
 
       - name: Generate Markdown reports
         run: |
