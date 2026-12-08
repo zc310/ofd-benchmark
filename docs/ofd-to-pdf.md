@@ -281,8 +281,8 @@ cd node && npm ci && cd ..
 dotnet publish dotnet/sdhzth-ofdrwnet-pdf/OfdrwNetPdf.csproj -c Release -o bin/sdhzth-ofdrwnet-pdf
 
 # 构建 ofdmanager CLI（Rust；取默认分支最新）
-cargo install --git https://github.com/feuvan/ofdmanager --locked --bin ofd-cli --root /tmp/ofdmanager-install ofd-cli
-cp /tmp/ofdmanager-install/bin/ofd-cli bin/ofdmanager-cli
+cargo install --git https://github.com/feuvan/ofdmanager --locked --bin ofd-cli --root /tmp/ofdmanager-install ofdmanager-cli
+cp /tmp/ofdmanager-install/bin/ofd-cli bin/feuvan-ofdmanager-cli
 
 # 运行测试（默认测试所有转换器）
 ./bin/ofd-benchmark <file.ofd>

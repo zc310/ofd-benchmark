@@ -122,7 +122,7 @@ ofd-benchmark/
 │   ├── ofd2png-benchmark   # OFD→PNG 原生 200 DPI 基准驱动
 │   ├── zc310-png          # zc310 原生 PNG 适配器
 │   ├── ofdgo-png          # ofdgo 原生 PNG 适配器
-│   ├── ofdmanager-cli     # ofdmanager CLI（OFD→PDF/TXT、原生 PNG）
+│   ├── feuvan-ofdmanager-cli # feuvan/ofdmanager CLI（OFD→PDF/TXT、原生 PNG）
 │   ├── output/             # OFD→PDF 转换结果
 ├── cmd/
 │   ├── ofdgo-convert/

@@ -264,8 +264,8 @@ javac -cp "$CP" java/Ofd2Png.java
 
 # Rust 1.93+；ofdmanager 取 GitHub 默认分支最新代码，使用上游 Cargo.lock。
 cargo install --git https://github.com/feuvan/ofdmanager \
-  --locked --bin ofd-cli --root /tmp/ofdmanager-install ofd-cli
-cp /tmp/ofdmanager-install/bin/ofd-cli bin/ofdmanager-cli
+  --locked --bin ofd-cli --root /tmp/ofdmanager-install ofdmanager-cli
+cp /tmp/ofdmanager-install/bin/ofd-cli bin/feuvan-ofdmanager-cli
 # sOFD CLI、ofdrw-rs 原生库按 README 的现有构建说明准备。
 
 # 全部 11 个原生转换器，固定 200 DPI。

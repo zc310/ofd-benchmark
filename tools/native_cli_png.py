@@ -34,7 +34,7 @@ def convert(library, input_file, output):
         # The upstream CLI renders one page per invocation. Include repeated
         # parsing/font discovery in the measured end-to-end cost, do not crop.
         for index in range(document_pages(input_file)):
-            subprocess.run([str(binary_dir / 'ofdmanager-cli'), 'render', input_file,
+            subprocess.run([str(binary_dir / 'feuvan-ofdmanager-cli'), 'render', input_file,
                             str(output / f'page_{index + 1}.png'),
                             '--dpi', '200', '--page', str(index)], check=True)
     elif library == 'sofd':

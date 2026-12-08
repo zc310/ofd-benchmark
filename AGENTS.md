@@ -145,7 +145,7 @@ ofd-benchmark/
 │   ├── pdf2ofd-benchmark      # PDF→OFD 主测试程序
 │   ├── ofd-converter          # zc310 通用转换器（PDF→OFD / OFD→PDF/TXT）
 │   ├── ofdgo-convert          # Go ofdgo OFD→PDF 转换器
-│   ├── ofdmanager-cli         # ofdmanager CLI（OFD→PDF/TXT、原生 PNG）
+│   ├── feuvan-ofdmanager-cli  # feuvan/ofdmanager CLI（OFD→PDF/TXT、原生 PNG）
 │   ├── ofdgo-pdf2ofd          # Go ofdgo PDF→OFD 转换器
 │   ├── zc310-convert          # Go 转换器
 │   ├── python/                # Python 脚本副本
