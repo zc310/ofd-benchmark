@@ -175,7 +175,6 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [1.22s, 1.42s, 2.65s, 3.18s, 2.57s, 2.02s]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [257ms, 580ms, 1.47s, 8.69s, 423ms, 922ms]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
         - id: ofd-cpu
           headers: [转换器, hello.ofd, ano.ofd, intro.ofd, 1000-pages.ofd, 999.ofd, zsbk.ofd]
           winner: min
@@ -187,7 +186,6 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [2.15s, 3.83s, 6.96s, 9.77s, 5.53s, 5.61s]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [421ms, 1.26s, 2.52s, 13.55s, 872ms, 1.71s]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
         - id: ofd-memory
           headers: [转换器, hello.ofd, ano.ofd, intro.ofd, 1000-pages.ofd, 999.ofd, zsbk.ofd]
           winner: min
@@ -199,7 +197,6 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [303.44MB, 583.31MB, 537.24MB, 548.91MB, 972.57MB, 710.39MB]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [100.00MB, 148.82MB, 269.46MB, 1076.36MB, 133.90MB, 188.36MB]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
         - id: ofd-pdf-size
           headers: [转换器, hello.ofd, ano.ofd, intro.ofd, 1000-pages.ofd, 999.ofd, zsbk.ofd]
           winner: min
@@ -211,7 +208,6 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [11.31MB, 18.93MB, 9.38MB, 2.00MB, 28.98MB, 21.03MB]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [1.64KB, 196.51KB, 1.08MB, 9.18MB, 82.92KB, 559.27KB]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
         - id: ofd-text-extraction
           headers: [转换器, hello.ofd, ano.ofd, intro.ofd, 1000-pages.ofd, 999.ofd, zsbk.ofd]
           winner: max
@@ -223,7 +219,6 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: ["22", "7282", "5550", "242999", "3934", "1162"]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: ["31", "6489", "9614", "325999", "4249", "1938"]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
         - id: ofd-pixel-similarity
           headers: [转换器, hello.ofd, ano.ofd, intro.ofd, 1000-pages.ofd, 999.ofd, zsbk.ofd]
           winner: max
@@ -237,7 +232,6 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [99.6254%, 99.7121%, 99.2703%, 99.7592%, 98.4226%, 99.3930%]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [99.0101%, 97.5476%, 96.3040%, 97.5646%, 95.8150%, 94.3882%]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
         - id: ofd-ssim
           headers: [转换器, hello.ofd, ano.ofd, intro.ofd, 1000-pages.ofd, 999.ofd, zsbk.ofd]
           winner: max
@@ -249,7 +243,6 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [98.4593%, 96.4976%, 96.4117%, 99.7294%, 94.1317%, 97.7588%]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [96.6270%, 73.1689%, 89.2050%, 90.1236%, 73.7348%, 79.3245%]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
         - id: ofd-content-similarity
           headers: [转换器, hello.ofd, ano.ofd, intro.ofd, 1000-pages.ofd, 999.ofd, zsbk.ofd]
           winner: max
@@ -261,7 +254,6 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [67.0568%, 96.6954%, 98.7733%, 99.7238%, 79.4245%, 99.2765%]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [12.9386%, 62.6689%, 91.9556%, 97.2061%, 43.5136%, 93.3086%]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
         - id: ofd-foreground-f1
           headers: [转换器, hello.ofd, ano.ofd, intro.ofd, 1000-pages.ofd, 999.ofd, zsbk.ofd]
           winner: max
@@ -273,7 +265,6 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [84.5922%, 98.3994%, 99.7659%, 100.0000%, 98.0404%, 99.9994%]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [6.0813%, 4.8266%, 92.9024%, 99.2122%, 11.4722%, 20.4144%]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
         - id: ofd-size-ratio
           headers: [转换器, hello.ofd, ano.ofd, intro.ofd, 1000-pages.ofd, 999.ofd, zsbk.ofd]
           winner: min
@@ -285,7 +276,6 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: ["3289.73", "21.44", "1.40", "1.05", "371.25", "13.37"]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: ["0.47", "0.22", "0.16", "4.83", "1.04", "0.35"]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
         - id: ofd-text-similarity
           headers: [转换器, hello.ofd, ano.ofd, intro.ofd, 1000-pages.ofd, 999.ofd, zsbk.ofd]
           winner: max
@@ -299,7 +289,6 @@ reports:
             - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [100.0000%, 72.6644%, 38.2801%, 100.0000%, 100.0000%, 93.4673%]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [10.8108%, 97.3262%, 5.8607%, 83.3078%, 41.2362%, 4.8555%]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [FAILED, FAILED, FAILED, FAILED, FAILED, FAILED]}
     - id: pdf-to-ofd
       tables:
         - id: pdf-speed

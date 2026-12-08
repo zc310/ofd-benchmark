@@ -431,7 +431,6 @@ func updateLibraryVersions(doc *string, reportID string, versions map[string]str
 			{"| [go-xiaoqidun-ofdgo]", ofdgo},
 			{"| [java-ofdrw]", ofdrw},
 			{"| [dotnet-sdhzth-ofdrwnet]", versions["github.com/sdhzth/ofdrwnet"]},
-			{"| [rust-feuvan-ofdmanager]", versions["github.com/feuvan/ofdmanager"]},
 		} {
 			if update.version == "" {
 				return fmt.Errorf("missing PDF converter version for %s", update.prefix)

@@ -8,7 +8,7 @@
 
 | 方向      | 文档                                     | 对比内容                                                                                     |
 |-----------|------------------------------------------|----------------------------------------------------------------------------------------------|
-| OFD → PDF | [docs/ofd-to-pdf.md](docs/ofd-to-pdf.md) | 7 种转换器（Go×2 / Rust×2 / Java / Node / .NET）的速度、文件大小、文本提取与数科版式还原度 |
+| OFD → PDF | [docs/ofd-to-pdf.md](docs/ofd-to-pdf.md) | 6 种转换器（Go×2 / Rust×1 / Java / Node / .NET）的速度、文件大小、文本提取与数科版式还原度 |
 | PDF → OFD | [docs/pdf-to-ofd.md](docs/pdf-to-ofd.md) | 4 种转换器（zc310 / ofdgo / ofdrw / jsOFD）的速度、文件大小与回环还原度 |
 | OFD → PNG | [docs/ofd-to-png.md](docs/ofd-to-png.md) | 11 个原生 200 DPI 转换器的速度、体积与数科直接导出 PNG 的还原度，不使用 PDF 中转 |
 
@@ -122,7 +122,7 @@ ofd-benchmark/
 │   ├── ofd2png-benchmark   # OFD→PNG 原生 200 DPI 基准驱动
 │   ├── zc310-png          # zc310 原生 PNG 适配器
 │   ├── ofdgo-png          # ofdgo 原生 PNG 适配器
-│   ├── feuvan-ofdmanager-cli # feuvan/ofdmanager CLI（OFD→PDF/TXT、原生 PNG）
+│   ├── feuvan-ofdmanager-cli # feuvan/ofdmanager CLI（原生 PNG 渲染；上游亦支持 PDF/TXT）
 │   ├── output/             # OFD→PDF 转换结果
 ├── cmd/
 │   ├── ofdgo-convert/

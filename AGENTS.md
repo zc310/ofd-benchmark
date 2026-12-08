@@ -145,7 +145,7 @@ ofd-benchmark/
 │   ├── pdf2ofd-benchmark      # PDF→OFD 主测试程序
 │   ├── ofd-converter          # zc310 通用转换器（PDF→OFD / OFD→PDF/TXT）
 │   ├── ofdgo-convert          # Go ofdgo OFD→PDF 转换器
-│   ├── feuvan-ofdmanager-cli  # feuvan/ofdmanager CLI（OFD→PDF/TXT、原生 PNG）
+│   ├── feuvan-ofdmanager-cli  # feuvan/ofdmanager CLI（原生 PNG 渲染；上游亦支持 PDF/TXT）
 │   ├── ofdgo-pdf2ofd          # Go ofdgo PDF→OFD 转换器
 │   ├── zc310-convert          # Go 转换器
 │   ├── python/                # Python 脚本副本
@@ -230,7 +230,7 @@ GOWORK=off go run ./tools/gen-libraries -check   # 校验 md 与数据源一致�
 
 - `go-ofdrw-rs` 仅参与原生 200 DPI PNG 评测，已移出 OFD→PDF 评测、PDF 结果表与 Release PDF/OFD 打包；保留 Go bindings 依赖及 PNG 所需原生库。
 - `dotnet-sdhzth-ofdrwnet`（NetOfd）已接入 OFD→PDF 与原生 200 DPI PNG 评测；取默认分支最新并记录当次 commit，其 PDF 输出体积明显偏大（内嵌字体/图像资源未优化），阅读结果时注意。
-- `rust-feuvan-ofdmanager` 已接入 OFD→PDF 与原生 200 DPI PNG 评测（CLI `convert` 输出可搜索 PDF）；取默认分支最新并记录当次 commit。其渲染 mask 有 4GB 像素上限，默认 300 DPI 下 `zsbk`/`intro` 会因超限失败（`--dpi 150` 可成功），CI 按默认 DPI 记录。
+- `rust-feuvan-ofdmanager` 仅参与原生 200 DPI PNG 评测，已移出 OFD→PDF 评测、结果表及 Release PDF 打包（PDF 转换耗时过长）；取默认分支最新并记录当次 commit。其渲染 mask 有 4GB 像素上限，`intro` 的图像相似度指标会因超限失败，速度/大小仍可测，CI 按 200 DPI 默认参数记录。
 - `easyofd-rust` 已移出全部评测、CI 构建及结果表；仅在库汇总表保留介绍。
 - `python-ofdreader` 已移出基准配置与结果表，也不再作为 easyofd 的回退；旧独立脚本仅保留供参考
 - `python-easyofd` 已移出 OFD→PDF 评测、CI 依赖安装、结果表及 Release 打包；旧独立脚本仅供参考，库汇总表保留介绍。

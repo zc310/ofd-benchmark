@@ -20,7 +20,6 @@ LIBRARIES = {
     'ofdbox-folio': ('rust-ofdbox-folio', None),
     'ofd-to-pdf-node': ('node-ofd2pdf', None),
     'ofdrwnet': ('dotnet-sdhzth-ofdrwnet', None),
-    'ofdmanager': ('rust-feuvan-ofdmanager', None),
     'jsofd': (None, 'node-jsofd'),
 }
 LIBRARY_URLS = {
@@ -30,7 +29,6 @@ LIBRARY_URLS = {
     'ofdbox-folio': 'https://github.com/ofdbox/ofdbox-folio',
     'ofd-to-pdf-node': 'https://www.npmjs.com/package/@miconvert/ofd-to-pdf',
     'ofdrwnet': 'https://github.com/sdhzth/ofdrwnet',
-    'ofdmanager': 'https://github.com/feuvan/ofdmanager',
     'jsofd': 'https://github.com/Hufe921/jsOFD',
 }
 OFD_SAMPLES = ('hello', 'ano', 'intro', '1000-pages', '999', 'zsbk')

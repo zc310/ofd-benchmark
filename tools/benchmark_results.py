@@ -12,7 +12,6 @@ OFD_CONVERTER_ROWS = {
     "java-ofdrw": "java-ofdrw",
     "node-ofd2pdf": "node-ofd-to-pdf",
     "dotnet-sdhzth-ofdrwnet": "dotnet-sdhzth-ofdrwnet",
-    "rust-feuvan-ofdmanager": "rust-feuvan-ofdmanager",
 }
 
 PDF_CONVERTER_ROWS = {
