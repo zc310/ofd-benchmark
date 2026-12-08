@@ -14,7 +14,7 @@
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 36e6877bf5d0b989cd824c3c74241533ae1f90ea | 原生 CPU 渲染，200 DPI |
 | [rust-sOFD](https://github.com/emfox/sOFD) | c11e26729e1ebae0f99a965cb5a0db00403cb5f4 | 原生 CLI `convert --format png --dpi 200` |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.5.3 | 原生 AWT `ImageMaker(reader, 200.0 / 25.4)`（200 DPI） |
-| [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 414227efcf6477f90caaef57709dcd1fbf88857a | 原生 CLI `render --dpi 200 --page n`（200 DPI） |
+| [rust-ofdmanager](https://github.com/feuvan/ofdmanager) | 183e7521df714cfdb4e41705667c8e166086a2b4 | 原生 CLI `render --dpi 200 --page n`（200 DPI） |
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | af6d562a649df85487e91b88375894a6049ad4de | `rofd-render` Cairo 原生渲染，200 DPI / 白底 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | c0f1ed183b9a4502d5ac7b4f203bef9cabfe7307 | `OfdImageMaker` Skia 原生渲染，200 DPI / 白底 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36 | `ofd-core::render_page_png`，200 DPI |
@@ -263,7 +263,7 @@ javac -cp "$CP" java/Ofd2Png.java
 
 # Rust 1.93+；固定源码 revision，使用上游 Cargo.lock。
 cargo install --git https://github.com/feuvan/ofdmanager \
-  --rev 414227efcf6477f90caaef57709dcd1fbf88857a \
+  --rev 183e7521df714cfdb4e41705667c8e166086a2b4 \
   --locked --bin ofd-cli --root /tmp/ofdmanager-install ofd-cli
 cp /tmp/ofdmanager-install/bin/ofd-cli bin/ofdmanager-cli
 # sOFD CLI、ofdrw-rs 原生库按 README 的现有构建说明准备。
