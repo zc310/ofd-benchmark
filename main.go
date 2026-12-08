@@ -80,7 +80,7 @@ func main() {
 		},
 		"ofdmanager": {
 			Name:       "rust-feuvan-ofdmanager",
-			Command:    []string{filepath.Join(binDir, "ofdmanager-cli"), "convert", inputFile, filepath.Join(outputDir, "output_ofdmanager.pdf")},
+			Command:    []string{filepath.Join(binDir, "ofdmanager-cli"), "convert", inputFile, filepath.Join(outputDir, "output_ofdmanager.pdf"), "--dpi", "150"},
 			OutputFile: filepath.Join(outputDir, "output_ofdmanager.pdf"),
 		},
 	}

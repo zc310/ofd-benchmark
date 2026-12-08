@@ -25,7 +25,7 @@ func main() {
 	}
 	defer pdfFile.Close()
 
-	if err := converter.PDF(context.Background(), inputFile, pdfFile); err != nil {
+	if err := converter.PDF(context.Background(), inputFile, pdfFile, converter.DPI(150)); err != nil {
 		log.Fatal(err)
 	}
 }

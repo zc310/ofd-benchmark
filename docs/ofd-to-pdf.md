@@ -26,6 +26,7 @@
 <!-- benchmark-environment:end -->
 - 系统已安装 `apt-get install fonts-wqy-zenhei fonts-noto-cjk`
 - 测试前运行 `bash tools/install-fonts.sh`，下载 `doc-foundertype.zip`、`doc-zhongyi-etc.zip`、`latin-fonts.zip` 并安装到用户目录 `~/.local/share/fonts/hanzi-fonts/`，随后刷新字体缓存。字体下载链接与依赖安装命令见 [README：快速开始](../README.md#快速开始)；GitHub Actions 已加入此准备步骤。
+- 栅格化 DPI：`rust-feuvan-ofdmanager`（`--dpi 150`）、`go-zc310-ofd`（`converter.DPI(150)`）、`go-xiaoqidun-ofdgo`（`WithDPI(150)`）、`node-ofd-to-pdf`（`dpi: 150`）统一为 150 DPI；`rust-ofdbox-folio`、`java-ofdrw`、`dotnet-sdhzth-ofdrwnet` 的 PDF 导出无 DPI 参数（矢量/内嵌资源）。
 
 > 所有转换器均由 GitHub Actions 在上述环境统一评测。转换耗时、文件大小、文本提取及像素比较分别记录。
 

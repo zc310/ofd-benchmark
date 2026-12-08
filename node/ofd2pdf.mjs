@@ -20,9 +20,9 @@ try {
     const ofdBytes = fs.readFileSync(inputPath);
     let pdfBytes;
     try {
-        pdfBytes = await convertCjs(ofdBytes, { silent: true });
+        pdfBytes = await convertCjs(ofdBytes, { silent: true, dpi: 150 });
     } catch (cjsError) {
-        pdfBytes = await convertEsm(ofdBytes, { silent: true });
+        pdfBytes = await convertEsm(ofdBytes, { silent: true, dpi: 150 });
     }
     fs.writeFileSync(outputPath, pdfBytes);
     console.log(`Converted: ${inputPath} -> ${outputPath}`);

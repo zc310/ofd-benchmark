@@ -38,7 +38,7 @@ func main() {
 	}
 	defer pdfFile.Close()
 
-	renderer := ofdgo.NewRenderer(reader, ofdgo.WithAnnotations(true))
+	renderer := ofdgo.NewRenderer(reader, ofdgo.WithAnnotations(true), ofdgo.WithDPI(150))
 
 	if err := renderer.RenderToMultiPagePDF(pdfFile); err != nil {
 		log.Fatal(err)
