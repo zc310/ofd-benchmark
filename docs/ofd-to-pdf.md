@@ -6,15 +6,15 @@
 
 ## 测试库
 
-| 库 | 版本 |
-|---|---|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | v0.2.8-0.20261208043334-9ee67a645a3d |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.3.5-0.20261208025611-3ea06a07ae84 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | `36e6877` |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.5.3 |
-| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 0.2.3 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | c0f1ed183b9a4502d5ac7b4f203bef9cabfe7307 |
-| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 183e7521df714cfdb4e41705667c8e166086a2b4 |
+| 库 | 版本 | 说明 |
+|---|---|---|
+| [go-zc310-ofd](https://github.com/zc310/ofd) | v0.2.8-0.20261208043334-9ee67a645a3d | `converter.PDF`，150 DPI |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.3.5-0.20261208025611-3ea06a07ae84 | `ofdgo.RenderToMultiPagePDF`，150 DPI |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | `36e6877` | 原生 CPU 渲染，fontconfig 定位字体（无 DPI 参数） |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.5.3 | `PDFExporterPDFBox`（无 DPI 参数） |
+| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 0.2.3 | `@miconvert/ofd-to-pdf`，`dpi: 150` |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | c0f1ed183b9a4502d5ac7b4f203bef9cabfe7307 | `ConvertHelper.ToPdf`（无 DPI 参数，PDF 体积偏大） |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 183e7521df714cfdb4e41705667c8e166086a2b4 | CLI `convert --dpi 150`，可搜索 PDF |
 
 ## 测试环境
 

@@ -436,7 +436,7 @@ func updateLibraryVersions(doc *string, reportID string, versions map[string]str
 			if update.version == "" {
 				return fmt.Errorf("missing PDF converter version for %s", update.prefix)
 			}
-			if err := replaceMarkdownTwoColumnRow(doc, update.prefix, update.version); err != nil {
+			if err := replaceMarkdownThreeColumnRow(doc, update.prefix, update.version); err != nil {
 				return err
 			}
 		}
@@ -459,15 +459,15 @@ func updateLibraryVersions(doc *string, reportID string, versions map[string]str
 	return nil
 }
 
-func replaceMarkdownTwoColumnRow(doc *string, rowPrefix, version string) error {
+func replaceMarkdownThreeColumnRow(doc *string, rowPrefix, version string) error {
 	lines := strings.SplitAfter(*doc, "\n")
 	matches := 0
 	for i, line := range lines {
 		if !strings.HasPrefix(line, rowPrefix) {
 			continue
 		}
-		// 版本表每行只有库和版本两列；结果表有多列，用 | 数量区分。
-		if strings.Count(line, "|") != 3 {
+		// 版本表每行有库、版本、说明三列；结果表列数不同，用 | 数量区分。
+		if strings.Count(line, "|") != 4 {
 			continue
 		}
 		cells := strings.Split(line, "|")
