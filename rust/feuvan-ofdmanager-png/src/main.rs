@@ -18,13 +18,39 @@ const MAX_FONT_FAMILY_QUERIES: usize = 4096;
 const MAX_FALLBACK_FONT_FACES: usize = 256;
 const MAX_FALLBACK_FONT_BYTES: u64 = 256 * 1024 * 1024;
 
+// intro 的 mask 累积约 4.3e9 像素（1 字节/像素），默认 4 GiB 会超限；提到 8 GiB。
+const DEFAULT_MAX_MASK_PIXELS: u64 = 8 * 1024 * 1024 * 1024;
+
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
-    if args.len() != 3 {
-        eprintln!("Usage: feuvan-ofdmanager-cli <input.ofd> <output-directory> (200 DPI)");
+    let mut max_mask_pixels = DEFAULT_MAX_MASK_PIXELS;
+    let mut positional: Vec<String> = Vec::new();
+    let mut index = 1;
+    while index < args.len() {
+        match args[index].as_str() {
+            "--max-mask-pixels" => {
+                index += 1;
+                let Some(value) = args.get(index) else {
+                    eprintln!("--max-mask-pixels requires a value");
+                    return ExitCode::from(2);
+                };
+                match value.parse::<u64>() {
+                    Ok(parsed) if parsed > 0 => max_mask_pixels = parsed,
+                    _ => {
+                        eprintln!("--max-mask-pixels must be a positive integer");
+                        return ExitCode::from(2);
+                    }
+                }
+            }
+            other => positional.push(other.to_owned()),
+        }
+        index += 1;
+    }
+    if positional.len() != 2 {
+        eprintln!("Usage: feuvan-ofdmanager-cli <input.ofd> <output-directory> [--max-mask-pixels N] (200 DPI)");
         return ExitCode::from(2);
     }
-    match convert(Path::new(&args[1]), Path::new(&args[2])) {
+    match convert(Path::new(&positional[0]), Path::new(&positional[1]), max_mask_pixels) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
             eprintln!("feuvan-ofdmanager-cli: {error}");
@@ -33,15 +59,18 @@ fn main() -> ExitCode {
     }
 }
 
-fn convert(input: &Path, output: &Path) -> Result<(), Box<dyn std::error::Error>> {
+fn convert(input: &Path, output: &Path, max_mask_pixels: u64) -> Result<(), Box<dyn std::error::Error>> {
     let bytes = fs::read(input)?;
     let package = open(bytes)?;
     if package.documents.len() != 1 {
         return Err(format!("expected exactly one document, found {}", package.documents.len()).into());
     }
     let document = &package.documents[0];
+    let mut limits = ofd_core::render::RenderLimits::default();
+    limits.max_mask_pixels = max_mask_pixels;
     let options = RenderOptions {
         fallback_fonts: load_fallback_fonts(document),
+        limits,
         ..Default::default()
     };
     fs::create_dir_all(output)?;
