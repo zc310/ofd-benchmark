@@ -35,6 +35,9 @@ GOWORK=off cargo build --release --locked --manifest-path rust/ofdbox-folio-conv
 cp rust/target/release/ofdbox-folio-convert bin/ofdbox-folio-convert
 cargo install sofd-cli --git https://github.com/emfox/sOFD --rev c11e26729e1ebae0f99a965cb5a0db00403cb5f4 --locked --bin sofd --root /tmp/sofd-install
 cp /tmp/sofd-install/bin/sofd bin/sofd-cli
+# 自建 ofdmanager PNG CLI（跟踪默认分支最新）
+cargo build --release --manifest-path rust/feuvan-ofdmanager-png/Cargo.toml --target-dir rust/target
+cp rust/target/release/feuvan-ofdmanager-cli bin/feuvan-ofdmanager-cli
 go build -o bin/ofd-benchmark .
 ./bin/ofd-benchmark testdata/ofd-creator/hello.ofd
 
@@ -135,6 +138,7 @@ ofd-benchmark/
 │   └── pdf2ofd-benchmark/  # PDF→OFD 基准驱动
 ├── rust/
 │   ├── ofdbox-folio-convert/ # Rust ofdbox-folio OFD→PDF 转换器
+│   ├── feuvan-ofdmanager-png/ # 自建 ofdmanager 200 DPI PNG 渲染 CLI
 │   └── sofd-convert.sh       # sOFD CLI 结果适配器
 ├── dotnet/
 │   ├── sdhzth-ofdrwnet-pdf/ # .NET NetOfd OFD→PDF 转换器
