@@ -10,7 +10,7 @@
 |---|---|---|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | v0.2.8-0.20261208043334-9ee67a645a3d | `converter.PDF`，150 DPI |
 | [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.3.5 | `ofdgo.RenderToMultiPagePDF`，150 DPI |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | `36e6877` | 原生 CPU 渲染，fontconfig 定位字体（无 DPI 参数） |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 927f67db3bbeffd6dbb13f0e3ec8d5338bd14110 | 原生 CPU 渲染，fontconfig 定位字体（无 DPI 参数） |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.5.3 | `PDFExporterPDFBox`（无 DPI 参数） |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 0.2.3 | `@miconvert/ofd-to-pdf`，`dpi: 150` |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 7109173d6b6be98d1972df3c760e68f089a1dfe8 | `ConvertHelper.ToPdf`（无 DPI 参数，PDF 体积偏大） |
@@ -103,7 +103,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 
 > - `java-ofdrw`: `org.ofdrw:ofdrw-converter:2.5.3`
 > - `node-ofd2pdf`: `npm install @miconvert/ofd-to-pdf`，优先使用 CJS 入口，失败后回退 ESM 入口
-> - `rust-ofdbox-folio`: 固定 Git revision `36e6877`；字体由 `fc-match` 按系统 fontconfig 配置解析，不依赖特定用户目录
+> - `rust-ofdbox-folio`: 跟踪 GitHub 默认分支 `main` 最新代码（不固定 commit）；CI 每次构建取最新代码并把当次实际 commit 记入 `docs/benchmark-results.yaml` 与上方版本表；字体由 `fc-match` 按系统 fontconfig 配置解析，不依赖特定用户目录
 >
 > 各转换器的成功或失败情况以本轮结果表为准。
 
@@ -249,7 +249,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 go build -o bin/ofd-benchmark .
 go build -o bin/ofdgo-convert ./cmd/ofdgo-convert
 go build -o bin/zc310-convert ./cmd/zc310-convert
-cargo build --release --locked --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir rust/target
+cargo build --release --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir rust/target
 cp rust/target/release/ofdbox-folio-convert bin/ofdbox-folio-convert
 
 # 安装质量比较脚本的 Python 依赖

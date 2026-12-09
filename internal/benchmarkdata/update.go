@@ -56,6 +56,7 @@ const (
 	OfdrwArtifact     = "org.ofdrw:ofdrw-converter"
 	OfdmanagerRepo    = "github.com/feuvan/ofdmanager"
 	OfdrwnetRepo      = "github.com/sdhzth/ofdrwnet"
+	OfdboxFolioRepo   = "github.com/ofdbox/ofdbox-folio"
 	EnvironmentOS     = "os"
 	EnvironmentCPU    = "cpu_model"
 	EnvironmentCores  = "logical_cores"

@@ -4,7 +4,7 @@ benchmark_versions:
     github.com/zc310/ofd: v0.2.8-0.20261208043334-9ee67a645a3d
     github.com/xiaoqidun/ofdgo: v1.3.5
     github.com/lihongjie0209/ofdrw-rs/bindings/go: v0.5.0
-    github.com/ofdbox/ofdbox-folio: 36e6877bf5d0b989cd824c3c74241533ae1f90ea
+    github.com/ofdbox/ofdbox-folio: 927f67db3bbeffd6dbb13f0e3ec8d5338bd14110
     github.com/emfox/sOFD: c11e26729e1ebae0f99a965cb5a0db00403cb5f4
     github.com/sdhzth/ofdrwnet: 7109173d6b6be98d1972df3c760e68f089a1dfe8
     github.com/btstream/vofdreader: 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36

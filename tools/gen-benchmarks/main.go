@@ -415,6 +415,7 @@ func updateLibraryVersions(doc *string, reportID string, versions map[string]str
 			{"| [java-ofdrw]", ofdrw},
 			{"| [rust-feuvan-ofdmanager]", versions["github.com/feuvan/ofdmanager"]},
 			{"| [dotnet-sdhzth-ofdrwnet]", versions["github.com/sdhzth/ofdrwnet"]},
+			{"| [rust-ofdbox-folio]", versions["github.com/ofdbox/ofdbox-folio"]},
 		} {
 			if update.version == "" {
 				return fmt.Errorf("missing PNG converter version for %s", update.prefix)
@@ -431,6 +432,7 @@ func updateLibraryVersions(doc *string, reportID string, versions map[string]str
 			{"| [go-xiaoqidun-ofdgo]", ofdgo},
 			{"| [java-ofdrw]", ofdrw},
 			{"| [dotnet-sdhzth-ofdrwnet]", versions["github.com/sdhzth/ofdrwnet"]},
+			{"| [rust-ofdbox-folio]", versions["github.com/ofdbox/ofdbox-folio"]},
 		} {
 			if update.version == "" {
 				return fmt.Errorf("missing PDF converter version for %s", update.prefix)

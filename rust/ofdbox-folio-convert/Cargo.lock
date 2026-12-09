@@ -896,7 +896,7 @@ dependencies = [
 [[package]]
 name = "ofdbox-folio"
 version = "0.0.1"
-source = "git+https://github.com/ofdbox/ofdbox-folio?rev=36e6877bf5d0b989cd824c3c74241533ae1f90ea#36e6877bf5d0b989cd824c3c74241533ae1f90ea"
+source = "git+https://github.com/ofdbox/ofdbox-folio?branch=main#927f67db3bbeffd6dbb13f0e3ec8d5338bd14110"
 dependencies = [
  "ofdbox-folio-ir",
  "ofdbox-folio-ofd",
@@ -917,7 +917,7 @@ dependencies = [
 [[package]]
 name = "ofdbox-folio-ir"
 version = "0.0.1"
-source = "git+https://github.com/ofdbox/ofdbox-folio?rev=36e6877bf5d0b989cd824c3c74241533ae1f90ea#36e6877bf5d0b989cd824c3c74241533ae1f90ea"
+source = "git+https://github.com/ofdbox/ofdbox-folio?branch=main#927f67db3bbeffd6dbb13f0e3ec8d5338bd14110"
 dependencies = [
  "thiserror",
 ]
@@ -925,7 +925,7 @@ dependencies = [
 [[package]]
 name = "ofdbox-folio-ofd"
 version = "0.0.1"
-source = "git+https://github.com/ofdbox/ofdbox-folio?rev=36e6877bf5d0b989cd824c3c74241533ae1f90ea#36e6877bf5d0b989cd824c3c74241533ae1f90ea"
+source = "git+https://github.com/ofdbox/ofdbox-folio?branch=main#927f67db3bbeffd6dbb13f0e3ec8d5338bd14110"
 dependencies = [
  "ofdbox-core",
  "ofdbox-crypto",
@@ -939,7 +939,7 @@ dependencies = [
 [[package]]
 name = "ofdbox-folio-pdf"
 version = "0.0.1"
-source = "git+https://github.com/ofdbox/ofdbox-folio?rev=36e6877bf5d0b989cd824c3c74241533ae1f90ea#36e6877bf5d0b989cd824c3c74241533ae1f90ea"
+source = "git+https://github.com/ofdbox/ofdbox-folio?branch=main#927f67db3bbeffd6dbb13f0e3ec8d5338bd14110"
 dependencies = [
  "bmp",
  "flate2",
@@ -957,7 +957,7 @@ dependencies = [
 [[package]]
 name = "ofdbox-folio-render"
 version = "0.0.1"
-source = "git+https://github.com/ofdbox/ofdbox-folio?rev=36e6877bf5d0b989cd824c3c74241533ae1f90ea#36e6877bf5d0b989cd824c3c74241533ae1f90ea"
+source = "git+https://github.com/ofdbox/ofdbox-folio?branch=main#927f67db3bbeffd6dbb13f0e3ec8d5338bd14110"
 dependencies = [
  "bmp",
  "jpeg-decoder",

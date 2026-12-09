@@ -11,7 +11,7 @@
 | [go-zc310-ofd](https://github.com/zc310/ofd) | v0.2.8-0.20261208043334-9ee67a645a3d | `converter.Image`，PNG / 200 DPI / 白底 |
 | [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.3.5 | `ofdgo.Convert`（`FormatPNG` / `PageOutput`），200 DPI |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | v0.5.0 | 原生 `PagePNG(index, 200)`（200 DPI） |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 36e6877bf5d0b989cd824c3c74241533ae1f90ea | 原生 CPU 渲染，200 DPI |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 927f67db3bbeffd6dbb13f0e3ec8d5338bd14110 | 原生 CPU 渲染，200 DPI |
 | [rust-sOFD](https://github.com/emfox/sOFD) | c11e26729e1ebae0f99a965cb5a0db00403cb5f4 | 原生 CLI `convert --format png --dpi 200` |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.5.3 | 原生 AWT `ImageMaker(reader, 200.0 / 25.4)`（200 DPI） |
 | [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 1575cbb3e250334c4e16f12122af2db8ac1d8854 | 自建 CLI（`rust/feuvan-ofdmanager-png`，基于 ofdmanager-core）一次解析逐页渲染，200 DPI，mask 上限 8 GiB |
@@ -24,7 +24,7 @@
 
 `rust-feuvan-ofdmanager` 使用项目自建 CLI（`rust/feuvan-ofdmanager-png`，基于 ofdmanager-core）：一次解析文档后逐页渲染，重复解析/字体加载不计入耗时；多文档 OFD 会明确拒绝，不静默只测第一个文档。原生 Java `ImageMaker` 的构造参数是**像素/毫米，不是 DPI**。
 
-`rust-feuvan-ofdmanager` 与 `dotnet-sdhzth-ofdrwnet` 不固定源码 commit：CI 每次构建取各自 GitHub 默认分支最新代码，并把当次实际 commit 记录到 `docs/benchmark-results.yaml` 与上方版本表（因此这两个版本号会随每次运行更新）。
+`rust-feuvan-ofdmanager`、`dotnet-sdhzth-ofdrwnet` 与 `rust-ofdbox-folio` 不固定源码 commit：CI 每次构建取各自 GitHub 默认分支最新代码，并把当次实际 commit 记录到 `docs/benchmark-results.yaml` 与上方版本表（因此这三个版本号会随每次运行更新）。
 
 sOFD 与现有 PDF 包装器保持一致：仅在返回码 1 且 stderr 完整匹配缺字警告时，保留完整 PNG 继续质量比较，让缺字反映在画质得分中；其他非零退出、缺页及损坏文件仍记失败。
 
@@ -254,7 +254,8 @@ git clone https://github.com/btstream/vofdreader.git vofdreader
 git -C vofdreader checkout 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
 cargo build --release --locked --manifest-path rust/btstream-vofdreader-png/Cargo.toml --target-dir rust/target
 cp rust/target/release/btstream-vofdreader-png bin/btstream-vofdreader-png
-cargo build --release --locked --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir rust/target
+# Rust；ofdbox-folio 取 GitHub 默认分支最新代码（不固定 commit）。
+cargo build --release --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir rust/target
 cp rust/target/release/ofdbox-folio-convert bin/
 cargo build --release --locked --manifest-path rust/linuxdeepin-rofd-png/Cargo.toml --target-dir rust/target
 cp rust/target/release/linuxdeepin-rofd-png bin/

@@ -83,7 +83,7 @@ python3 tools/compare_pdf2ofd.py 96
 
 ## 运行 OFD→PNG 基准测试
 
-图片评测固定 **200 DPI**，默认运行 11 个原生转换器（zc310 / ofdgo / ofdrw-rs / ofdbox-folio / sOFD / Java ofdrw / ofdmanager / linuxdeepin-rofd / sdhzth-ofdrwnet / vofdreader / ofdrw-viewer）。Python ofd2img / easyofd 图片接口固定 144 DPI 且经过 PDF，Node ofd2pdf 仅提供 PDF 输出，均不参加 PNG 评测；不接受 PDF 中转或放大低 DPI 图片。完整构建及版本固定策略见 `docs/ofd-to-png.md`（rust-feuvan-ofdmanager、dotnet-sdhzth-ofdrwnet 不固定 commit，CI 每次取默认分支最新并记录当次实际 commit）；ofdmanager 使用自建 CLI（`rust/feuvan-ofdmanager-png`）一次解析逐页渲染。
+图片评测固定 **200 DPI**，默认运行 11 个原生转换器（zc310 / ofdgo / ofdrw-rs / ofdbox-folio / sOFD / Java ofdrw / ofdmanager / linuxdeepin-rofd / sdhzth-ofdrwnet / vofdreader / ofdrw-viewer）。Python ofd2img / easyofd 图片接口固定 144 DPI 且经过 PDF，Node ofd2pdf 仅提供 PDF 输出，均不参加 PNG 评测；不接受 PDF 中转或放大低 DPI 图片。完整构建及版本固定策略见 `docs/ofd-to-png.md`（rust-feuvan-ofdmanager、dotnet-sdhzth-ofdrwnet、rust-ofdbox-folio 不固定 commit，CI 每次取默认分支最新并记录当次实际 commit）；ofdmanager 使用自建 CLI（`rust/feuvan-ofdmanager-png`）一次解析逐页渲染。
 
 ```bash
 GOWORK=off go build -o bin/ofd2png-benchmark ./cmd/ofd2png-benchmark
@@ -231,6 +231,7 @@ GOWORK=off go run ./tools/gen-libraries -check   # 校验 md 与数据源一致�
 - `go-ofdrw-rs` 仅参与原生 200 DPI PNG 评测，已移出 OFD→PDF 评测、PDF 结果表与 Release PDF/OFD 打包；保留 Go bindings 依赖及 PNG 所需原生库。
 - `dotnet-sdhzth-ofdrwnet`（NetOfd）已接入 OFD→PDF 与原生 200 DPI PNG 评测；取默认分支最新并记录当次 commit，其 PDF 输出体积明显偏大（内嵌字体/图像资源未优化），阅读结果时注意。
 - `rust-feuvan-ofdmanager` 参与 OFD→PDF 与原生 200 DPI PNG 评测。PNG 使用项目自建 CLI（`rust/feuvan-ofdmanager-png`，基于 ofdmanager-core，一次解析逐页渲染，渲染 mask 上限提至 8 GiB，默认 4 GiB 时 `intro` 会超限）；OFD→PDF 使用上游 CLI `convert`（默认 150 DPI，输出可搜索 PDF），PDF 转换耗时明显偏长，暂保留观察。取默认分支最新并记录当次 commit。
+- `rust-ofdbox-folio` 参与 OFD→PDF 与原生 200 DPI PNG 评测；取默认分支最新并记录当次 commit（不固定 revision），CI 构建不加 `--locked`。
 - `easyofd-rust` 已移出全部评测、CI 构建及结果表；仅在库汇总表保留介绍。
 - `python-ofdreader` 已移出基准配置与结果表，也不再作为 easyofd 的回退；旧独立脚本仅保留供参考
 - `python-easyofd` 已移出 OFD→PDF 评测、CI 依赖安装、结果表及 Release 打包；旧独立脚本仅供参考，库汇总表保留介绍。

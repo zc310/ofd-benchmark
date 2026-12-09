@@ -24,6 +24,7 @@ jobs:
       zc310_ref: ${{ steps.versions.outputs.zc310_ref }}
       ofdgo: ${{ steps.versions.outputs.ofdgo }}
       ofdrw: ${{ steps.versions.outputs.ofdrw }}
+      ofdbox: ${{ steps.versions.outputs.ofdbox }}
     steps:
       - uses: actions/checkout@v7
 
@@ -71,7 +72,8 @@ jobs:
           # libraries are unchanged.
           ofdmanager_ref="$(git ls-remote https://github.com/feuvan/ofdmanager HEAD | awk '{print $1}')"
           ofdrwnet_ref="$(git ls-remote https://github.com/sdhzth/ofdrwnet HEAD | awk '{print $1}')"
-          changed="$(GOWORK=off go run ./tools/benchmark-versions -yaml docs/benchmark-results.yaml -zc310 "$zc310" -ofdgo "$ofdgo" -ofdrw "$ofdrw" -ofdmanager "$ofdmanager_ref" -ofdrwnet "$ofdrwnet_ref" -check)"
+          ofdbox_ref="$(git ls-remote https://github.com/ofdbox/ofdbox-folio HEAD | awk '{print $1}')"
+          changed="$(GOWORK=off go run ./tools/benchmark-versions -yaml docs/benchmark-results.yaml -zc310 "$zc310" -ofdgo "$ofdgo" -ofdrw "$ofdrw" -ofdmanager "$ofdmanager_ref" -ofdrwnet "$ofdrwnet_ref" -ofdbox "$ofdbox_ref" -check)"
           zc310_ref="$zc310"
           if [[ "$zc310" =~ -([0-9a-f]{12})$ ]]; then
             short_sha="${BASH_REMATCH[1]}"
@@ -81,8 +83,9 @@ jobs:
           echo "zc310_ref=$zc310_ref" >> "$GITHUB_OUTPUT"
           echo "ofdgo=$ofdgo" >> "$GITHUB_OUTPUT"
           echo "ofdrw=$ofdrw" >> "$GITHUB_OUTPUT"
+          echo "ofdbox=$ofdbox_ref" >> "$GITHUB_OUTPUT"
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
-          echo "zc310=$zc310 ofdgo=$ofdgo ofdrw=$ofdrw changed=$changed"
+          echo "zc310=$zc310 ofdgo=$ofdgo ofdrw=$ofdrw ofdbox=$ofdbox_ref changed=$changed"
 
   update:
     needs: check
@@ -91,6 +94,7 @@ jobs:
     timeout-minutes: 360
     env:
       BENCHMARK_OUTPUT_DIR: /tmp/ofd-benchmark
+      OFDBOX_REF: ${{ needs.check.outputs.ofdbox }}
     steps:
       - uses: actions/checkout@v7
 
@@ -204,7 +208,7 @@ jobs:
           cp rust/target/release/btstream-vofdreader-png bin/btstream-vofdreader-png
           cargo build --release --manifest-path rust/feuvan-ofdmanager-png/Cargo.toml --target-dir rust/target
           cp rust/target/release/feuvan-ofdmanager-cli bin/feuvan-ofdmanager-cli
-          cargo build --release --locked --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir rust/target
+          cargo build --release --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir rust/target
           cp rust/target/release/ofdbox-folio-convert bin/ofdbox-folio-convert
           cargo build --release --locked --manifest-path rust/linuxdeepin-rofd-png/Cargo.toml --target-dir rust/target
           cp rust/target/release/linuxdeepin-rofd-png bin/linuxdeepin-rofd-png
@@ -287,6 +291,7 @@ jobs:
           ZC310_VERSION: ${{ needs.check.outputs.zc310 }}
           OFDGO_VERSION: ${{ needs.check.outputs.ofdgo }}
           OFDRW_VERSION: ${{ needs.check.outputs.ofdrw }}
+          OFDBOX_REF: ${{ needs.check.outputs.ofdbox }}
         shell: bash
         run: |
           os_name="$(. /etc/os-release; printf '%s (%s)' "$PRETTY_NAME" "$(uname -m)")"
@@ -297,7 +302,7 @@ jobs:
           # commit each run actually built instead of pinning it in the workflow.
           ofdmanager_commit="$(git ls-remote https://github.com/feuvan/ofdmanager HEAD | awk '{print $1}')"
           ofdrwnet_commit="$(git -C ofdrwnet rev-parse HEAD)"
-          bin/benchmark-versions -yaml docs/benchmark-results.yaml -zc310 "$ZC310_VERSION" -ofdgo "$OFDGO_VERSION" -ofdrw "$OFDRW_VERSION" -ofdmanager "$ofdmanager_commit" -ofdrwnet "$ofdrwnet_commit" -os "$os_name" -cpu "$cpu_model" -cores "$cores" -memory "$memory" -write
+          bin/benchmark-versions -yaml docs/benchmark-results.yaml -zc310 "$ZC310_VERSION" -ofdgo "$OFDGO_VERSION" -ofdrw "$OFDRW_VERSION" -ofdmanager "$ofdmanager_commit" -ofdrwnet "$ofdrwnet_commit" -ofdbox "$OFDBOX_REF" -os "$os_name" -cpu "$cpu_model" -cores "$cores" -memory "$memory" -write
 
       - name: Generate Markdown reports
         run: |

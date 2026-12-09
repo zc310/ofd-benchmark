@@ -15,6 +15,7 @@ func main() {
 	ofdrw := flag.String("ofdrw", "", "tested org.ofdrw:ofdrw-converter version")
 	ofdmanager := flag.String("ofdmanager", "", "tested github.com/feuvan/ofdmanager commit (default branch HEAD)")
 	ofdrwnet := flag.String("ofdrwnet", "", "tested github.com/sdhzth/ofdrwnet commit (default branch HEAD)")
+	ofdbox := flag.String("ofdbox", "", "tested github.com/ofdbox/ofdbox-folio commit (default branch HEAD)")
 	osName := flag.String("os", "", "tested operating system")
 	cpu := flag.String("cpu", "", "tested CPU model and architecture")
 	cores := flag.String("cores", "", "number of logical CPU cores")
@@ -43,6 +44,9 @@ func main() {
 		if *ofdrwnet != "" && versions[benchmarkdata.OfdrwnetRepo] != *ofdrwnet {
 			changed = true
 		}
+		if *ofdbox != "" && versions[benchmarkdata.OfdboxFolioRepo] != *ofdbox {
+			changed = true
+		}
 		if changed {
 			fmt.Println("true")
 		} else {
@@ -59,6 +63,9 @@ func main() {
 	}
 	if *ofdrwnet != "" {
 		extras[benchmarkdata.OfdrwnetRepo] = *ofdrwnet
+	}
+	if *ofdbox != "" {
+		extras[benchmarkdata.OfdboxFolioRepo] = *ofdbox
 	}
 	if len(extras) > 0 {
 		if err := benchmarkdata.WriteVersionsExtra(*path, extras); err != nil {
