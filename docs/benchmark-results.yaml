@@ -2,19 +2,19 @@
 # Values are strings to preserve display precision/units; FAILED means no result.
 benchmark_versions:
     github.com/zc310/ofd: v0.2.8-0.20261208043334-9ee67a645a3d
-    github.com/xiaoqidun/ofdgo: v1.3.5
+    github.com/xiaoqidun/ofdgo: v1.3.6
     github.com/lihongjie0209/ofdrw-rs/bindings/go: v0.5.0
     github.com/ofdbox/ofdbox-folio: 927f67db3bbeffd6dbb13f0e3ec8d5338bd14110
     github.com/emfox/sOFD: c11e26729e1ebae0f99a965cb5a0db00403cb5f4
     github.com/sdhzth/ofdrwnet: 7109173d6b6be98d1972df3c760e68f089a1dfe8
     github.com/btstream/vofdreader: 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
     github.com/feuvan/ofdmanager: 1575cbb3e250334c4e16f12122af2db8ac1d8854
-    org.ofdrw:ofdrw-converter: 2.5.3
+    org.ofdrw:ofdrw-converter: 2.5.4
 benchmark_environment:
     os: Ubuntu 24.04.5 LTS (x86_64)
-    cpu_model: AMD EPYC 9V45 96-Core Processor
+    cpu_model: Intel(R) Xeon(R) 6975P-C
     logical_cores: "4"
-    memory: 15.6 GiB
+    memory: 15.3 GiB
 reports:
     - id: ofd-to-png
       tables:
@@ -23,72 +23,72 @@ reports:
           winner: min
           wins: true
           rows:
-            - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [328ms, 4.67s, 1.06s]}
-            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [107ms, 1.00s, 335ms]}
-            - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [3.22s, 20.03s, 3.55s]}
-            - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [274ms, 4.26s, 718ms]}
-            - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [653ms, 8.47s, 1.94s]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [151ms, 1.81s, 374ms]}
-            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [1.37s, 5.97s, 1.87s]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [253ms, 3.03s, 742ms]}
-            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [576ms, 6.28s, 2.04s]}
-            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [157ms, 3.17s, 469ms]}
-            - {label: '[node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)', values: [909ms, 11.49s, 2.16s]}
+            - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [400ms, 5.82s, 1.29s]}
+            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [112ms, 1.17s, 337ms]}
+            - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [6.83s, 29.78s, 5.86s]}
+            - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [346ms, 5.56s, 915ms]}
+            - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [742ms, 9.67s, 2.31s]}
+            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [189ms, 1.99s, 485ms]}
+            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [1.60s, 7.22s, 2.11s]}
+            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [388ms, 4.19s, 1.10s]}
+            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [675ms, 7.42s, 2.33s]}
+            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [158ms, 3.66s, 579ms]}
+            - {label: '[node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)', values: [1.07s, 13.75s, 2.53s]}
         - id: png-cpu
           headers: [转换器, 999.ofd, intro.ofd, zsbk.ofd]
           winner: min
           wins: true
           rows:
-            - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [341ms, 4.72s, 1.09s]}
-            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [200ms, 3.41s, 836ms]}
-            - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [3.22s, 20.06s, 3.55s]}
-            - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [274ms, 4.29s, 748ms]}
-            - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [645ms, 8.47s, 1.94s]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [151ms, 1.81s, 374ms]}
-            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [3.41s, 9.56s, 4.36s]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [253ms, 3.03s, 742ms]}
-            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [662ms, 6.78s, 2.16s]}
-            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [156ms, 3.17s, 469ms]}
-            - {label: '[node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)', values: [1.20s, 12.92s, 2.54s]}
+            - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [417ms, 5.89s, 1.34s]}
+            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [224ms, 4.05s, 947ms]}
+            - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [6.83s, 29.81s, 5.87s]}
+            - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [346ms, 5.60s, 950ms]}
+            - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [721ms, 9.67s, 2.31s]}
+            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [189ms, 1.99s, 485ms]}
+            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [4.13s, 11.63s, 5.11s]}
+            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [388ms, 4.19s, 1.10s]}
+            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [811ms, 8.07s, 2.48s]}
+            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [158ms, 3.66s, 579ms]}
+            - {label: '[node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)', values: [1.41s, 15.56s, 3.02s]}
         - id: png-memory
           headers: [转换器, 999.ofd, intro.ofd, zsbk.ofd]
           winner: min
           wins: true
           rows:
-            - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [154.90MB, 225.43MB, 286.64MB]}
-            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [107.95MB, 288.62MB, 226.08MB]}
-            - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [70.76MB, 243.08MB, 149.94MB]}
-            - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [116.85MB, 151.97MB, 210.99MB]}
-            - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [223.47MB, 190.37MB, 209.06MB]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [95.22MB, 104.19MB, 158.12MB]}
-            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [401.16MB, 561.91MB, 430.03MB]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [178.18MB, 209.80MB, 325.91MB]}
-            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [107.26MB, 236.54MB, 205.82MB]}
-            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [38.98MB, 81.89MB, 91.35MB]}
-            - {label: '[node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)', values: [322.48MB, 479.24MB, 439.47MB]}
+            - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [155.13MB, 223.69MB, 286.58MB]}
+            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [124.30MB, 186.57MB, 208.66MB]}
+            - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [80.81MB, 216.15MB, 149.73MB]}
+            - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [116.94MB, 152.04MB, 216.69MB]}
+            - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [223.60MB, 190.26MB, 205.10MB]}
+            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [95.31MB, 97.04MB, 157.81MB]}
+            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [405.46MB, 438.65MB, 446.16MB]}
+            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [178.15MB, 209.81MB, 325.92MB]}
+            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [109.65MB, 237.79MB, 207.06MB]}
+            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [38.86MB, 70.68MB, 88.79MB]}
+            - {label: '[node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)', values: [321.56MB, 479.29MB, 412.49MB]}
         - id: png-ms-per-page
           headers: [转换器, 999.ofd, intro.ofd, zsbk.ofd]
           winner: min
           wins: true
           rows:
-            - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [65.57ms, 111.10ms, 530.01ms]}
-            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [21.35ms, 23.83ms, 167.66ms]}
-            - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [644.83ms, 476.85ms, 1773.91ms]}
-            - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [54.83ms, 101.37ms, 359.15ms]}
-            - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [130.67ms, 201.77ms, 969.60ms]}
-            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [30.15ms, 43.09ms, 186.97ms]}
-            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [273.81ms, 142.17ms, 934.76ms]}
-            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [50.56ms, 72.22ms, 371.13ms]}
-            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [115.17ms, 149.51ms, 1021.15ms]}
-            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [31.30ms, 75.48ms, 234.52ms]}
-            - {label: '[node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)', values: [181.73ms, 273.58ms, 1080.70ms]}
+            - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [79.91ms, 138.47ms, 646.91ms]}
+            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [22.45ms, 27.79ms, 168.67ms]}
+            - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [1365.23ms, 709.08ms, 2931.30ms]}
+            - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [69.28ms, 132.44ms, 457.73ms]}
+            - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [148.33ms, 230.36ms, 1156.66ms]}
+            - {label: '[rust-sOFD](https://github.com/emfox/sOFD)', values: [37.88ms, 47.44ms, 242.51ms]}
+            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [319.28ms, 171.86ms, 1057.42ms]}
+            - {label: '[rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)', values: [77.68ms, 99.80ms, 551.98ms]}
+            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [135.04ms, 176.69ms, 1164.67ms]}
+            - {label: '[rust-btstream-vofdreader](https://github.com/btstream/vofdreader)', values: [31.68ms, 87.09ms, 289.38ms]}
+            - {label: '[node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)', values: [213.22ms, 327.29ms, 1266.54ms]}
         - id: png-size
           headers: [转换器, 999.ofd, intro.ofd, zsbk.ofd]
           winner: min
           wins: true
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [1.82MB, 42.29MB, 7.05MB]}
-            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [1.73MB, 45.52MB, 7.78MB]}
+            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [1.68MB, 44.37MB, 7.58MB]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [972.55KB, 40.02MB, 7.35MB]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [1.41MB, 43.16MB, 3.92MB]}
             - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [1.85MB, 22.28MB, 7.33MB]}
@@ -120,7 +120,7 @@ reports:
           wins: true
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [96.3495%, 98.6013%, 92.7654%]}
-            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [96.8847%, 98.5256%, 90.5931%]}
+            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [96.8847%, 98.5255%, 90.5936%]}
             - {label: '[go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)', values: [96.8824%, 97.1827%, 89.5420%]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [96.7114%, 95.7257%, 84.3126%]}
             - {label: '[rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)', values: [96.8055%, 85.1589%, 90.9853%]}
@@ -169,43 +169,43 @@ reports:
           winner: min
           wins: true
           rows:
-            - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [87ms, 102ms, 281ms, 101ms, 123ms, 144ms]}
-            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [38ms, 96ms, 156ms, 64ms, 79ms, 155ms]}
-            - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [99ms, 153ms, 369ms, 4.18s, 268ms, 231ms]}
-            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [1.14s, 1.33s, 2.59s, 2.66s, 2.21s, 1.91s]}
-            - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [195ms, 486ms, 1.22s, 6.84s, 368ms, 742ms]}
-            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [1.34s, 171ms, 2.37s, 16.59s, 484ms, 3.31s]}
+            - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [1.14s, 119ms, 317ms, 122ms, 142ms, 175ms]}
+            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [26ms, 71ms, 165ms, 53ms, 76ms, 117ms]}
+            - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [116ms, 141ms, 452ms, 5.32s, 332ms, 274ms]}
+            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [1.24s, 1.44s, 2.69s, 3.11s, 2.36s, 2.05s]}
+            - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [233ms, 606ms, 1.52s, 8.98s, 421ms, 918ms]}
+            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [100ms, 200ms, 2.63s, 19.08s, 413ms, 3.84s]}
         - id: ofd-cpu
           headers: [转换器, hello.ofd, ano.ofd, intro.ofd, 1000-pages.ofd, 999.ofd, zsbk.ofd]
           winner: min
           wins: true
           rows:
-            - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [65ms, 111ms, 323ms, 120ms, 131ms, 158ms]}
-            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [42ms, 117ms, 410ms, 135ms, 97ms, 171ms]}
-            - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [94ms, 152ms, 368ms, 4.18s, 268ms, 231ms]}
-            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [1.95s, 3.32s, 6.42s, 7.86s, 4.59s, 4.92s]}
-            - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [338ms, 1.03s, 2.17s, 10.44s, 760ms, 1.40s]}
-            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [102ms, 168ms, 2.57s, 16.36s, 355ms, 3.54s]}
+            - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [80ms, 129ms, 368ms, 148ms, 153ms, 194ms]}
+            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [29ms, 86ms, 468ms, 147ms, 94ms, 132ms]}
+            - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [116ms, 139ms, 452ms, 5.32s, 332ms, 274ms]}
+            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [2.26s, 3.86s, 7.03s, 9.52s, 5.49s, 5.84s]}
+            - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [425ms, 1.27s, 2.67s, 13.58s, 857ms, 1.73s]}
+            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [99ms, 199ms, 3.10s, 19.68s, 472ms, 4.19s]}
         - id: ofd-memory
           headers: [转换器, hello.ofd, ano.ofd, intro.ofd, 1000-pages.ofd, 999.ofd, zsbk.ofd]
           winner: min
           wins: true
           rows:
-            - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [61.58MB, 102.40MB, 145.89MB, 31.96MB, 133.54MB, 124.69MB]}
-            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [36.69MB, 67.35MB, 80.00MB, 43.68MB, 82.59MB, 94.29MB]}
-            - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [41.70MB, 32.25MB, 64.12MB, 234.78MB, 68.71MB, 44.11MB]}
-            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [316.24MB, 541.83MB, 681.50MB, 581.29MB, 950.21MB, 725.00MB]}
-            - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [97.82MB, 148.51MB, 269.09MB, 1070.17MB, 132.14MB, 185.01MB]}
-            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [53.06MB, 65.69MB, 194.66MB, 95.40MB, 74.65MB, 234.75MB]}
+            - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [55.98MB, 102.05MB, 150.97MB, 32.30MB, 132.50MB, 124.66MB]}
+            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [36.87MB, 64.00MB, 78.97MB, 39.45MB, 93.66MB, 84.00MB]}
+            - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [36.13MB, 32.22MB, 63.39MB, 238.46MB, 68.67MB, 45.90MB]}
+            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [372.18MB, 591.00MB, 547.75MB, 512.19MB, 1037.42MB, 689.64MB]}
+            - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [101.56MB, 150.36MB, 268.07MB, 1081.40MB, 132.24MB, 188.50MB]}
+            - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [53.56MB, 67.42MB, 197.16MB, 165.60MB, 77.86MB, 236.04MB]}
         - id: ofd-pdf-size
           headers: [转换器, hello.ofd, ano.ofd, intro.ofd, 1000-pages.ofd, 999.ofd, zsbk.ofd]
           winner: min
           wins: true
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [10.01KB, 90.14KB, 7.50MB, 285.67KB, 111.30KB, 1.44MB]}
-            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [4.85KB, 55.15KB, 7.43MB, 344.01KB, 91.19KB, 1.42MB]}
+            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [4.85KB, 55.12KB, 7.43MB, 343.50KB, 89.73KB, 1.35MB]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [81.64KB, 258.43KB, 9.03MB, 32.78MB, 602.89KB, 1.90MB]}
-            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [11.31MB, 18.93MB, 10.61MB, 2.00MB, 28.96MB, 21.44MB]}
+            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [11.31MB, 18.93MB, 9.38MB, 2.00MB, 28.98MB, 21.03MB]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [1.64KB, 196.51KB, 1.08MB, 9.18MB, 82.92KB, 559.27KB]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [8.51KB, 249.45KB, 33.09MB, 102.34MB, 1.24MB, 16.55MB]}
         - id: ofd-text-extraction
@@ -227,9 +227,9 @@ reports:
             hello.ofd: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)'
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [99.6256%, 99.6994%, 99.9274%, 99.4696%, 98.5522%, 99.5107%]}
-            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [99.6281%, 99.7135%, 99.9334%, 99.5904%, 98.5591%, 99.5084%]}
+            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [99.6281%, 99.7135%, 99.9334%, 99.5904%, 98.5595%, 99.5311%]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [99.6143%, 98.8871%, 99.4565%, 99.5158%, 98.4776%, 97.4610%]}
-            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [99.6254%, 99.7121%, 99.2728%, 99.7592%, 98.4144%, 99.3943%]}
+            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [99.6254%, 99.7121%, 99.2703%, 99.7592%, 98.4226%, 99.3930%]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [99.0101%, 97.5476%, 96.3040%, 97.5646%, 95.8150%, 94.3882%]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [99.6139%, 97.8475%, 99.3469%, 98.0191%, 98.5047%, 98.9874%]}
         - id: ofd-ssim
@@ -238,9 +238,9 @@ reports:
           wins: true
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [98.4147%, 96.4019%, 99.9215%, 98.9348%, 94.6114%, 98.2950%]}
-            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [98.4454%, 96.5061%, 99.8261%, 99.3847%, 94.6362%, 98.2859%]}
+            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [98.4454%, 96.5061%, 99.8261%, 99.3847%, 94.6364%, 98.6685%]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [98.5058%, 91.9001%, 97.6073%, 99.2554%, 94.1465%, 92.1541%]}
-            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [98.4593%, 96.4976%, 96.4010%, 99.7294%, 94.0739%, 97.7405%]}
+            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [98.4593%, 96.4976%, 96.4117%, 99.7294%, 94.1317%, 97.7588%]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [96.6270%, 73.1689%, 89.2050%, 90.1236%, 73.7348%, 79.3245%]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [98.5031%, 78.8223%, 97.2629%, 91.8316%, 94.2494%, 96.8262%]}
         - id: ofd-content-similarity
@@ -249,9 +249,9 @@ reports:
           wins: true
           rows:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [67.0756%, 96.5414%, 99.8775%, 99.3933%, 80.5243%, 99.4160%]}
-            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [67.2914%, 96.7361%, 99.8822%, 99.5318%, 80.6403%, 99.4131%]}
+            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [67.2914%, 96.7361%, 99.8822%, 99.5318%, 80.6403%, 99.4402%]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [66.0797%, 83.1038%, 97.8565%, 99.4459%, 79.6476%, 96.9594%]}
-            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [67.0568%, 96.6954%, 98.7853%, 99.7238%, 79.3482%, 99.2780%]}
+            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [67.0568%, 96.6954%, 98.7733%, 99.7238%, 79.4245%, 99.2765%]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [12.9386%, 62.6689%, 91.9556%, 97.2061%, 43.5136%, 93.3086%]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [66.0457%, 67.6203%, 98.5921%, 97.7280%, 79.9039%, 98.7910%]}
         - id: ofd-foreground-f1
@@ -262,7 +262,7 @@ reports:
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: [86.4575%, 98.2966%, 99.9999%, 99.9795%, 98.0859%, 100.0000%]}
             - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: [85.4085%, 98.3852%, 99.9993%, 99.9972%, 98.0981%, 100.0000%]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: [82.6337%, 92.0558%, 99.9050%, 99.9997%, 97.5021%, 65.3361%]}
-            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [84.5922%, 98.3994%, 99.7586%, 100.0000%, 97.9947%, 99.9994%]}
+            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: [84.5922%, 98.3994%, 99.7659%, 100.0000%, 98.0404%, 99.9994%]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: [6.0813%, 4.8266%, 92.9024%, 99.2122%, 11.4722%, 20.4144%]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: [82.6182%, 53.3258%, 99.9118%, 99.6811%, 98.0392%, 100.0000%]}
         - id: ofd-size-ratio
@@ -271,9 +271,9 @@ reports:
           rows:
             - {label: 数科版式阅读器, values: [1.00, 1.00, 1.00, 1.00, 1.00, 1.00]}
             - {label: '[go-zc310-ofd](https://github.com/zc310/ofd)', values: ["2.84", "0.10", "1.12", "0.15", "1.39", "0.92"]}
-            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: ["1.38", "0.06", "1.11", "0.18", "1.14", "0.91"]}
+            - {label: '[go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)', values: ["1.38", "0.06", "1.11", "0.18", "1.12", "0.86"]}
             - {label: '[rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)', values: ["23.19", "0.29", "1.35", "17.26", "7.54", "1.21"]}
-            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: ["3289.73", "21.44", "1.58", "1.05", "370.95", "13.63"]}
+            - {label: '[java-ofdrw](https://github.com/ofdrw/ofdrw)', values: ["3289.73", "21.44", "1.40", "1.05", "371.25", "13.37"]}
             - {label: '[node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf)', values: ["0.47", "0.22", "0.16", "4.83", "1.04", "0.35"]}
             - {label: '[dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)', values: ["2.42", "0.28", "4.93", "53.88", "15.86", "10.52"]}
         - id: ofd-text-similarity
@@ -296,44 +296,44 @@ reports:
           winner: min
           wins: true
           rows:
-            - {label: go-zc310-ofd, values: [15ms, 52ms, 89ms, 290ms, 525ms, 604ms, 1.03s]}
-            - {label: go-xiaoqidun-ofdgo, values: [70ms, 145ms, 118ms, 284ms, 355ms, 572ms, 1.04s]}
-            - {label: java-ofdrw, values: [889ms, 1.23s, 1.43s, 6.22s, 3.82s, 3.79s, 60.33s]}
-            - {label: node-jsofd, values: [216ms, 374ms, 3.24s, 8.88s, 4.60s, 2.12s, 6.65s]}
+            - {label: go-zc310-ofd, values: [15ms, 59ms, 99ms, 361ms, 637ms, 761ms, 1.30s]}
+            - {label: go-xiaoqidun-ofdgo, values: [86ms, 145ms, 136ms, 293ms, 575ms, 546ms, 956ms]}
+            - {label: java-ofdrw, values: [1.94s, 1.56s, 1.68s, 5.45s, 2.70s, 4.22s, 80.16s]}
+            - {label: node-jsofd, values: [221ms, 443ms, 3.27s, 9.62s, 4.98s, 2.43s, 7.51s]}
         - id: pdf-cpu
           headers: [转换器, hello.pdf, ano.pdf, 999.pdf, intro.pdf, zsbk.pdf, 1000-pages.pdf, GBT_33190-2016.pdf]
           winner: min
           wins: true
           rows:
-            - {label: go-zc310-ofd, values: [19ms, 61ms, 101ms, 310ms, 548ms, 743ms, 1.16s]}
-            - {label: go-xiaoqidun-ofdgo, values: [85ms, 206ms, 154ms, 599ms, 620ms, 1.44s, 2.43s]}
-            - {label: java-ofdrw, values: [1.87s, 3.82s, 4.20s, 11.54s, 7.70s, 10.17s, 74.37s]}
-            - {label: node-jsofd, values: [254ms, 651ms, 587ms, 4.58s, 4.10s, 3.41s, 6.91s]}
+            - {label: go-zc310-ofd, values: [21ms, 72ms, 119ms, 388ms, 667ms, 963ms, 1.45s]}
+            - {label: go-xiaoqidun-ofdgo, values: [101ms, 217ms, 188ms, 661ms, 976ms, 1.44s, 2.17s]}
+            - {label: java-ofdrw, values: [2.16s, 4.72s, 5.07s, 11.94s, 7.41s, 12.12s, 91.58s]}
+            - {label: node-jsofd, values: [279ms, 771ms, 672ms, 5.68s, 5.10s, 3.84s, 8.32s]}
         - id: pdf-memory
           headers: [转换器, hello.pdf, ano.pdf, 999.pdf, intro.pdf, zsbk.pdf, 1000-pages.pdf, GBT_33190-2016.pdf]
           winner: min
           wins: true
           rows:
-            - {label: go-zc310-ofd, values: [34.78MB, 51.62MB, 88.86MB, 120.63MB, 242.43MB, 172.80MB, 137.22MB]}
-            - {label: go-xiaoqidun-ofdgo, values: [48.05MB, 128.90MB, 104.40MB, 118.50MB, 202.54MB, 225.03MB, 314.20MB]}
-            - {label: java-ofdrw, values: [207.72MB, 460.41MB, 502.92MB, 587.33MB, 718.70MB, 971.72MB, 1710.67MB]}
-            - {label: node-jsofd, values: [138.18MB, 192.40MB, 182.57MB, 497.92MB, 460.85MB, 652.96MB, 1031.62MB]}
+            - {label: go-zc310-ofd, values: [35.17MB, 50.89MB, 87.86MB, 115.24MB, 242.27MB, 190.29MB, 142.94MB]}
+            - {label: go-xiaoqidun-ofdgo, values: [57.23MB, 122.68MB, 115.31MB, 109.10MB, 241.56MB, 118.95MB, 193.77MB]}
+            - {label: java-ofdrw, values: [207.06MB, 460.35MB, 499.40MB, 775.09MB, 628.10MB, 801.89MB, 2415.22MB]}
+            - {label: node-jsofd, values: [140.09MB, 192.93MB, 192.20MB, 538.20MB, 458.26MB, 656.80MB, 1050.33MB]}
         - id: pdf-ofd-size
           headers: [转换器, hello.pdf, ano.pdf, 999.pdf, intro.pdf, zsbk.pdf, 1000-pages.pdf, GBT_33190-2016.pdf]
           winner: min
           wins: true
           rows:
             - {label: go-zc310-ofd, values: [1.68K, 406.36K, 61.16K, 7.31M, 1.59M, 4.83M, 7.03M]}
-            - {label: go-xiaoqidun-ofdgo, values: [5.18K, 87.47K, 65.65K, 7.72M, 1.67M, 650.06K, 8.89M]}
-            - {label: java-ofdrw, values: [5.55K, 601.33K, 817.57K, 34.24M, 20.45M, 3.48M, 30.54M]}
+            - {label: go-xiaoqidun-ofdgo, values: [5.02K, 84.06K, 61.99K, 7.27M, 1.42M, 642.86K, 8.30M]}
+            - {label: java-ofdrw, values: [5.55K, 601.33K, 817.81K, 8.65M, 1.55M, 3.48M, 28.80M]}
             - {label: node-jsofd, values: [2.95K, 2.18M, 590.22K, 34.76M, 12.87M, 31.75M, 34.32M]}
         - id: pdf-size-ratio
           headers: [转换器, hello.pdf, ano.pdf, 999.pdf, intro.pdf, zsbk.pdf, 1000-pages.pdf, GBT_33190-2016.pdf]
           winner: min
           rows:
             - {label: go-zc310-ofd, values: ["0.48", "0.45", "0.77", "1.09", "1.01", "2.54", "1.45"]}
-            - {label: go-xiaoqidun-ofdgo, values: ["1.47", "0.10", "0.82", "1.15", "1.06", "0.33", "1.84"]}
-            - {label: java-ofdrw, values: ["1.58", "0.67", "10.23", "5.10", "13.00", "1.83", "6.32"]}
+            - {label: go-xiaoqidun-ofdgo, values: ["1.43", "0.09", "0.78", "1.08", "0.90", "0.33", "1.72"]}
+            - {label: java-ofdrw, values: ["1.58", "0.67", "10.23", "1.29", "0.99", "1.83", "5.96"]}
             - {label: node-jsofd, values: ["0.84", "2.47", "7.38", "5.18", "8.18", "16.72", "7.10"]}
         - id: pdf-pixel-similarity
           headers: [转换器, hello.pdf, ano.pdf, 999.pdf, intro.pdf, zsbk.pdf, 1000-pages.pdf, GBT_33190-2016.pdf]
@@ -343,8 +343,8 @@ reports:
             hello.pdf: java-ofdrw
           rows:
             - {label: go-zc310-ofd, values: [99.6301%, 99.7741%, 98.5707%, 99.9959%, 99.5852%, 99.8448%, 99.9783%]}
-            - {label: go-xiaoqidun-ofdgo, values: [99.6305%, 98.6131%, 98.4810%, 97.8163%, 99.3628%, 99.6366%, 99.8211%]}
-            - {label: java-ofdrw, values: [99.8475%, 98.7176%, 98.7505%, 99.5542%, 99.0587%, 97.9930%, 99.6620%]}
+            - {label: go-xiaoqidun-ofdgo, values: [99.6305%, 98.6131%, 98.4810%, 97.8116%, 99.3628%, 99.6366%, 99.8222%]}
+            - {label: java-ofdrw, values: [99.8475%, 98.7176%, 98.7505%, 99.5671%, 99.1697%, 97.9930%, 99.6430%]}
             - {label: node-jsofd, values: [99.3738%, 96.7730%, 98.1504%, FAILED, 98.9112%, 99.5017%, 99.9439%]}
         - id: pdf-ssim
           headers: [转换器, hello.pdf, ano.pdf, 999.pdf, intro.pdf, zsbk.pdf, 1000-pages.pdf, GBT_33190-2016.pdf]
@@ -352,15 +352,15 @@ reports:
           wins: true
           rows:
             - {label: go-zc310-ofd, values: [98.4914%, 96.6414%, 94.5893%, 99.9957%, 98.4570%, 99.6360%, 99.9912%]}
-            - {label: go-xiaoqidun-ofdgo, values: [98.4935%, 81.8531%, 93.8338%, 95.1715%, 96.9013%, 99.6324%, 99.6989%]}
-            - {label: java-ofdrw, values: [99.3623%, 90.1064%, 96.0226%, 98.3068%, 96.5756%, 95.4830%, 98.9850%]}
+            - {label: go-xiaoqidun-ofdgo, values: [98.4935%, 81.8531%, 93.8338%, 95.1469%, 96.9013%, 99.6324%, 99.7088%]}
+            - {label: java-ofdrw, values: [99.3623%, 90.1064%, 96.0226%, 98.3258%, 96.7755%, 95.4830%, 98.9734%]}
             - {label: node-jsofd, values: [97.9284%, 89.7617%, 93.2531%, FAILED, 96.4609%, 99.0147%, 99.9209%]}
         - id: pdf-text-extraction
           headers: [转换器, 'hello.pdf(22)', 'ano.pdf(7091)', '999.pdf(3934)', 'intro.pdf(5543)', 'zsbk.pdf(1150)', '1000-pages.pdf(263999)', 'GBT_33190-2016.pdf(107779)']
           winner: none
           rows:
             - {label: go-zc310-ofd, values: ["22", "8465", "9706", "6979", "2296", "344451", "171097"]}
-            - {label: go-xiaoqidun-ofdgo, values: ["22", "11354", "8713", "7328", "2776", "321998", "197801"]}
+            - {label: go-xiaoqidun-ofdgo, values: ["22", "11353", "9614", "7284", "2774", "321998", "167873"]}
             - {label: java-ofdrw, values: ["0", "7048", "0", "1588", "3", "321998", "714"]}
             - {label: node-jsofd, values: ["25", "7417", "9913", "10222", "2776", "326448", "226107"]}
         - id: pdf-text-similarity
@@ -369,6 +369,6 @@ reports:
           wins: true
           rows:
             - {label: go-zc310-ofd, values: [100.0000%, 50.3382%, 64.5852%, 70.5441%, 43.9967%, 93.0736%, 42.0165%]}
-            - {label: go-xiaoqidun-ofdgo, values: [100.0000%, 29.8165%, 32.4149%, 58.1667%, 9.3333%, 98.8604%, 32.8323%]}
+            - {label: go-xiaoqidun-ofdgo, values: [100.0000%, 29.8165%, 34.4059%, 58.2513%, 9.3659%, 98.8604%, 44.4123%]}
             - {label: java-ofdrw, values: [0.0000%, 64.1196%, 0.0000%, 4.5795%, 0.0000%, 98.8604%, 0.0159%]}
             - {label: node-jsofd, values: [100.0000%, 36.1158%, 18.4070%, 15.1217%, 6.9421%, 30.2548%, 1.0827%]}
