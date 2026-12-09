@@ -11,7 +11,7 @@
 | 库 | 版本 | 说明 |
 |---|---|---|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | v0.2.8-0.20261208043334-9ee67a645a3d | 基于 pdfcpu 的 PDF→OFD 导入器（路径/文本/图片/注解/渐变/图案/网格/大纲/元数据），文本保留为可提取 TextObject |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.3.6 | 使用 ConvertPDF + pdfgo，支持路径/文本/图片/注解 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.3.7 | 使用 ConvertPDF + pdfgo，支持路径/文本/图片/注解 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.5.4 | 使用 ofdrw-converter PDFConverter，文本转为矢量轮廓 |
 | [node-jsofd](https://github.com/Hufe921/jsOFD) | 1.0.1 | 使用 pdfToOfd + pdfjs-dist 重放绘制指令流（路径/文本/图片），不转换注解/渐变/图案/Type3/剪裁 |
 
@@ -59,10 +59,10 @@
 
 | 转换器 | hello.pdf | ano.pdf | 999.pdf | intro.pdf | zsbk.pdf | 1000-pages.pdf | GBT_33190-2016.pdf | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| go-zc310-ofd | **15ms** | **59ms** | **99ms** | 361ms | 637ms | 761ms | 1.30s | 3 |
-| go-xiaoqidun-ofdgo | 86ms | 145ms | 136ms | **293ms** | **575ms** | **546ms** | **956ms** | 4 |
-| java-ofdrw | 1.94s | 1.56s | 1.68s | 5.45s | 2.70s | 4.22s | 80.16s | 0 |
-| node-jsofd | 221ms | 443ms | 3.27s | 9.62s | 4.98s | 2.43s | 7.51s | 0 |
+| go-zc310-ofd | **16ms** | **60ms** | **101ms** | 363ms | 635ms | 784ms | 1.33s | 3 |
+| go-xiaoqidun-ofdgo | 88ms | 155ms | 133ms | **298ms** | **590ms** | **570ms** | **820ms** | 4 |
+| java-ofdrw | 771ms | 1.44s | 1.69s | 5.46s | 2.84s | 4.42s | 80.60s | 0 |
+| node-jsofd | 225ms | 443ms | 3.29s | 9.65s | 5.02s | 2.60s | 7.62s | 0 |
 <!-- benchmark-table:pdf-speed:end -->
 
 ### CPU 总时间
@@ -73,10 +73,10 @@ CPU 总时间为进程用户态与内核态时间之和，累加所有线程及�
 
 | 转换器 | hello.pdf | ano.pdf | 999.pdf | intro.pdf | zsbk.pdf | 1000-pages.pdf | GBT_33190-2016.pdf | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| go-zc310-ofd | **21ms** | **72ms** | **119ms** | **388ms** | **667ms** | **963ms** | **1.45s** | 7 |
-| go-xiaoqidun-ofdgo | 101ms | 217ms | 188ms | 661ms | 976ms | 1.44s | 2.17s | 0 |
-| java-ofdrw | 2.16s | 4.72s | 5.07s | 11.94s | 7.41s | 12.12s | 91.58s | 0 |
-| node-jsofd | 279ms | 771ms | 672ms | 5.68s | 5.10s | 3.84s | 8.32s | 0 |
+| go-zc310-ofd | **23ms** | **72ms** | **118ms** | **392ms** | **665ms** | **1.00s** | **1.51s** | 7 |
+| go-xiaoqidun-ofdgo | 103ms | 225ms | 185ms | 682ms | 1.01s | 1.51s | 2.14s | 0 |
+| java-ofdrw | 2.18s | 4.44s | 5.02s | 12.40s | 7.61s | 12.39s | 98.57s | 0 |
+| node-jsofd | 286ms | 771ms | 702ms | 5.83s | 5.17s | 4.18s | 8.62s | 0 |
 <!-- benchmark-table:pdf-cpu:end -->
 
 ### 进程树内存峰值
@@ -87,10 +87,10 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 
 | 转换器 | hello.pdf | ano.pdf | 999.pdf | intro.pdf | zsbk.pdf | 1000-pages.pdf | GBT_33190-2016.pdf | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| go-zc310-ofd | **35.17MB** | **50.89MB** | **87.86MB** | 115.24MB | 242.27MB | 190.29MB | **142.94MB** | 4 |
-| go-xiaoqidun-ofdgo | 57.23MB | 122.68MB | 115.31MB | **109.10MB** | **241.56MB** | **118.95MB** | 193.77MB | 3 |
-| java-ofdrw | 207.06MB | 460.35MB | 499.40MB | 775.09MB | 628.10MB | 801.89MB | 2415.22MB | 0 |
-| node-jsofd | 140.09MB | 192.93MB | 192.20MB | 538.20MB | 458.26MB | 656.80MB | 1050.33MB | 0 |
+| go-zc310-ofd | **34.49MB** | **51.05MB** | **86.40MB** | 114.47MB | 241.91MB | 187.54MB | **143.50MB** | 4 |
+| go-xiaoqidun-ofdgo | 57.02MB | 125.00MB | 117.15MB | **110.44MB** | **229.57MB** | **124.75MB** | 190.31MB | 3 |
+| java-ofdrw | 196.21MB | 451.78MB | 505.12MB | 657.88MB | 579.24MB | 694.01MB | 1704.90MB | 0 |
+| node-jsofd | 138.74MB | 202.26MB | 184.35MB | 540.50MB | 456.69MB | 658.58MB | 1048.54MB | 0 |
 <!-- benchmark-table:pdf-memory:end -->
 
 ## OFD 文件大小
@@ -100,7 +100,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | 转换器 | hello.pdf | ano.pdf | 999.pdf | intro.pdf | zsbk.pdf | 1000-pages.pdf | GBT_33190-2016.pdf | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | go-zc310-ofd | **1.68K** | 406.36K | **61.16K** | 7.31M | 1.59M | 4.83M | **7.03M** | 3 |
-| go-xiaoqidun-ofdgo | 5.02K | **84.06K** | 61.99K | **7.27M** | **1.42M** | **642.86K** | 8.30M | 4 |
+| go-xiaoqidun-ofdgo | 5.01K | **84.06K** | 61.99K | **7.27M** | **1.42M** | **642.86K** | 8.30M | 4 |
 | java-ofdrw | 5.55K | 601.33K | 817.81K | 8.65M | 1.55M | 3.48M | 28.80M | 0 |
 | node-jsofd | 2.95K | 2.18M | 590.22K | 34.76M | 12.87M | 31.75M | 34.32M | 0 |
 <!-- benchmark-table:pdf-ofd-size:end -->
@@ -114,7 +114,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | 转换器 | hello.pdf | ano.pdf | 999.pdf | intro.pdf | zsbk.pdf | 1000-pages.pdf | GBT_33190-2016.pdf |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | go-zc310-ofd | **0.48** | 0.45 | **0.77** | 1.09 | 1.01 | 2.54 | **1.45** |
-| go-xiaoqidun-ofdgo | 1.43 | **0.09** | 0.78 | **1.08** | **0.90** | **0.33** | 1.72 |
+| go-xiaoqidun-ofdgo | 1.42 | **0.09** | 0.78 | **1.08** | **0.90** | **0.33** | 1.72 |
 | java-ofdrw | 1.58 | 0.67 | 10.23 | 1.29 | 0.99 | 1.83 | 5.96 |
 | node-jsofd | 0.84 | 2.47 | 7.38 | 5.18 | 8.18 | 16.72 | 7.10 |
 <!-- benchmark-table:pdf-size-ratio:end -->

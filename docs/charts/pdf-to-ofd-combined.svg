@@ -8,23 +8,23 @@
 <text x="240" y="95" font-size="15" font-weight="700">总耗时（秒）</text>
 <text x="655" y="95" font-size="15" font-weight="700">输出总大小（MB）</text>
 <text x="28" y="133" font-size="15">go-xiaoqidun-ofdgo</text>
-<rect x="240" y="115" width="7.84" height="24" rx="4" fill="#0f766e"/>
-<text x="255.84" y="133" font-size="14" font-weight="700">2.737</text>
+<rect x="240" y="115" width="7.64" height="24" rx="4" fill="#0f766e"/>
+<text x="255.64" y="133" font-size="14" font-weight="700">2.654</text>
 <rect x="655" y="115" width="42.75" height="24" rx="4" fill="#0f766e"/>
 <text x="705.75" y="133" font-size="14" font-weight="700">17.784</text>
 <text x="28" y="187" font-size="15">go-zc310-ofd</text>
-<rect x="240" y="169" width="9.26" height="24" rx="4" fill="#2563eb"/>
-<text x="257.26" y="187" font-size="14" font-weight="700">3.232</text>
+<rect x="240" y="169" width="9.47" height="24" rx="4" fill="#2563eb"/>
+<text x="257.47" y="187" font-size="14" font-weight="700">3.289</text>
 <rect x="655" y="169" width="51.03" height="24" rx="4" fill="#2563eb"/>
 <text x="714.03" y="187" font-size="14" font-weight="700">21.229</text>
 <text x="28" y="241" font-size="15">node-jsofd</text>
-<rect x="240" y="223" width="81.60" height="24" rx="4" fill="#7e22ce"/>
-<text x="329.60" y="241" font-size="14" font-weight="700">28.474</text>
+<rect x="240" y="223" width="83.08" height="24" rx="4" fill="#7e22ce"/>
+<text x="331.08" y="241" font-size="14" font-weight="700">28.848</text>
 <rect x="655" y="223" width="280.00" height="24" rx="4" fill="#7e22ce"/>
 <text x="943.00" y="241" font-size="14" font-weight="700">116.473</text>
 <text x="28" y="295" font-size="15">java-ofdrw</text>
 <rect x="240" y="277" width="280.00" height="24" rx="4" fill="#c2410c"/>
-<text x="528.00" y="295" font-size="14" font-weight="700">97.710</text>
+<text x="528.00" y="295" font-size="14" font-weight="700">97.221</text>
 <rect x="655" y="277" width="105.55" height="24" rx="4" fill="#c2410c"/>
 <text x="768.55" y="295" font-size="14" font-weight="700">43.905</text>
 </g>
