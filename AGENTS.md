@@ -156,6 +156,7 @@ ofd-benchmark/
 │   ├── compare_pdf.py         # 与数科参考 PDF 的像素级对比脚本
 │   ├── compare_text.py        # 与数科参考 PDF 的文本相似度对比脚本
 │   ├── compare_pdf2ofd.py     # PDF→OFD 回环还原度/文本对比脚本
+│   ├── warmup.sh              # CI 测量前预热 fontconfig 与全部转换器
 │   └── gen-libraries/         # 库汇总表生成器（Go，读 yaml 生成 md）
 ├── docs/
 │   ├── libraries.yaml         # OFD 库汇总数据源（列定义+图例+库条目）
@@ -238,6 +239,7 @@ GOWORK=off go run ./tools/gen-libraries -check   # 校验 md 与数据源一致�
 - `ofd2img` 与 `python-ofd2pdf` 已移出评测配置、依赖安装及结果表；easyofd 不再回退到 ofd2img。ofd2img / Python easyofd 的图片接口固定 144 DPI 且经 PDF，故不加入原生 200 DPI PNG 比较。旧独立 ofd2pdf 脚本仅供参考
 - Python 依赖按 `python/requirements.txt` 安装（含间接依赖的版本与哈希）；`python-pdf2ofd` 因输出为栅格图片，已移出评测配置、CI 依赖安装、结果表及 Release 打包，旧独立脚本仅供参考，库汇总表保留介绍
 - CI 回环 PDF/TXT 生成由 `tools/roundtrip-pdf2ofd.sh` 执行，每个格式默认限时 15 分钟；`BENCHMARK_ROUNDTRIP_TIMEOUT` 可按 GNU timeout 格式调整（如 `30m`，不接受 `1m30s`）
+- CI 在 Build 后、测量前运行 `tools/warmup.sh`，用 `hello.ofd`/`hello.pdf` 预热 fontconfig 与全部转换器（输出到 `$BENCHMARK_OUTPUT_DIR/warmup`，best-effort，不写结果表）
 - `java/lib/` 中有 3 个损坏占位 jar（jaxen/pdfbox-sandbox/sqlite，554 字节）：`javac` 需排除，运行时 `java` 会自动忽略
 - ofdrw PDF→OFD（Pdf2Ofd.java）运行需要 `zip4j.jar`（已下载到 java/lib 与 bin/java/lib）
 - Java ofdrw 的 PDF→OFD 输出不含可提取文本（转矢量轮廓）

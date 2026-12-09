@@ -223,6 +223,9 @@ jobs:
           go build -o bin/benchmark-versions ./tools/benchmark-versions
           (cd zc-ofd && GOWORK=off go build -o "$GITHUB_WORKSPACE/bin/ofd-converter" ./cmd/ofd-converter)
 
+      - name: Warm up fontconfig and converters
+        run: bash tools/warmup.sh
+
       - name: Reset this run's measurements
         run: bin/update-benchmark-results -yaml docs/benchmark-results.yaml -reset
 
