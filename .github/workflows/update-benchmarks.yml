@@ -164,7 +164,24 @@ jobs:
           python -m pip check
           npm --prefix node ci
           mkdir -p java/lib
-          mvn -B -f java/pom.xml -Dofdrw.version="${{ needs.check.outputs.ofdrw }}" dependency:copy-dependencies -DoutputDirectory="$GITHUB_WORKSPACE/java/lib"
+          # Maven Central sometimes rate-limits plugin metadata (HTTP 429), which makes
+          # prefix resolution fail with "No plugin found for prefix 'dependency'".
+          # Use fully-qualified plugin coordinates (pinned version, no metadata lookup)
+          # and retry with -U so cached resolution failures are cleared.
+          for attempt in 1 2 3 4; do
+            if mvn -B -U -f java/pom.xml \
+              -Dofdrw.version="${{ needs.check.outputs.ofdrw }}" \
+              org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy-dependencies \
+              -DoutputDirectory="$GITHUB_WORKSPACE/java/lib"; then
+              break
+            fi
+            echo "mvn dependency:copy-dependencies failed (attempt $attempt); retrying in 30s..." >&2
+            if [[ $attempt -eq 4 ]]; then
+              echo "::error::Failed to resolve Java dependencies after $attempt attempts." >&2
+              exit 1
+            fi
+            sleep 30
+          done
           javac -cp "$(find java/lib -name '*.jar' -printf '%p:')" java/Ofd2Pdf.java java/Pdf2Ofd.java java/Ofd2Png.java
 
       - name: Prepare fixtures
