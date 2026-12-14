@@ -44,12 +44,12 @@ type Row struct {
 
 var valuePattern = regexp.MustCompile(`^([0-9]+(?:\.[0-9]+)?)(.*)$`)
 
-type chartSpec struct{ marker, table, sizeTable, title string }
+type chartSpec struct{ marker, table, cpuTable, sizeTable, title string }
 
 var chartSpecs = map[string]chartSpec{
-	"ofd-to-png": {"png", "png-speed", "png-size", "OFD → PNG"},
-	"ofd-to-pdf": {"ofd", "ofd-speed", "ofd-pdf-size", "OFD → PDF"},
-	"pdf-to-ofd": {"pdf", "pdf-speed", "pdf-ofd-size", "PDF → OFD"},
+	"ofd-to-png": {"png", "png-speed", "png-cpu", "png-size", "OFD → PNG"},
+	"ofd-to-pdf": {"ofd", "ofd-speed", "ofd-cpu", "ofd-pdf-size", "OFD → PDF"},
+	"pdf-to-ofd": {"pdf", "pdf-speed", "pdf-cpu", "pdf-ofd-size", "PDF → OFD"},
 }
 
 func main() {
@@ -197,12 +197,12 @@ func updateDocument(doc string, report Report, versions, environment map[string]
 			return "", fmt.Errorf("%s chart markers are reversed", report.ID)
 		}
 		{
-			charts := "![" + spec.title + " 各库总耗时及输出总大小](charts/" + report.ID + "-combined.svg)\n\n每项仅在全部文件有有效结果时显示；缺失项标为“无完整结果”。大小按表格中的取整数值累加，MB 为 100 万字节。"
+			charts := "![" + spec.title + " 各库总耗时、CPU 总时间及输出总大小](charts/" + report.ID + "-combined.svg)\n\n每项仅在全部文件有有效结果时显示；缺失项标为“无完整结果”。时间列中深色为总耗时（墙钟），浅色为 CPU 总时间，二者共用秒刻度；CPU 总时间为进程用户态与内核态时间之和，累加所有线程及已等待回收的子进程，包含启动和包装脚本开销，多核并行时可超过墙钟时间。大小按表格中的取整数值累加，MB 为 100 万字节。"
 			if report.ID == "ofd-to-png" {
 				charts += "PNG 大小包含所有页面。"
 			}
 			charts += "文件较小不一定表示质量更好，请结合还原度等结果查看。"
-			for _, metric := range []struct{ id, label string }{{"speed", "耗时"}, {"size", "大小"}} {
+			for _, metric := range []struct{ id, label string }{{"speed", "耗时"}, {"cpu", "CPU 总时间"}, {"size", "大小"}} {
 				_, missing, err := renderChartSVG(report.Tables, spec, metric.id)
 				if err != nil {
 					return "", err
@@ -243,25 +243,30 @@ var markdownLink = regexp.MustCompile(`^\[([^\]]+)\]\([^)]+\)$`)
 func renderCombinedSVG(tables []Table, spec chartSpec) (string, error) {
 	type result struct {
 		name, color string
-		values      [2]float64
-		complete    [2]bool
+		wall, cpu   float64
+		size        float64
+		hasWall     bool
+		hasCPU      bool
+		hasSize     bool
 	}
-	var sources [2]*Table
+	var sources [3]*Table
 	for i := range tables {
-		if tables[i].ID == spec.table {
+		switch tables[i].ID {
+		case spec.table:
 			sources[0] = &tables[i]
-		}
-		if tables[i].ID == spec.sizeTable {
+		case spec.cpuTable:
 			sources[1] = &tables[i]
+		case spec.sizeTable:
+			sources[2] = &tables[i]
 		}
 	}
-	if sources[0] == nil || sources[1] == nil {
+	if sources[0] == nil || sources[1] == nil || sources[2] == nil {
 		return "", fmt.Errorf("missing combined chart source")
 	}
 	colors := []string{"#2563eb", "#0f766e", "#c2410c", "#7e22ce", "#be185d", "#4d7c0f", "#0369a1", "#b45309"}
 	var rows []result
 	index := map[string]int{}
-	var maxima [2]float64
+	var timeMax, sizeMax float64
 	for metric, table := range sources {
 		for _, row := range table.Rows {
 			name := row.Label
@@ -287,43 +292,71 @@ func renderCombinedSVG(tables []Table, spec chartSpec) (string, error) {
 				}
 				total += n
 			}
-			if complete {
-				divisor := 1000.0
-				if metric == 1 {
-					divisor = 1000000
-				}
-				rows[i].values[metric] = total / divisor
-				rows[i].complete[metric] = true
-				maxima[metric] = math.Max(maxima[metric], total/divisor)
+			if !complete {
+				continue
+			}
+			if metric == 2 {
+				value := total / 1000000
+				rows[i].size = value
+				rows[i].hasSize = true
+				sizeMax = math.Max(sizeMax, value)
+				continue
+			}
+			value := total / 1000
+			timeMax = math.Max(timeMax, value)
+			if metric == 0 {
+				rows[i].wall = value
+				rows[i].hasWall = true
+			} else {
+				rows[i].cpu = value
+				rows[i].hasCPU = true
 			}
 		}
 	}
 	sort.SliceStable(rows, func(i, j int) bool {
-		if rows[i].complete[0] != rows[j].complete[0] {
-			return rows[i].complete[0]
+		if rows[i].hasWall != rows[j].hasWall {
+			return rows[i].hasWall
 		}
-		return rows[i].complete[0] && rows[i].values[0] < rows[j].values[0]
+		return rows[i].hasWall && rows[i].wall < rows[j].wall
 	})
 	height := 138 + max(1, len(rows))*54
 	var b strings.Builder
 	fmt.Fprintf(&b, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1100\" height=\"%d\" viewBox=\"0 0 1100 %d\" role=\"img\" aria-labelledby=\"title desc\">\n", height, height)
-	fmt.Fprintf(&b, "<title id=\"title\">%s 总耗时及输出总大小</title>\n<desc id=\"desc\">按总耗时排序，两项各使用独立线性刻度。</desc>\n", html.EscapeString(spec.title))
+	fmt.Fprintf(&b, "<title id=\"title\">%s 总耗时、CPU 总时间及输出总大小</title>\n<desc id=\"desc\">时间列深色为总耗时（墙钟），浅色为 CPU 总时间，二者共用秒刻度，CPU 可超过墙钟时间；大小列使用独立刻度。</desc>\n", html.EscapeString(spec.title))
 	fmt.Fprintf(&b, "<rect width=\"1100\" height=\"%d\" rx=\"12\" fill=\"#ffffff\"/>\n", height)
-	fmt.Fprintf(&b, "<g font-family=\"Arial, 'Noto Sans CJK SC', sans-serif\" fill=\"#172033\">\n<text x=\"28\" y=\"36\" font-size=\"21\" font-weight=\"700\">%s 总耗时及输出总大小</text>\n<text x=\"28\" y=\"62\" font-size=\"14\" fill=\"#5c6a7d\">%d 个文件合计 · 各栏使用独立刻度</text>\n<text x=\"240\" y=\"95\" font-size=\"15\" font-weight=\"700\">总耗时（秒）</text>\n<text x=\"655\" y=\"95\" font-size=\"15\" font-weight=\"700\">输出总大小（MB）</text>\n", html.EscapeString(spec.title), len(sources[0].Headers)-1)
+	fmt.Fprintf(&b, "<g font-family=\"Arial, 'Noto Sans CJK SC', sans-serif\" fill=\"#172033\">\n<text x=\"28\" y=\"36\" font-size=\"21\" font-weight=\"700\">%s 总耗时、CPU 总时间及输出总大小</text>\n<text x=\"28\" y=\"62\" font-size=\"14\" fill=\"#5c6a7d\">%d 个文件合计 · 时间列共用秒刻度，大小列独立刻度</text>\n<text x=\"240\" y=\"95\" font-size=\"15\" font-weight=\"700\">时间（秒）</text>\n<rect x=\"340\" y=\"86\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#9ca3af\"/>\n<text x=\"358\" y=\"96\" font-size=\"13\" fill=\"#5c6a7d\">总耗时（墙钟）</text>\n<rect x=\"470\" y=\"86\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#9ca3af\" fill-opacity=\"0.45\"/>\n<text x=\"488\" y=\"96\" font-size=\"13\" fill=\"#5c6a7d\">CPU 总时间</text>\n<text x=\"655\" y=\"95\" font-size=\"15\" font-weight=\"700\">输出总大小（MB）</text>\n", html.EscapeString(spec.title), len(sources[0].Headers)-1)
 	for i, row := range rows {
 		y := 115 + i*54
-		fmt.Fprintf(&b, "<text x=\"28\" y=\"%d\" font-size=\"15\">%s</text>\n", y+18, html.EscapeString(row.name))
-		for metric, x := range []int{240, 655} {
-			if !row.complete[metric] {
-				fmt.Fprintf(&b, "<text x=\"%d\" y=\"%d\" font-size=\"14\" fill=\"#6b7280\">无完整结果</text>\n", x, y+18)
-				continue
-			}
+		fmt.Fprintf(&b, "<text x=\"28\" y=\"%d\" font-size=\"15\">%s</text>\n", y+27, html.EscapeString(row.name))
+		if row.hasWall {
 			width := 0.0
-			if maxima[metric] > 0 {
-				width = row.values[metric] / maxima[metric] * 280
+			if timeMax > 0 {
+				width = row.wall / timeMax * 280
 			}
-			fmt.Fprintf(&b, "<rect x=\"%d\" y=\"%d\" width=\"%.2f\" height=\"24\" rx=\"4\" fill=\"%s\"/>\n", x, y, width, row.color)
-			fmt.Fprintf(&b, "<text x=\"%.2f\" y=\"%d\" font-size=\"14\" font-weight=\"700\">%.3f</text>\n", float64(x)+width+8, y+18, row.values[metric])
+			fmt.Fprintf(&b, "<rect x=\"240\" y=\"%d\" width=\"%.2f\" height=\"11\" rx=\"3\" fill=\"%s\"/>\n", y+5, width, row.color)
+			fmt.Fprintf(&b, "<text x=\"%.2f\" y=\"%d\" font-size=\"13\" font-weight=\"700\">%.3f</text>\n", 246+width, y+15, row.wall)
+		} else {
+			fmt.Fprintf(&b, "<text x=\"240\" y=\"%d\" font-size=\"13\" fill=\"#6b7280\">无完整结果</text>\n", y+15)
+		}
+		if row.hasCPU {
+			width := 0.0
+			if timeMax > 0 {
+				width = row.cpu / timeMax * 280
+			}
+			fmt.Fprintf(&b, "<rect x=\"240\" y=\"%d\" width=\"%.2f\" height=\"11\" rx=\"3\" fill=\"%s\" fill-opacity=\"0.45\"/>\n", y+20, width, row.color)
+			fmt.Fprintf(&b, "<text x=\"%.2f\" y=\"%d\" font-size=\"13\" fill=\"#5c6a7d\">%.3f</text>\n", 246+width, y+30, row.cpu)
+		} else {
+			fmt.Fprintf(&b, "<text x=\"240\" y=\"%d\" font-size=\"13\" fill=\"#6b7280\">无完整结果</text>\n", y+30)
+		}
+		if row.hasSize {
+			width := 0.0
+			if sizeMax > 0 {
+				width = row.size / sizeMax * 280
+			}
+			fmt.Fprintf(&b, "<rect x=\"655\" y=\"%d\" width=\"%.2f\" height=\"24\" rx=\"4\" fill=\"%s\"/>\n", y+10, width, row.color)
+			fmt.Fprintf(&b, "<text x=\"%.2f\" y=\"%d\" font-size=\"14\" font-weight=\"700\">%.3f</text>\n", 663+width, y+27, row.size)
+		} else {
+			fmt.Fprintf(&b, "<text x=\"655\" y=\"%d\" font-size=\"14\" fill=\"#6b7280\">无完整结果</text>\n", y+27)
 		}
 	}
 	b.WriteString("</g>\n</svg>\n")
@@ -332,8 +365,11 @@ func renderCombinedSVG(tables []Table, spec chartSpec) (string, error) {
 
 func renderChartSVG(tables []Table, spec chartSpec, metric string) (string, []string, error) {
 	tableID, title, divisor, caption, unit, guidance := spec.table, spec.title, 1000.0, "全部文件总耗时", "s", "秒 · 越低越快"
-	if metric == "size" {
+	switch metric {
+	case "size":
 		tableID, divisor, caption, unit, guidance = spec.sizeTable, 1000000, "输出总大小", "MB", "MB · 越小不一定质量越好"
+	case "cpu":
+		tableID, divisor, caption, unit, guidance = spec.cpuTable, 1000.0, "CPU 总时间", "s", "秒 · 越低越快"
 	}
 	type entry struct {
 		name  string

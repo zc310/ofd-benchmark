@@ -1,6 +1,7 @@
 package main
 
 import (
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -131,16 +132,40 @@ func TestCombinedChartIndependentMissingValues(t *testing.T) {
 			{Label: "first", Values: []string{"1s", "500ms"}},
 			{Label: "second", Values: []string{"FAILED", "1s"}},
 		}},
+		{ID: "cpu", Headers: []string{"库", "a", "b"}, Rows: []Row{
+			{Label: "first", Values: []string{"2s", "1s"}},
+			{Label: "second", Values: []string{"3s", "FAILED"}},
+		}},
 		{ID: "size", Headers: []string{"库", "a", "b"}, Rows: []Row{
 			{Label: "first", Values: []string{"FAILED", "1MB"}},
 			{Label: "second", Values: []string{"500KB", "1MB"}},
 		}},
 	}
-	svg, err := renderCombinedSVG(tables, chartSpec{table: "speed", sizeTable: "size"})
+	svg, err := renderCombinedSVG(tables, chartSpec{table: "speed", cpuTable: "cpu", sizeTable: "size"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.Count(svg, "无完整结果") != 2 || strings.Count(svg, ">1.500</text>") != 2 {
+	if strings.Count(svg, "无完整结果") != 3 ||
+		strings.Count(svg, ">1.500</text>") != 2 ||
+		strings.Count(svg, ">3.000</text>") != 1 ||
+		!strings.Contains(svg, `fill-opacity="0.45"`) {
 		t.Fatalf("unexpected combined chart: %s", svg)
+	}
+}
+
+func TestCombinedChartSharesTimeScale(t *testing.T) {
+	tables := []Table{
+		{ID: "speed", Headers: []string{"库", "a"}, Rows: []Row{{Label: "lib", Values: []string{"1s"}}}},
+		{ID: "cpu", Headers: []string{"库", "a"}, Rows: []Row{{Label: "lib", Values: []string{"2s"}}}},
+		{ID: "size", Headers: []string{"库", "a"}, Rows: []Row{{Label: "lib", Values: []string{"1MB"}}}},
+	}
+	svg, err := renderCombinedSVG(tables, chartSpec{table: "speed", cpuTable: "cpu", sizeTable: "size"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Wall and CPU bars share one seconds scale, so 2s is twice as wide as 1s.
+	matches := regexp.MustCompile(`<rect x="240" y="\d+" width="([0-9.]+)" height="11"`).FindAllStringSubmatch(svg, -1)
+	if len(matches) != 2 || matches[0][1] != "140.00" || matches[1][1] != "280.00" {
+		t.Fatalf("wall and CPU bars must share the time scale: %s", svg)
 	}
 }

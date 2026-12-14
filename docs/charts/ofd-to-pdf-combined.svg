@@ -1,41 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="462" viewBox="0 0 1100 462" role="img" aria-labelledby="title desc">
-<title id="title">OFD → PDF 总耗时及输出总大小</title>
-<desc id="desc">按总耗时排序，两项各使用独立线性刻度。</desc>
+<title id="title">OFD → PDF 总耗时、CPU 总时间及输出总大小</title>
+<desc id="desc">时间列深色为总耗时（墙钟），浅色为 CPU 总时间，二者共用秒刻度，CPU 可超过墙钟时间；大小列使用独立刻度。</desc>
 <rect width="1100" height="462" rx="12" fill="#ffffff"/>
 <g font-family="Arial, 'Noto Sans CJK SC', sans-serif" fill="#172033">
-<text x="28" y="36" font-size="21" font-weight="700">OFD → PDF 总耗时及输出总大小</text>
-<text x="28" y="62" font-size="14" fill="#5c6a7d">6 个文件合计 · 各栏使用独立刻度</text>
-<text x="240" y="95" font-size="15" font-weight="700">总耗时（秒）</text>
+<text x="28" y="36" font-size="21" font-weight="700">OFD → PDF 总耗时、CPU 总时间及输出总大小</text>
+<text x="28" y="62" font-size="14" fill="#5c6a7d">6 个文件合计 · 时间列共用秒刻度，大小列独立刻度</text>
+<text x="240" y="95" font-size="15" font-weight="700">时间（秒）</text>
+<rect x="340" y="86" width="12" height="12" rx="2" fill="#9ca3af"/>
+<text x="358" y="96" font-size="13" fill="#5c6a7d">总耗时（墙钟）</text>
+<rect x="470" y="86" width="12" height="12" rx="2" fill="#9ca3af" fill-opacity="0.45"/>
+<text x="488" y="96" font-size="13" fill="#5c6a7d">CPU 总时间</text>
 <text x="655" y="95" font-size="15" font-weight="700">输出总大小（MB）</text>
-<text x="28" y="133" font-size="15">go-xiaoqidun-ofdgo</text>
-<rect x="240" y="115" width="4.57" height="24" rx="4" fill="#0f766e"/>
-<text x="252.57" y="133" font-size="14" font-weight="700">0.424</text>
-<rect x="655" y="115" width="16.72" height="24" rx="4" fill="#0f766e"/>
-<text x="679.72" y="133" font-size="14" font-weight="700">9.166</text>
-<text x="28" y="187" font-size="15">go-zc310-ofd</text>
-<rect x="240" y="169" width="7.54" height="24" rx="4" fill="#2563eb"/>
-<text x="255.54" y="187" font-size="14" font-weight="700">0.700</text>
-<rect x="655" y="169" width="17.22" height="24" rx="4" fill="#2563eb"/>
-<text x="680.22" y="187" font-size="14" font-weight="700">9.437</text>
-<text x="28" y="241" font-size="15">rust-ofdbox-folio</text>
-<rect x="240" y="223" width="71.45" height="24" rx="4" fill="#c2410c"/>
-<text x="319.45" y="241" font-size="14" font-weight="700">6.630</text>
-<rect x="655" y="223" width="81.46" height="24" rx="4" fill="#c2410c"/>
-<text x="744.46" y="241" font-size="14" font-weight="700">44.653</text>
-<text x="28" y="295" font-size="15">java-ofdrw</text>
-<rect x="240" y="277" width="133.64" height="24" rx="4" fill="#7e22ce"/>
-<text x="381.64" y="295" font-size="14" font-weight="700">12.401</text>
-<rect x="655" y="277" width="167.16" height="24" rx="4" fill="#7e22ce"/>
-<text x="830.16" y="295" font-size="14" font-weight="700">91.630</text>
-<text x="28" y="349" font-size="15">node-ofd-to-pdf</text>
-<rect x="240" y="331" width="138.05" height="24" rx="4" fill="#be185d"/>
-<text x="386.05" y="349" font-size="14" font-weight="700">12.810</text>
-<rect x="655" y="331" width="20.25" height="24" rx="4" fill="#be185d"/>
-<text x="683.25" y="349" font-size="14" font-weight="700">11.100</text>
-<text x="28" y="403" font-size="15">dotnet-sdhzth-ofdrwnet</text>
-<rect x="240" y="385" width="280.00" height="24" rx="4" fill="#4d7c0f"/>
-<text x="528.00" y="403" font-size="14" font-weight="700">25.982</text>
-<rect x="655" y="385" width="280.00" height="24" rx="4" fill="#4d7c0f"/>
-<text x="943.00" y="403" font-size="14" font-weight="700">153.488</text>
+<text x="28" y="142" font-size="15">go-xiaoqidun-ofdgo</text>
+<rect x="240" y="120" width="3.46" height="11" rx="3" fill="#0f766e"/>
+<text x="249.46" y="130" font-size="13" font-weight="700">0.424</text>
+<rect x="240" y="135" width="6.50" height="11" rx="3" fill="#0f766e" fill-opacity="0.45"/>
+<text x="252.50" y="145" font-size="13" fill="#5c6a7d">0.797</text>
+<rect x="655" y="125" width="16.72" height="24" rx="4" fill="#0f766e"/>
+<text x="679.72" y="142" font-size="14" font-weight="700">9.166</text>
+<text x="28" y="196" font-size="15">go-zc310-ofd</text>
+<rect x="240" y="174" width="5.71" height="11" rx="3" fill="#2563eb"/>
+<text x="251.71" y="184" font-size="13" font-weight="700">0.700</text>
+<rect x="240" y="189" width="6.62" height="11" rx="3" fill="#2563eb" fill-opacity="0.45"/>
+<text x="252.62" y="199" font-size="13" fill="#5c6a7d">0.811</text>
+<rect x="655" y="179" width="17.22" height="24" rx="4" fill="#2563eb"/>
+<text x="680.22" y="196" font-size="14" font-weight="700">9.437</text>
+<text x="28" y="250" font-size="15">rust-ofdbox-folio</text>
+<rect x="240" y="228" width="54.11" height="11" rx="3" fill="#c2410c"/>
+<text x="300.11" y="238" font-size="13" font-weight="700">6.630</text>
+<rect x="240" y="243" width="54.10" height="11" rx="3" fill="#c2410c" fill-opacity="0.45"/>
+<text x="300.10" y="253" font-size="13" fill="#5c6a7d">6.629</text>
+<rect x="655" y="233" width="81.46" height="24" rx="4" fill="#c2410c"/>
+<text x="744.46" y="250" font-size="14" font-weight="700">44.653</text>
+<text x="28" y="304" font-size="15">java-ofdrw</text>
+<rect x="240" y="282" width="101.20" height="11" rx="3" fill="#7e22ce"/>
+<text x="347.20" y="292" font-size="13" font-weight="700">12.401</text>
+<rect x="240" y="297" width="280.00" height="11" rx="3" fill="#7e22ce" fill-opacity="0.45"/>
+<text x="526.00" y="307" font-size="13" fill="#5c6a7d">34.310</text>
+<rect x="655" y="287" width="167.16" height="24" rx="4" fill="#7e22ce"/>
+<text x="830.16" y="304" font-size="14" font-weight="700">91.630</text>
+<text x="28" y="358" font-size="15">node-ofd-to-pdf</text>
+<rect x="240" y="336" width="104.54" height="11" rx="3" fill="#be185d"/>
+<text x="350.54" y="346" font-size="13" font-weight="700">12.810</text>
+<rect x="240" y="351" width="172.56" height="11" rx="3" fill="#be185d" fill-opacity="0.45"/>
+<text x="418.56" y="361" font-size="13" fill="#5c6a7d">21.145</text>
+<rect x="655" y="341" width="20.25" height="24" rx="4" fill="#be185d"/>
+<text x="683.25" y="358" font-size="14" font-weight="700">11.100</text>
+<text x="28" y="412" font-size="15">dotnet-sdhzth-ofdrwnet</text>
+<rect x="240" y="390" width="212.04" height="11" rx="3" fill="#4d7c0f"/>
+<text x="458.04" y="400" font-size="13" font-weight="700">25.982</text>
+<rect x="240" y="405" width="223.40" height="11" rx="3" fill="#4d7c0f" fill-opacity="0.45"/>
+<text x="469.40" y="415" font-size="13" fill="#5c6a7d">27.374</text>
+<rect x="655" y="395" width="280.00" height="24" rx="4" fill="#4d7c0f"/>
+<text x="943.00" y="412" font-size="14" font-weight="700">153.488</text>
 </g>
 </svg>
