@@ -8,23 +8,23 @@
 <text x="240" y="95" font-size="15" font-weight="700">总耗时（秒）</text>
 <text x="655" y="95" font-size="15" font-weight="700">输出总大小（MB）</text>
 <text x="28" y="133" font-size="15">go-xiaoqidun-ofdgo</text>
-<rect x="240" y="115" width="8.56" height="24" rx="4" fill="#0f766e"/>
-<text x="256.56" y="133" font-size="14" font-weight="700">2.733</text>
-<rect x="655" y="115" width="42.75" height="24" rx="4" fill="#0f766e"/>
-<text x="705.75" y="133" font-size="14" font-weight="700">17.784</text>
+<rect x="240" y="115" width="5.61" height="24" rx="4" fill="#0f766e"/>
+<text x="253.61" y="133" font-size="14" font-weight="700">1.940</text>
+<rect x="655" y="115" width="42.09" height="24" rx="4" fill="#0f766e"/>
+<text x="705.09" y="133" font-size="14" font-weight="700">17.508</text>
 <text x="28" y="187" font-size="15">go-zc310-ofd</text>
-<rect x="240" y="169" width="11.24" height="24" rx="4" fill="#2563eb"/>
-<text x="259.24" y="187" font-size="14" font-weight="700">3.587</text>
+<rect x="240" y="169" width="9.17" height="24" rx="4" fill="#2563eb"/>
+<text x="257.17" y="187" font-size="14" font-weight="700">3.171</text>
 <rect x="655" y="169" width="51.03" height="24" rx="4" fill="#2563eb"/>
 <text x="714.03" y="187" font-size="14" font-weight="700">21.229</text>
 <text x="28" y="241" font-size="15">node-jsofd</text>
-<rect x="240" y="223" width="93.73" height="24" rx="4" fill="#7e22ce"/>
-<text x="341.73" y="241" font-size="14" font-weight="700">29.919</text>
+<rect x="240" y="223" width="83.14" height="24" rx="4" fill="#7e22ce"/>
+<text x="331.14" y="241" font-size="14" font-weight="700">28.752</text>
 <rect x="655" y="223" width="280.00" height="24" rx="4" fill="#7e22ce"/>
 <text x="943.00" y="241" font-size="14" font-weight="700">116.473</text>
 <text x="28" y="295" font-size="15">java-ofdrw</text>
 <rect x="240" y="277" width="280.00" height="24" rx="4" fill="#c2410c"/>
-<text x="528.00" y="295" font-size="14" font-weight="700">89.381</text>
+<text x="528.00" y="295" font-size="14" font-weight="700">96.831</text>
 <rect x="655" y="277" width="105.55" height="24" rx="4" fill="#c2410c"/>
 <text x="768.55" y="295" font-size="14" font-weight="700">43.905</text>
 </g>
