@@ -10,7 +10,7 @@
 # Logs are written under $BENCHMARK_OUTPUT_DIR/warmup (default /tmp/ofd-benchmark).
 #
 # Usage: warmup.sh [group ...]
-# Groups: ofd-pdf, pdf-ofd, png (default: all)
+# Groups: ofd-pdf, pdf-ofd, png, svg (default: all)
 
 set -uo pipefail
 
@@ -68,9 +68,27 @@ warm_png() {
   png_run ofdrw-viewer     python3 "$root/tools/ofdrw_viewer_png.py"
 }
 
+warm_svg() {
+  local svg_root="$warm/svg"
+  local name out
+  mkdir -p "$svg_root"
+  svg_run() {
+    name="$1"
+    shift
+    out="$svg_root/$name"
+    mkdir -p "$out"
+    run "$name" "$@" "$ofd" "$out"
+  }
+  svg_run zc310            "$bin/zc310-svg"
+  svg_run ofdgo            "$bin/ofdgo-svg"
+  svg_run ofdrw-rs         "$bin/ofdrw-rs-svg"
+  svg_run vofdreader       "$bin/btstream-vofdreader-svg"
+  svg_run sdhzth-ofdrwnet  "$bin/sdhzth-ofdrwnet-svg/OfdrwNetSvg"
+}
+
 groups=("$@")
 if [[ ${#groups[@]} -eq 0 ]]; then
-  groups=(ofd-pdf pdf-ofd png)
+  groups=(ofd-pdf pdf-ofd png svg)
 fi
 
 # Rebuild the fontconfig cache so the first measured run does not pay for it.
@@ -81,6 +99,7 @@ for group in "${groups[@]}"; do
     ofd-pdf) warm_ofd_pdf ;;
     pdf-ofd) warm_pdf_ofd ;;
     png)     warm_png ;;
+    svg)     warm_svg ;;
     *)
       echo "Unknown warmup group: $group" >&2
       exit 2

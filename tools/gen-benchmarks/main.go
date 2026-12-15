@@ -48,6 +48,7 @@ type chartSpec struct{ marker, table, cpuTable, sizeTable, title string }
 
 var chartSpecs = map[string]chartSpec{
 	"ofd-to-png": {"png", "png-speed", "png-cpu", "png-size", "OFD → PNG"},
+	"ofd-to-svg": {"svg", "svg-speed", "svg-cpu", "svg-size", "OFD → SVG"},
 	"ofd-to-pdf": {"ofd", "ofd-speed", "ofd-cpu", "ofd-pdf-size", "OFD → PDF"},
 	"pdf-to-ofd": {"pdf", "pdf-speed", "pdf-cpu", "pdf-ofd-size", "PDF → OFD"},
 }
@@ -200,6 +201,9 @@ func updateDocument(doc string, report Report, versions, environment map[string]
 			charts := "![" + spec.title + " 各库总耗时、CPU 总时间及输出总大小](charts/" + report.ID + "-combined.svg)\n\n每项仅在全部文件有有效结果时显示；缺失项标为“无完整结果”。时间列中深色为总耗时（墙钟），浅色为 CPU 总时间，二者共用秒刻度；CPU 总时间为进程用户态与内核态时间之和，累加所有线程及已等待回收的子进程，包含启动和包装脚本开销，多核并行时可超过墙钟时间。大小按表格中的取整数值累加，MB 为 100 万字节。"
 			if report.ID == "ofd-to-png" {
 				charts += "PNG 大小包含所有页面。"
+			}
+			if report.ID == "ofd-to-svg" {
+				charts += "SVG 大小包含所有页面。"
 			}
 			charts += "文件较小不一定表示质量更好，请结合还原度等结果查看。"
 			for _, metric := range []struct{ id, label string }{{"speed", "耗时"}, {"cpu", "CPU 总时间"}, {"size", "大小"}} {
@@ -457,6 +461,22 @@ func updateLibraryVersions(doc *string, reportID string, versions map[string]str
 				return fmt.Errorf("missing PNG converter version for %s", update.prefix)
 			}
 			// Match only the version table, not generated result rows.
+			if err := replaceMarkdownRowCell(doc, update.prefix, "200 DPI", 2, update.version); err != nil {
+				return err
+			}
+		}
+	}
+	if reportID == "ofd-to-svg" {
+		for _, update := range []struct{ prefix, version string }{
+			{"| [go-zc310-ofd]", zc310},
+			{"| [go-xiaoqidun-ofdgo]", ofdgo},
+			{"| [go-ofdrw-rs]", ofdrwRS},
+			{"| [rust-btstream-vofdreader]", versions["github.com/btstream/vofdreader"]},
+			{"| [dotnet-sdhzth-ofdrwnet]", versions["github.com/sdhzth/ofdrwnet"]},
+		} {
+			if update.version == "" {
+				return fmt.Errorf("missing SVG converter version for %s", update.prefix)
+			}
 			if err := replaceMarkdownRowCell(doc, update.prefix, "200 DPI", 2, update.version); err != nil {
 				return err
 			}

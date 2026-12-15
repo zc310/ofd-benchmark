@@ -213,16 +213,24 @@ jobs:
           go test ./internal/benchmarkdata ./internal/converter ./tools/benchmark-versions ./tools/gen-benchmarks ./tools/update-benchmark-results
           go test ./cmd/pdf2ofd-benchmark
           go test ./cmd/ofd2png-benchmark
+          go test ./cmd/ofd2svg-benchmark
           python -m unittest discover -s tools -p 'test_*.py'
           go build -o bin/ofd-benchmark .
           go build -o bin/ofd2png-benchmark ./cmd/ofd2png-benchmark
           go build -o bin/zc310-png ./cmd/zc310-png
           go build -o bin/ofdgo-png ./cmd/ofdgo-png
           go build -o bin/ofdrw-rs-png ./cmd/ofdrw-rs-png
+          go build -o bin/ofd2svg-benchmark ./cmd/ofd2svg-benchmark
+          go build -o bin/zc310-svg ./cmd/zc310-svg
+          go build -o bin/ofdgo-svg ./cmd/ofdgo-svg
+          go build -o bin/ofdrw-rs-svg ./cmd/ofdrw-rs-svg
           dotnet publish dotnet/sdhzth-ofdrwnet-png/OfdrwNetPng.csproj -c Release -o bin/sdhzth-ofdrwnet-png
+          dotnet publish dotnet/sdhzth-ofdrwnet-svg/OfdrwNetSvg.csproj -c Release -o bin/sdhzth-ofdrwnet-svg
           dotnet publish dotnet/sdhzth-ofdrwnet-pdf/OfdrwNetPdf.csproj -c Release -o bin/sdhzth-ofdrwnet-pdf
           cargo build --release --manifest-path rust/btstream-vofdreader-png/Cargo.toml --target-dir rust/target
           cp rust/target/release/btstream-vofdreader-png bin/btstream-vofdreader-png
+          cargo build --release --locked --manifest-path rust/btstream-vofdreader-svg/Cargo.toml --target-dir rust/target
+          cp rust/target/release/btstream-vofdreader-svg bin/btstream-vofdreader-svg
           cargo build --release --manifest-path rust/feuvan-ofdmanager-png/Cargo.toml --target-dir rust/target
           cp rust/target/release/feuvan-ofdmanager-cli bin/feuvan-ofdmanager-cli
           cargo build --release --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir rust/target
@@ -291,6 +299,26 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+      - name: Run native OFD to SVG benchmarks
+        run: |
+          for name in 999 intro zsbk; do
+            test -d "testdata/suwell/$name" || { echo "Missing 200 DPI Suwell PNG fixtures: $name"; exit 1; }
+            bin/ofd2svg-benchmark "testdata/ofdrw/$name.ofd"
+          done
+
+      - name: Measure OFD to SVG quality (all pages)
+        env:
+          BENCHMARK_RESULTS_WRITER: ${{ github.workspace }}/bin/update-benchmark-results
+        run: python tools/compare_svg.py
+
+      - name: Upload native SVG benchmark outputs
+        uses: actions/upload-artifact@v7
+        with:
+          name: ofd-to-svg
+          path: ${{ env.BENCHMARK_OUTPUT_DIR }}/output_svg/
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Create PDF to OFD round-trip artifacts
         run: bash tools/roundtrip-pdf2ofd.sh bin/ofd-converter "$BENCHMARK_OUTPUT_DIR/output_ofd"
 
@@ -335,7 +363,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/benchmark-results.yaml docs/ofd-to-pdf.md docs/pdf-to-ofd.md docs/ofd-to-png.md docs/charts/*.svg
+          git add docs/benchmark-results.yaml docs/ofd-to-pdf.md docs/pdf-to-ofd.md docs/ofd-to-png.md docs/ofd-to-svg.md docs/charts/*.svg
           if git diff --cached --quiet; then
             echo "Benchmark reports are unchanged."
             exit 0

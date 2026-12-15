@@ -16,12 +16,26 @@ go build -o bin/ofdrw-rs-png ./cmd/ofdrw-rs-png
 go build -o bin/zc310-convert ./cmd/zc310-convert
 go build -o bin/ofdgo-pdf2ofd ./cmd/ofdgo-pdf2ofd
 go build -o bin/pdf2ofd-benchmark ./cmd/pdf2ofd-benchmark
+go build -o bin/ofd2svg-benchmark ./cmd/ofd2svg-benchmark
+go build -o bin/zc310-svg ./cmd/zc310-svg
+go build -o bin/ofdgo-svg ./cmd/ofdgo-svg
+go build -o bin/ofdrw-rs-svg ./cmd/ofdrw-rs-svg
 
 # 编译 zc310 通用转换器（PDF→OFD / OFD→PDF / OFD→TXT），来自本地 zc310/ofd 仓库
 cd /home/go/workspace/ofd
 go build -o ../ofd-benchmark/bin/ofd-converter ./cmd/ofd-converter
 
-# ofdrw-rs 仅参与 PNG 评测，Go bindings 运行还需匹配版本的 Linux x64 原生库
+# .NET NetOfd SVG 适配器（需先 clone ofdrwnet 默认分支）
+git clone https://github.com/sdhzth/ofdrwnet.git ofdrwnet
+dotnet publish dotnet/sdhzth-ofdrwnet-svg/OfdrwNetSvg.csproj -c Release -o bin/sdhzth-ofdrwnet-svg
+
+# Rust vofdreader SVG 适配器（固定 commit）
+git clone https://github.com/btstream/vofdreader.git vofdreader
+git -C vofdreader checkout 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
+cargo build --release --locked --manifest-path rust/btstream-vofdreader-svg/Cargo.toml --target-dir rust/target
+cp rust/target/release/btstream-vofdreader-svg bin/
+
+# ofdrw-rs 参与 PNG 与 SVG 评测，Go bindings 运行还需匹配版本的 Linux x64 原生库
 curl -fL -o /tmp/ofdrw-native.zip https://github.com/lihongjie0209/ofdrw-rs/releases/download/v0.5.0/ofdrw-native-linux-x64-v0.5.0.zip
 unzip -o /tmp/ofdrw-native.zip -d /tmp/ofdrw-native
 mkdir -p bin/ofdrw-rs
@@ -96,6 +110,20 @@ python3 tools/compare_png.py
 GOWORK=off go run ./tools/gen-benchmarks
 ```
 
+## 运行 OFD→SVG 基准测试
+
+SVG 评测固定每页输出一个 SVG，质量对比时用 cairosvg 按 **200 DPI** 栅格化并合成白底，再与同一批数科直接导出的 200 DPI 参考 PNG 比较（复用 PNG 评测的全页/内容/F1/SSIM 指标）。当前 5 个原生转换器：zc310 / ofdgo / ofdrw-rs / vofdreader / sdhzth-ofdrwnet。
+
+```bash
+for name in 999 intro zsbk; do
+  ./bin/ofd2svg-benchmark "testdata/ofdrw/$name.ofd"
+done
+python3 tools/compare_svg.py
+GOWORK=off go run ./tools/gen-benchmarks
+```
+
+输出位于 `/tmp/ofd-benchmark/output_svg/<name>_<converter>/page_<页码>.svg`，结果写入现有 `docs/benchmark-results.yaml` 的 `ofd-to-svg` report 与 `docs/ofd-to-svg.md`。
+
 数科直接导出的参考 PNG 位于 `testdata/suwell/{999,intro,zsbk}/<name>_<页码>.png`（由 ofd-fixtures 同步）。输出位于 `/tmp/ofd-benchmark/output_png/<name>_<converter>/page_<页码>.png`，统计总耗时、毫秒/页、PNG 总大小、内容/全页相似度和前景 F1，结果写入现有 `docs/benchmark-results.yaml`。PNG 比较使用全部页面，**包含 intro 第 14～19 页**，不得继承参考 PDF 的缺背景页排除规则。
 
 ## 测试文件
@@ -139,7 +167,8 @@ ofd-benchmark/
 │   └── node_modules/          # Node 依赖（@miconvert、@hufe921/jsofd、pdfjs-dist）
 ├── dotnet/
 │   ├── sdhzth-ofdrwnet-pdf/   # .NET NetOfd OFD→PDF 转换器
-│   └── sdhzth-ofdrwnet-png/   # .NET NetOfd 原生 200 DPI PNG 适配器
+│   ├── sdhzth-ofdrwnet-png/   # .NET NetOfd 原生 200 DPI PNG 适配器
+│   └── sdhzth-ofdrwnet-svg/   # .NET NetOfd 原生 SVG 适配器
 ├── bin/                       # 编译输出目录
 │   ├── ofd-benchmark          # OFD→PDF 主测试程序
 │   ├── pdf2ofd-benchmark      # PDF→OFD 主测试程序
@@ -147,6 +176,12 @@ ofd-benchmark/
 │   ├── ofdgo-convert          # Go ofdgo OFD→PDF 转换器
 │   ├── feuvan-ofdmanager-cli  # feuvan/ofdmanager CLI（原生 PNG 渲染；上游亦支持 PDF/TXT）
 │   ├── ofdgo-pdf2ofd          # Go ofdgo PDF→OFD 转换器
+│   ├── ofd2png-benchmark      # OFD→PNG 原生 200 DPI 基准驱动
+│   ├── ofd2svg-benchmark      # OFD→SVG 原生基准驱动
+│   ├── zc310-png / ofdgo-png / ofdrw-rs-png  # Go 原生 PNG 适配器
+│   ├── zc310-svg / ofdgo-svg / ofdrw-rs-svg  # Go 原生 SVG 适配器
+│   ├── btstream-vofdreader-png / btstream-vofdreader-svg  # Rust vofdreader 适配器
+│   ├── sdhzth-ofdrwnet-png / sdhzth-ofdrwnet-svg  # .NET NetOfd 适配器
 │   ├── zc310-convert          # Go 转换器
 │   ├── python/                # Python 脚本副本
 │   ├── java/                  # Java 脚本副本
@@ -154,6 +189,8 @@ ofd-benchmark/
 ├── testdata/                  # OFD/PDF 测试文件（ofd-creator/ ofdrw/ standards/ suwell/）
 ├── tools/
 │   ├── compare_pdf.py         # 与数科参考 PDF 的像素级对比脚本
+│   ├── compare_png.py         # 原生 200 DPI PNG 与数科直接导出 PNG 的对比脚本
+│   ├── compare_svg.py         # 原生 SVG 栅格化后与参考 PNG 的对比脚本
 │   ├── compare_text.py        # 与数科参考 PDF 的文本相似度对比脚本
 │   ├── compare_pdf2ofd.py     # PDF→OFD 回环还原度/文本对比脚本
 │   ├── warmup.sh              # CI 测量前预热 fontconfig 与全部转换器
@@ -162,6 +199,8 @@ ofd-benchmark/
 │   ├── libraries.yaml         # OFD 库汇总数据源（列定义+图例+库条目）
 │   ├── ofd-libraries.md       # OFD 库汇总对比表（由 gen-libraries 生成，勿手改）
 │   ├── ofd-to-pdf.md          # OFD→PDF 基准测试结果
+│   ├── ofd-to-png.md          # 原生 OFD→PNG 基准测试结果（200 DPI）
+│   ├── ofd-to-svg.md          # 原生 OFD→SVG 基准测试结果（200 DPI 栅格化对比）
 │   └── pdf-to-ofd.md          # PDF→OFD 基准测试结果
 └── README.md                  # 项目索引
 ```
@@ -229,8 +268,9 @@ GOWORK=off go run ./tools/gen-libraries -check   # 校验 md 与数据源一致�
 
 ## 注意事项
 
-- `go-ofdrw-rs` 仅参与原生 200 DPI PNG 评测，已移出 OFD→PDF 评测、PDF 结果表与 Release PDF/OFD 打包；保留 Go bindings 依赖及 PNG 所需原生库。
-- `dotnet-sdhzth-ofdrwnet`（NetOfd）已接入 OFD→PDF 与原生 200 DPI PNG 评测；取默认分支最新并记录当次 commit，其 PDF 输出体积明显偏大（内嵌字体/图像资源未优化），阅读结果时注意。
+- `go-ofdrw-rs` 参与原生 200 DPI PNG 与原生 SVG 评测，已移出 OFD→PDF 评测、PDF 结果表与 Release PDF/OFD 打包；保留 Go bindings 依赖及原生库。
+- OFD→SVG 评测（`docs/ofd-to-svg.md`）：5 个原生转换器（zc310 / ofdgo / ofdrw-rs / vofdreader / sdhzth-ofdrwnet）逐页输出 SVG 到 `/tmp/ofd-benchmark/output_svg/`；质量对比由 `tools/compare_svg.py` 用 cairosvg 按 200 DPI 栅格化并合成白底，复用 PNG 评测指标。cairosvg 已锁定在 `python/requirements.txt`。vofdreader SVG 适配器固定 commit `6b838f...`，构建需 `--locked` 且 `rust/btstream-vofdreader-svg/Cargo.lock` 已纳入版本管理。
+- `dotnet-sdhzth-ofdrwnet`（NetOfd）已接入 OFD→PDF、原生 200 DPI PNG 与原生 SVG 评测；取默认分支最新并记录当次 commit，其 PDF 输出体积明显偏大（内嵌字体/图像资源未优化），阅读结果时注意。
 - `rust-feuvan-ofdmanager` 参与 OFD→PDF 与原生 200 DPI PNG 评测。PNG 使用项目自建 CLI（`rust/feuvan-ofdmanager-png`，基于 ofdmanager-core，一次解析逐页渲染，渲染 mask 上限提至 8 GiB，默认 4 GiB 时 `intro` 会超限）；OFD→PDF 使用上游 CLI `convert`（默认 150 DPI，输出可搜索 PDF），PDF 转换耗时明显偏长，暂保留观察。取默认分支最新并记录当次 commit。
 - `rust-ofdbox-folio` 参与 OFD→PDF 与原生 200 DPI PNG 评测；取默认分支最新并记录当次 commit（不固定 revision），CI 构建不加 `--locked`。
 - `easyofd-rust` 已移出全部评测、CI 构建及结果表；仅在库汇总表保留介绍。

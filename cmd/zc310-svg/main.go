@@ -1,0 +1,29 @@
+package main
+
+import (
+	"context"
+	"fmt"
+	"io"
+	"log"
+	"os"
+	"path/filepath"
+
+	"github.com/zc310/ofd/pkg/converter"
+)
+
+func main() {
+	if len(os.Args) != 3 {
+		log.Fatal("Usage: zc310-svg <input.ofd> <output-directory>")
+	}
+	if err := os.MkdirAll(os.Args[2], 0o755); err != nil {
+		log.Fatal(err)
+	}
+	err := converter.Image(context.Background(), os.Args[1],
+		converter.SVG(),
+		converter.Writer(func(page int) (io.WriteCloser, error) {
+			return os.Create(filepath.Join(os.Args[2], fmt.Sprintf("page_%d.svg", page)))
+		}))
+	if err != nil {
+		log.Fatal(err)
+	}
+}

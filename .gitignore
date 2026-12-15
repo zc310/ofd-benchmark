@@ -41,5 +41,15 @@ bin/
 !rust/ofdbox-folio-convert/Cargo.lock
 !rust/linuxdeepin-rofd-png/Cargo.lock
 !rust/btstream-vofdreader-png/Cargo.lock
+!rust/btstream-vofdreader-svg/Cargo.lock
 *.sum
 testdata/
+node/node_modules/
+*.class
+*.jar
+java/lib/
+ofd-benchmark
+ofdgo-convert
+ofdgo-pdf2ofd
+ofdgo-png
+pdf2ofd-benchmark
