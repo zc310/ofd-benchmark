@@ -12,31 +12,31 @@
 <text x="488" y="96" font-size="13" fill="#5c6a7d">CPU 总时间</text>
 <text x="655" y="95" font-size="15" font-weight="700">输出总大小（MB）</text>
 <text x="28" y="142" font-size="15">go-xiaoqidun-ofdgo</text>
-<rect x="240" y="120" width="3.78" height="11" rx="3" fill="#0f766e"/>
-<text x="249.78" y="130" font-size="13" font-weight="700">1.940</text>
-<rect x="240" y="135" width="9.56" height="11" rx="3" fill="#0f766e" fill-opacity="0.45"/>
-<text x="255.56" y="145" font-size="13" fill="#5c6a7d">4.907</text>
+<rect x="240" y="120" width="4.12" height="11" rx="3" fill="#0f766e"/>
+<text x="250.12" y="130" font-size="13" font-weight="700">1.992</text>
+<rect x="240" y="135" width="10.53" height="11" rx="3" fill="#0f766e" fill-opacity="0.45"/>
+<text x="256.53" y="145" font-size="13" fill="#5c6a7d">5.095</text>
 <rect x="655" y="125" width="42.09" height="24" rx="4" fill="#0f766e"/>
 <text x="705.09" y="142" font-size="14" font-weight="700">17.508</text>
 <text x="28" y="196" font-size="15">go-zc310-ofd</text>
-<rect x="240" y="174" width="6.18" height="11" rx="3" fill="#2563eb"/>
-<text x="252.18" y="184" font-size="13" font-weight="700">3.171</text>
-<rect x="240" y="189" width="7.01" height="11" rx="3" fill="#2563eb" fill-opacity="0.45"/>
-<text x="253.01" y="199" font-size="13" fill="#5c6a7d">3.598</text>
+<rect x="240" y="174" width="6.23" height="11" rx="3" fill="#2563eb"/>
+<text x="252.23" y="184" font-size="13" font-weight="700">3.013</text>
+<rect x="240" y="189" width="7.09" height="11" rx="3" fill="#2563eb" fill-opacity="0.45"/>
+<text x="253.09" y="199" font-size="13" fill="#5c6a7d">3.430</text>
 <rect x="655" y="179" width="51.03" height="24" rx="4" fill="#2563eb"/>
 <text x="714.03" y="196" font-size="14" font-weight="700">21.229</text>
 <text x="28" y="250" font-size="15">node-jsofd</text>
-<rect x="240" y="228" width="56.01" height="11" rx="3" fill="#7e22ce"/>
-<text x="302.01" y="238" font-size="13" font-weight="700">28.752</text>
-<rect x="240" y="243" width="49.61" height="11" rx="3" fill="#7e22ce" fill-opacity="0.45"/>
-<text x="295.61" y="253" font-size="13" fill="#5c6a7d">25.465</text>
+<rect x="240" y="228" width="59.24" height="11" rx="3" fill="#7e22ce"/>
+<text x="305.24" y="238" font-size="13" font-weight="700">28.658</text>
+<rect x="240" y="243" width="51.80" height="11" rx="3" fill="#7e22ce" fill-opacity="0.45"/>
+<text x="297.80" y="253" font-size="13" fill="#5c6a7d">25.058</text>
 <rect x="655" y="233" width="280.00" height="24" rx="4" fill="#7e22ce"/>
 <text x="943.00" y="250" font-size="14" font-weight="700">116.473</text>
 <text x="28" y="304" font-size="15">java-ofdrw</text>
-<rect x="240" y="282" width="188.64" height="11" rx="3" fill="#c2410c"/>
-<text x="434.64" y="292" font-size="13" font-weight="700">96.831</text>
+<rect x="240" y="282" width="200.30" height="11" rx="3" fill="#c2410c"/>
+<text x="446.30" y="292" font-size="13" font-weight="700">96.895</text>
 <rect x="240" y="297" width="280.00" height="11" rx="3" fill="#c2410c" fill-opacity="0.45"/>
-<text x="526.00" y="307" font-size="13" fill="#5c6a7d">143.730</text>
+<text x="526.00" y="307" font-size="13" fill="#5c6a7d">135.450</text>
 <rect x="655" y="287" width="105.55" height="24" rx="4" fill="#c2410c"/>
 <text x="768.55" y="304" font-size="14" font-weight="700">43.905</text>
 </g>
