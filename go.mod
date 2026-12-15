@@ -5,8 +5,8 @@ go 1.27.3
 require (
 	github.com/lihongjie0209/ofdrw-rs/bindings/go v0.5.0
 	github.com/mattn/go-runewidth v0.0.33
-	github.com/xiaoqidun/ofdgo v1.4.0
-	github.com/zc310/ofd v0.2.10-0.20261215023425-b9a31153da4b
+	github.com/xiaoqidun/ofdgo v1.4.2
+	github.com/zc310/ofd v0.3.0
 	go.yaml.in/yaml/v4 v4.0.0
 )
 

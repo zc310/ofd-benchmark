@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"image/color"
 	"io"
 	"log"
 	"os"
@@ -19,7 +20,7 @@ func main() {
 		log.Fatal(err)
 	}
 	err := converter.Image(context.Background(), os.Args[1],
-		converter.SVG(),
+		converter.SVG(), converter.BgColor(color.White),
 		converter.Writer(func(page int) (io.WriteCloser, error) {
 			return os.Create(filepath.Join(os.Args[2], fmt.Sprintf("page_%d.svg", page)))
 		}))
