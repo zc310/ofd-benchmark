@@ -47,7 +47,10 @@ func run(args []string) error {
 		return err
 	}
 	bin := filepath.Dir(exe)
-	base := filepath.Dir(bin)
+	base, err := converter.ProjectRoot()
+	if err != nil {
+		return err
+	}
 	refPages, _, err := inspectReferencePages(filepath.Join(base, "testdata", "suwell", name), name)
 	if err != nil {
 		return fmt.Errorf("reference PNGs: %w", err)

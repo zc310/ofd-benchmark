@@ -177,23 +177,24 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 ## 复现
 
 ```bash
+export BENCHMARK_BUILD_DIR="${BENCHMARK_BUILD_DIR:-${TMPDIR:-/tmp}/ofd-benchmark/build}"
+export GOWORK=off
+mkdir -p "$BENCHMARK_BUILD_DIR/bin"
 # 编译 zc310 ofd-converter（PDF→OFD / OFD→PDF / OFD→TXT）
-cd /home/go/workspace/ofd
-go build -o ../ofd-benchmark/bin/ofd-converter ./cmd/ofd-converter
+(cd /home/go/workspace/ofd && go build -o "$BENCHMARK_BUILD_DIR/bin/ofd-converter" ./cmd/ofd-converter)
 
-cd ../ofd-benchmark
 # 编译基准测试驱动（上级存在 go.work 时需 GOWORK=off）
-GOWORK=off go build -o bin/pdf2ofd-benchmark ./cmd/pdf2ofd-benchmark
+go build -o "$BENCHMARK_BUILD_DIR/bin/pdf2ofd-benchmark" ./cmd/pdf2ofd-benchmark
 
 # 编译 ofdgo PDF→OFD 转换器
-GOWORK=off go build -o bin/ofdgo-pdf2ofd ./cmd/ofdgo-pdf2ofd
+go build -o "$BENCHMARK_BUILD_DIR/bin/ofdgo-pdf2ofd" ./cmd/ofdgo-pdf2ofd
 
 # 运行全部转换器（单个文件）
-./bin/pdf2ofd-benchmark testdata/suwell/hello.pdf
+"$BENCHMARK_BUILD_DIR/bin/pdf2ofd-benchmark" testdata/suwell/hello.pdf
 
 # 批量运行所有测试文件
 for f in testdata/suwell/*.pdf testdata/standards/*.pdf; do
-  ./bin/pdf2ofd-benchmark "$f"
+  "$BENCHMARK_BUILD_DIR/bin/pdf2ofd-benchmark" "$f"
 done
 
 # 还原度/文本对比（输出位于 /tmp/ofd-benchmark/output_ofd/）

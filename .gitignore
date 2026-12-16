@@ -35,7 +35,9 @@ go.work.sum
 target
 dotnet/**/obj/
 /ofdrwnet/
+/dotnet/sdhzth-ofdrwnet/
 /vofdreader/
+/rust/btstream-vofdreader/
 bin/
 *.lock
 !rust/ofdbox-folio-convert/Cargo.lock

@@ -15,7 +15,8 @@
 set -uo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-bin="$root/bin"
+build="${BENCHMARK_BUILD_DIR:-${TMPDIR:-/tmp}/ofd-benchmark/build}"
+bin="$build/bin"
 warm="${BENCHMARK_OUTPUT_DIR:-/tmp/ofd-benchmark}/warmup"
 ofd="$root/testdata/ofd-creator/hello.ofd"
 pdf="$root/testdata/suwell/hello.pdf"
@@ -59,7 +60,7 @@ warm_png() {
   png_run ofdgo            "$bin/ofdgo-png"
   png_run ofdrw-rs         "$bin/ofdrw-rs-png"
   png_run ofdbox-folio     "$bin/ofdbox-folio-convert" --png
-  png_run sofd             python3 "$root/tools/native_cli_png.py" sofd
+  png_run sofd             python3 "$root/tools/native_cli_png.py" sofd "$bin/sofd-cli"
   png_run java             bash "$root/java/ofd2png_java.sh"
   png_run ofdmanager       "$bin/feuvan-ofdmanager-cli"
   png_run linuxdeepin-rofd "$bin/linuxdeepin-rofd-png"

@@ -7,11 +7,10 @@ import subprocess
 import sys
 
 
-def convert(library, input_file, output):
-    binary_dir = Path(__file__).resolve().parents[1] / 'bin'
+def convert(library, binary, input_file, output):
     if library == 'sofd':
         result = subprocess.run(
-            [str(binary_dir / 'sofd-cli'), '--locale', 'en-US', 'convert',
+            [str(binary), '--locale', 'en-US', 'convert',
              input_file, '--format', 'png', '--dpi', '200', '--output', str(output)],
             capture_output=True, text=True)
         print(result.stdout, end='')
@@ -40,9 +39,9 @@ def convert(library, input_file, output):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 4:
-        sys.exit('Usage: native_cli_png.py <sofd> <input.ofd> <output-directory>')
+    if len(sys.argv) != 5:
+        sys.exit('Usage: native_cli_png.py <sofd> <binary> <input.ofd> <output-directory>')
     try:
-        convert(sys.argv[1], sys.argv[2], Path(sys.argv[3]))
+        convert(sys.argv[1], sys.argv[2], sys.argv[3], Path(sys.argv[4]))
     except Exception as error:
         sys.exit(f'native PNG conversion failed: {error}')

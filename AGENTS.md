@@ -10,48 +10,47 @@ OFD（开放版式文档，GB/T 33190-2016）转 PDF 速度对比测试项目。
 # 编译所有 Go 二进制
 cd /home/go/workspace/ofd-benchmark
 export GOWORK=off  # 上级存在 go.work 时需关闭 workspace，否则报 not one of the workspace modules
-go build -o bin/ofd-benchmark .
-go build -o bin/ofdgo-convert ./cmd/ofdgo-convert
-go build -o bin/ofdrw-rs-png ./cmd/ofdrw-rs-png
-go build -o bin/zc310-convert ./cmd/zc310-convert
-go build -o bin/ofdgo-pdf2ofd ./cmd/ofdgo-pdf2ofd
-go build -o bin/pdf2ofd-benchmark ./cmd/pdf2ofd-benchmark
-go build -o bin/ofd2svg-benchmark ./cmd/ofd2svg-benchmark
-go build -o bin/zc310-svg ./cmd/zc310-svg
-go build -o bin/ofdgo-svg ./cmd/ofdgo-svg
-go build -o bin/ofdrw-rs-svg ./cmd/ofdrw-rs-svg
+export BENCHMARK_BUILD_DIR="${BENCHMARK_BUILD_DIR:-${TMPDIR:-/tmp}/ofd-benchmark/build}"
+mkdir -p "$BENCHMARK_BUILD_DIR/bin" "$BENCHMARK_BUILD_DIR/java"
+go build -o "$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" .
+go build -o "$BENCHMARK_BUILD_DIR/bin/ofdgo-convert" ./cmd/ofdgo-convert
+go build -o "$BENCHMARK_BUILD_DIR/bin/ofdrw-rs-png" ./cmd/ofdrw-rs-png
+go build -o "$BENCHMARK_BUILD_DIR/bin/zc310-convert" ./cmd/zc310-convert
+go build -o "$BENCHMARK_BUILD_DIR/bin/ofdgo-pdf2ofd" ./cmd/ofdgo-pdf2ofd
+go build -o "$BENCHMARK_BUILD_DIR/bin/pdf2ofd-benchmark" ./cmd/pdf2ofd-benchmark
+go build -o "$BENCHMARK_BUILD_DIR/bin/ofd2svg-benchmark" ./cmd/ofd2svg-benchmark
+go build -o "$BENCHMARK_BUILD_DIR/bin/zc310-svg" ./cmd/zc310-svg
+go build -o "$BENCHMARK_BUILD_DIR/bin/ofdgo-svg" ./cmd/ofdgo-svg
+go build -o "$BENCHMARK_BUILD_DIR/bin/ofdrw-rs-svg" ./cmd/ofdrw-rs-svg
 
 # 编译 zc310 通用转换器（PDF→OFD / OFD→PDF / OFD→TXT），来自本地 zc310/ofd 仓库
-cd /home/go/workspace/ofd
-go build -o ../ofd-benchmark/bin/ofd-converter ./cmd/ofd-converter
+(cd /home/go/workspace/ofd && go build -o "$BENCHMARK_BUILD_DIR/bin/ofd-converter" ./cmd/ofd-converter)
 
 # .NET NetOfd SVG 适配器（需先 clone ofdrwnet 默认分支）
-git clone https://github.com/sdhzth/ofdrwnet.git ofdrwnet
-dotnet publish dotnet/sdhzth-ofdrwnet-svg/OfdrwNetSvg.csproj -c Release -o bin/sdhzth-ofdrwnet-svg
+git clone https://github.com/sdhzth/ofdrwnet.git dotnet/sdhzth-ofdrwnet
+dotnet publish dotnet/sdhzth-ofdrwnet-svg/OfdrwNetSvg.csproj -c Release --artifacts-path "$BENCHMARK_BUILD_DIR/dotnet" -o "$BENCHMARK_BUILD_DIR/bin/sdhzth-ofdrwnet-svg"
 
 # Rust vofdreader SVG 适配器（固定 commit）
-git clone https://github.com/btstream/vofdreader.git vofdreader
-git -C vofdreader checkout 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
-cargo build --release --locked --manifest-path rust/btstream-vofdreader-svg/Cargo.toml --target-dir rust/target
-cp rust/target/release/btstream-vofdreader-svg bin/
+git clone https://github.com/btstream/vofdreader.git rust/btstream-vofdreader
+git -C rust/btstream-vofdreader checkout 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
+cargo build --release --locked --manifest-path rust/btstream-vofdreader-svg/Cargo.toml --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+cp "$BENCHMARK_BUILD_DIR/rust-target/release/btstream-vofdreader-svg" "$BENCHMARK_BUILD_DIR/bin/"
 
 # ofdrw-rs 参与 PNG 与 SVG 评测，Go bindings 运行还需匹配版本的 Linux x64 原生库
-curl -fL -o /tmp/ofdrw-native.zip https://github.com/lihongjie0209/ofdrw-rs/releases/download/v0.5.0/ofdrw-native-linux-x64-v0.5.0.zip
-unzip -o /tmp/ofdrw-native.zip -d /tmp/ofdrw-native
-mkdir -p bin/ofdrw-rs
-cp /tmp/ofdrw-native/ofdrw-native-linux-x64-v0.5.0/libofdrw_ffi.so bin/ofdrw-rs/
+mkdir -p "$BENCHMARK_BUILD_DIR/downloads" "$BENCHMARK_BUILD_DIR/bin/ofdrw-rs"
+curl -fL -o "$BENCHMARK_BUILD_DIR/downloads/ofdrw-native.zip" https://github.com/lihongjie0209/ofdrw-rs/releases/download/v0.5.0/ofdrw-native-linux-x64-v0.5.0.zip
+unzip -o "$BENCHMARK_BUILD_DIR/downloads/ofdrw-native.zip" -d "$BENCHMARK_BUILD_DIR/downloads/ofdrw-native"
+cp "$BENCHMARK_BUILD_DIR/downloads/ofdrw-native/ofdrw-native-linux-x64-v0.5.0/libofdrw_ffi.so" "$BENCHMARK_BUILD_DIR/bin/ofdrw-rs/"
 
 # Java Pdf2Ofd（ofdrw PDF→OFD）——需排除损坏的占位 jar 才能通过 javac
-cd /home/go/workspace/ofd-benchmark/java
-CP=$(ls lib/*.jar | rg -v 'jaxen|pdfbox-sandbox|sqlite' | tr '\n' ':')
-javac -cp "$CP" Pdf2Ofd.java
-cp Pdf2Ofd.class ../bin/java/
+CP=$(find java/lib -name '*.jar' ! -name 'jaxen.jar' ! -name 'pdfbox-sandbox.jar' ! -name 'sqlite.jar' -printf '%p:')
+javac -d "$BENCHMARK_BUILD_DIR/java" -cp "$CP" java/Ofd2Pdf.java java/Pdf2Ofd.java java/Ofd2Png.java
 
-# Java 运行还需 zip4j.jar（ofdrw 打包 OFD 时用到），Maven Central 下载后放 java/lib/ 与 bin/java/lib/
-curl -fsSL -o lib/zip4j.jar https://repo1.maven.org/maven2/net/lingala/zip4j/zip4j/2.11.5/zip4j-2.11.5.jar
+# Java 运行还需 zip4j.jar（ofdrw 打包 OFD 时用到），Maven Central 下载后放 java/lib/
+curl -fsSL -o java/lib/zip4j.jar https://repo1.maven.org/maven2/net/lingala/zip4j/zip4j/2.11.5/zip4j-2.11.5.jar
 ```
 
-Java 依赖位于 `java/lib/`，无需额外构建。
+Java 依赖位于 `java/lib/`，类文件及所有编译产物位于 `$BENCHMARK_BUILD_DIR`（默认 `/tmp/ofd-benchmark/build`）。在项目目录外运行基准时设置 `BENCHMARK_PROJECT_DIR` 为项目根目录。
 
 Node 依赖位于 `node/node_modules/`，按锁文件安装：
 
@@ -63,14 +62,14 @@ cd node && npm ci
 
 ```bash
 # 运行全部转换器（单个文件）
-./bin/ofd-benchmark testdata/ofd-creator/hello.ofd
+"$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" testdata/ofd-creator/hello.ofd
 
 # 运行指定转换器
-./bin/ofd-benchmark testdata/ofd-creator/hello.ofd ofdgo zc310
+"$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" testdata/ofd-creator/hello.ofd ofdgo zc310
 
 # 批量运行所有测试文件
 for f in testdata/ofd-creator/*.ofd testdata/ofdrw/*.ofd; do
-  ./bin/ofd-benchmark "$f"
+  "$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" "$f"
 done
 ```
 
@@ -78,14 +77,14 @@ done
 
 ```bash
 # 运行全部转换器（zc310 / ofdgo / java-ofdrw / node-jsofd）
-./bin/pdf2ofd-benchmark testdata/suwell/hello.pdf
+"$BENCHMARK_BUILD_DIR/bin/pdf2ofd-benchmark" testdata/suwell/hello.pdf
 
 # 运行指定转换器
-./bin/pdf2ofd-benchmark testdata/suwell/hello.pdf zc310 ofdgo jsofd
+"$BENCHMARK_BUILD_DIR/bin/pdf2ofd-benchmark" testdata/suwell/hello.pdf zc310 ofdgo jsofd
 
 # 批量运行所有测试文件
 for f in testdata/suwell/*.pdf testdata/standards/*.pdf; do
-  ./bin/pdf2ofd-benchmark "$f"
+  "$BENCHMARK_BUILD_DIR/bin/pdf2ofd-benchmark" "$f"
 done
 ```
 
@@ -100,11 +99,11 @@ python3 tools/compare_pdf2ofd.py 96
 图片评测固定 **200 DPI**，默认运行 11 个原生转换器（zc310 / ofdgo / ofdrw-rs / ofdbox-folio / sOFD / Java ofdrw / ofdmanager / linuxdeepin-rofd / sdhzth-ofdrwnet / vofdreader / ofdrw-viewer）。Python ofd2img / easyofd 图片接口固定 144 DPI 且经过 PDF，Node ofd2pdf 仅提供 PDF 输出，均不参加 PNG 评测；不接受 PDF 中转或放大低 DPI 图片。完整构建及版本固定策略见 `docs/ofd-to-png.md`（rust-feuvan-ofdmanager、dotnet-sdhzth-ofdrwnet、rust-ofdbox-folio 不固定 commit，CI 每次取默认分支最新并记录当次实际 commit）；ofdmanager 使用自建 CLI（`rust/feuvan-ofdmanager-png`）一次解析逐页渲染。
 
 ```bash
-GOWORK=off go build -o bin/ofd2png-benchmark ./cmd/ofd2png-benchmark
-GOWORK=off go build -o bin/zc310-png ./cmd/zc310-png
-GOWORK=off go build -o bin/ofdgo-png ./cmd/ofdgo-png
+GOWORK=off go build -o "$BENCHMARK_BUILD_DIR/bin/ofd2png-benchmark" ./cmd/ofd2png-benchmark
+GOWORK=off go build -o "$BENCHMARK_BUILD_DIR/bin/zc310-png" ./cmd/zc310-png
+GOWORK=off go build -o "$BENCHMARK_BUILD_DIR/bin/ofdgo-png" ./cmd/ofdgo-png
 for name in 999 intro zsbk; do
-  ./bin/ofd2png-benchmark "testdata/ofdrw/$name.ofd"
+  "$BENCHMARK_BUILD_DIR/bin/ofd2png-benchmark" "testdata/ofdrw/$name.ofd"
 done
 python3 tools/compare_png.py
 GOWORK=off go run ./tools/gen-benchmarks
@@ -116,7 +115,7 @@ SVG 评测固定每页输出一个 SVG，质量对比时用 cairosvg 按 **200 D
 
 ```bash
 for name in 999 intro zsbk; do
-  ./bin/ofd2svg-benchmark "testdata/ofdrw/$name.ofd"
+  "$BENCHMARK_BUILD_DIR/bin/ofd2svg-benchmark" "testdata/ofdrw/$name.ofd"
 done
 python3 tools/compare_svg.py
 GOWORK=off go run ./tools/gen-benchmarks
@@ -168,24 +167,12 @@ ofd-benchmark/
 ├── dotnet/
 │   ├── sdhzth-ofdrwnet-pdf/   # .NET NetOfd OFD→PDF 转换器
 │   ├── sdhzth-ofdrwnet-png/   # .NET NetOfd 原生 200 DPI PNG 适配器
-│   └── sdhzth-ofdrwnet-svg/   # .NET NetOfd 原生 SVG 适配器
-├── bin/                       # 编译输出目录
-│   ├── ofd-benchmark          # OFD→PDF 主测试程序
-│   ├── pdf2ofd-benchmark      # PDF→OFD 主测试程序
-│   ├── ofd-converter          # zc310 通用转换器（PDF→OFD / OFD→PDF/TXT）
-│   ├── ofdgo-convert          # Go ofdgo OFD→PDF 转换器
-│   ├── feuvan-ofdmanager-cli  # feuvan/ofdmanager CLI（原生 PNG 渲染；上游亦支持 PDF/TXT）
-│   ├── ofdgo-pdf2ofd          # Go ofdgo PDF→OFD 转换器
-│   ├── ofd2png-benchmark      # OFD→PNG 原生 200 DPI 基准驱动
-│   ├── ofd2svg-benchmark      # OFD→SVG 原生基准驱动
-│   ├── zc310-png / ofdgo-png / ofdrw-rs-png  # Go 原生 PNG 适配器
-│   ├── zc310-svg / ofdgo-svg / ofdrw-rs-svg  # Go 原生 SVG 适配器
-│   ├── btstream-vofdreader-png / btstream-vofdreader-svg  # Rust vofdreader 适配器
-│   ├── sdhzth-ofdrwnet-png / sdhzth-ofdrwnet-svg  # .NET NetOfd 适配器
-│   ├── zc310-convert          # Go 转换器
-│   ├── python/                # Python 脚本副本
-│   ├── java/                  # Java 脚本副本
-│   └── node/                  # Node 脚本副本
+│   ├── sdhzth-ofdrwnet-svg/   # .NET NetOfd 原生 SVG 适配器
+│   └── sdhzth-ofdrwnet/       # 上游源码副本，构建时拉取，不提交
+├── rust/
+│   ├── btstream-vofdreader-png/ # vofdreader PNG 适配器
+│   ├── btstream-vofdreader-svg/ # vofdreader SVG 适配器
+│   └── btstream-vofdreader/    # 上游源码副本，固定 commit，不提交
 ├── testdata/                  # OFD/PDF 测试文件（ofd-creator/ ofdrw/ standards/ suwell/）
 ├── tools/
 │   ├── compare_pdf.py         # 与数科参考 PDF 的像素级对比脚本
@@ -250,7 +237,7 @@ python3 tools/compare_text.py
 
 1. 在对应语言目录创建转换脚本，接收 `<input.ofd> <output.pdf>` 参数
 2. 在 `main.go` 的 `converters` map 中添加条目
-3. 在 `bin/` 下放置可执行脚本（或二进制）
+3. 将编译后的二进制放在 `$BENCHMARK_BUILD_DIR/bin/` 下
 4. 运行测试验证
 
 ## 库汇总表维护
@@ -281,7 +268,7 @@ GOWORK=off go run ./tools/gen-libraries -check   # 校验 md 与数据源一致�
 - CI 回环 PDF/TXT 生成由 `tools/roundtrip-pdf2ofd.sh` 执行，每个格式默认限时 15 分钟；`BENCHMARK_ROUNDTRIP_TIMEOUT` 可按 GNU timeout 格式调整（如 `30m`，不接受 `1m30s`）
 - CI 在 Build 后、测量前运行 `tools/warmup.sh`，用 `hello.ofd`/`hello.pdf` 预热 fontconfig 与全部转换器（输出到 `$BENCHMARK_OUTPUT_DIR/warmup`，best-effort，不写结果表）
 - `java/lib/` 中有 3 个损坏占位 jar（jaxen/pdfbox-sandbox/sqlite，554 字节）：`javac` 需排除，运行时 `java` 会自动忽略
-- ofdrw PDF→OFD（Pdf2Ofd.java）运行需要 `zip4j.jar`（已下载到 java/lib 与 bin/java/lib）
+- ofdrw PDF→OFD（Pdf2Ofd.java）运行需要 `java/lib/zip4j.jar`
 - Java ofdrw 的 PDF→OFD 输出不含可提取文本（转矢量轮廓）
 - ofdgo 的 PDF→OFD（ConvertPDF + pdfgo）7 个测试文件 7/7 全部成功（2026-09-25 15:21 版修复非 Identity-H 复合字体编码、Stamp 注解、nil panic）；输出 OFD 写 16 位色值，新版 zc310 ofd-converter 已兼容读取（回环可测）
 - node-jsofd（@hufe921/jsofd + pdfjs-dist）：`npm install` 在 node/ 下；Node <22 需补 `process.getBuiltinModule`（见 `node/pdf2ofd_jsofd.mjs`）否则 CMap 加载失败丢 CJK；不转换注解/渐变/图案

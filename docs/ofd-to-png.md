@@ -240,48 +240,50 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 先准备项目字体环境及 `python/requirements.txt` 中的 Python 依赖（见 README）。linuxdeepin-rofd 需要 Cairo、FreeType、fontconfig 和 jbig2dec 开发库，例如 Ubuntu 安装 `libcairo2-dev libfreetype-dev libfontconfig1-dev libjbig2dec0-dev`。
 
 ```bash
-GOWORK=off go build -o bin/ofd2png-benchmark ./cmd/ofd2png-benchmark
-GOWORK=off go build -o bin/zc310-png ./cmd/zc310-png
-GOWORK=off go build -o bin/ofdgo-png ./cmd/ofdgo-png
-GOWORK=off go build -o bin/ofdrw-rs-png ./cmd/ofdrw-rs-png
+export BENCHMARK_BUILD_DIR="${BENCHMARK_BUILD_DIR:-${TMPDIR:-/tmp}/ofd-benchmark/build}"
+mkdir -p "$BENCHMARK_BUILD_DIR/bin" "$BENCHMARK_BUILD_DIR/java"
+GOWORK=off go build -o "$BENCHMARK_BUILD_DIR/bin/ofd2png-benchmark" ./cmd/ofd2png-benchmark
+GOWORK=off go build -o "$BENCHMARK_BUILD_DIR/bin/zc310-png" ./cmd/zc310-png
+GOWORK=off go build -o "$BENCHMARK_BUILD_DIR/bin/ofdgo-png" ./cmd/ofdgo-png
+GOWORK=off go build -o "$BENCHMARK_BUILD_DIR/bin/ofdrw-rs-png" ./cmd/ofdrw-rs-png
 # Node.js 22+；按锁文件安装 ofdrw-viewer CLI。
 npm --prefix node ci
 # .NET 10；ofdrwnet 取 GitHub 默认分支最新代码（不固定 commit）。
-git clone https://github.com/sdhzth/ofdrwnet.git ofdrwnet
-dotnet publish dotnet/sdhzth-ofdrwnet-png/OfdrwNetPng.csproj -c Release -o bin/sdhzth-ofdrwnet-png
+git clone https://github.com/sdhzth/ofdrwnet.git dotnet/sdhzth-ofdrwnet
+dotnet publish dotnet/sdhzth-ofdrwnet-png/OfdrwNetPng.csproj -c Release --artifacts-path "$BENCHMARK_BUILD_DIR/dotnet" -o "$BENCHMARK_BUILD_DIR/bin/sdhzth-ofdrwnet-png"
 # Rust；固定 vofdreader 源码版本。
-git clone https://github.com/btstream/vofdreader.git vofdreader
-git -C vofdreader checkout 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
-cargo build --release --locked --manifest-path rust/btstream-vofdreader-png/Cargo.toml --target-dir rust/target
-cp rust/target/release/btstream-vofdreader-png bin/btstream-vofdreader-png
+git clone https://github.com/btstream/vofdreader.git rust/btstream-vofdreader
+git -C rust/btstream-vofdreader checkout 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
+cargo build --release --locked --manifest-path rust/btstream-vofdreader-png/Cargo.toml --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+cp "$BENCHMARK_BUILD_DIR/rust-target/release/btstream-vofdreader-png" "$BENCHMARK_BUILD_DIR/bin/"
 # Rust；ofdbox-folio 取 GitHub 默认分支最新代码（不固定 commit）。
-cargo build --release --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir rust/target
-cp rust/target/release/ofdbox-folio-convert bin/
-cargo build --release --locked --manifest-path rust/linuxdeepin-rofd-png/Cargo.toml --target-dir rust/target
-cp rust/target/release/linuxdeepin-rofd-png bin/
+cargo build --release --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+cp "$BENCHMARK_BUILD_DIR/rust-target/release/ofdbox-folio-convert" "$BENCHMARK_BUILD_DIR/bin/"
+cargo build --release --locked --manifest-path rust/linuxdeepin-rofd-png/Cargo.toml --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+cp "$BENCHMARK_BUILD_DIR/rust-target/release/linuxdeepin-rofd-png" "$BENCHMARK_BUILD_DIR/bin/"
 # Java 依赖按 java/pom.xml 安装。排除本地历史损坏占位 JAR。
 CP=$(find java/lib -name '*.jar' ! -name 'jaxen.jar' ! -name 'pdfbox-sandbox.jar' ! -name 'sqlite.jar' -printf '%p:')
-javac -cp "$CP" java/Ofd2Png.java
+javac -d "$BENCHMARK_BUILD_DIR/java" -cp "$CP" java/Ofd2Png.java
 
 # Rust 1.93+；ofdmanager 取 GitHub 默认分支最新代码，构建自建 200 DPI PNG CLI。
-cargo build --release --manifest-path rust/feuvan-ofdmanager-png/Cargo.toml --target-dir rust/target
-cp rust/target/release/feuvan-ofdmanager-cli bin/feuvan-ofdmanager-cli
+cargo build --release --manifest-path rust/feuvan-ofdmanager-png/Cargo.toml --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+cp "$BENCHMARK_BUILD_DIR/rust-target/release/feuvan-ofdmanager-cli" "$BENCHMARK_BUILD_DIR/bin/"
 # sOFD CLI、ofdrw-rs 原生库按 README 的现有构建说明准备。
 
 # 全部 11 个原生转换器，固定 200 DPI。
 for name in 999 intro zsbk; do
-  ./bin/ofd2png-benchmark "testdata/ofdrw/$name.ofd"
+  "$BENCHMARK_BUILD_DIR/bin/ofd2png-benchmark" "testdata/ofdrw/$name.ofd"
 done
 python3 tools/compare_png.py
 GOWORK=off go run ./tools/gen-benchmarks
 GOWORK=off go run ./tools/gen-benchmarks -check
 
 # 单独选择转换器；质量比较选择键使用完整输出名称。
-./bin/ofd2png-benchmark testdata/ofdrw/999.ofd sdhzth-ofdrwnet
+"$BENCHMARK_BUILD_DIR/bin/ofd2png-benchmark" testdata/ofdrw/999.ofd sdhzth-ofdrwnet
 python3 tools/compare_png.py 999 --converters dotnet-sdhzth-ofdrwnet
-./bin/ofd2png-benchmark testdata/ofdrw/999.ofd vofdreader
+"$BENCHMARK_BUILD_DIR/bin/ofd2png-benchmark" testdata/ofdrw/999.ofd vofdreader
 python3 tools/compare_png.py 999 --converters rust-btstream-vofdreader
-./bin/ofd2png-benchmark testdata/ofdrw/999.ofd ofdrw-viewer
+"$BENCHMARK_BUILD_DIR/bin/ofd2png-benchmark" testdata/ofdrw/999.ofd ofdrw-viewer
 python3 tools/compare_png.py 999 --converters node-ofdrw-viewer
 ```
 

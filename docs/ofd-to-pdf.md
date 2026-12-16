@@ -246,34 +246,38 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 
 ```bash
 # 编译
-go build -o bin/ofd-benchmark .
-go build -o bin/ofdgo-convert ./cmd/ofdgo-convert
-go build -o bin/zc310-convert ./cmd/zc310-convert
-cargo build --release --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir rust/target
-cp rust/target/release/ofdbox-folio-convert bin/ofdbox-folio-convert
+export BENCHMARK_BUILD_DIR="${BENCHMARK_BUILD_DIR:-${TMPDIR:-/tmp}/ofd-benchmark/build}"
+export GOWORK=off
+mkdir -p "$BENCHMARK_BUILD_DIR/bin" "$BENCHMARK_BUILD_DIR/java"
+go build -o "$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" .
+go build -o "$BENCHMARK_BUILD_DIR/bin/ofdgo-convert" ./cmd/ofdgo-convert
+go build -o "$BENCHMARK_BUILD_DIR/bin/zc310-convert" ./cmd/zc310-convert
+cargo build --release --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+cp "$BENCHMARK_BUILD_DIR/rust-target/release/ofdbox-folio-convert" "$BENCHMARK_BUILD_DIR/bin/"
 
 # 安装质量比较脚本的 Python 依赖
 python -m pip install --only-binary=:all: --require-hashes -r python/requirements.txt
 
 # 编译 Java 转换器（需要先下载依赖，见 java/README.md）
-cd java && javac -cp "$(ls lib/*.jar | tr '\n' ':')" Ofd2Pdf.java && cd ..
+CP=$(find java/lib -name '*.jar' ! -name 'jaxen.jar' ! -name 'pdfbox-sandbox.jar' ! -name 'sqlite.jar' -printf '%p:')
+javac -d "$BENCHMARK_BUILD_DIR/java" -cp "$CP" java/Ofd2Pdf.java
 
 # 安装 Node.js 依赖
 cd node && npm ci && cd ..
 
-# 编译 .NET ofdrwnet 转换器（需先 git clone https://github.com/sdhzth/ofdrwnet.git ofdrwnet）
-dotnet publish dotnet/sdhzth-ofdrwnet-pdf/OfdrwNetPdf.csproj -c Release -o bin/sdhzth-ofdrwnet-pdf
+# 编译 .NET ofdrwnet 转换器（需先 git clone https://github.com/sdhzth/ofdrwnet.git dotnet/sdhzth-ofdrwnet）
+dotnet publish dotnet/sdhzth-ofdrwnet-pdf/OfdrwNetPdf.csproj -c Release --artifacts-path "$BENCHMARK_BUILD_DIR/dotnet" -o "$BENCHMARK_BUILD_DIR/bin/sdhzth-ofdrwnet-pdf"
 
 # 运行测试（默认测试所有转换器）
-./bin/ofd-benchmark <file.ofd>
+"$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" <file.ofd>
 
 # 只测试某个转换器
-./bin/ofd-benchmark <file.ofd> ofdgo
-./bin/ofd-benchmark <file.ofd> zc310
-./bin/ofd-benchmark <file.ofd> ofdbox-folio
-./bin/ofd-benchmark <file.ofd> java
-./bin/ofd-benchmark <file.ofd> node
-./bin/ofd-benchmark <file.ofd> ofdrwnet
+"$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" <file.ofd> ofdgo
+"$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" <file.ofd> zc310
+"$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" <file.ofd> ofdbox-folio
+"$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" <file.ofd> java
+"$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" <file.ofd> node
+"$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" <file.ofd> ofdrwnet
 ```
 
 转换后的 PDF 文件保存在 `/tmp/ofd-benchmark/output/` 目录，命名格式：`{原文件名}_{转换器}.pdf`
@@ -291,11 +295,6 @@ dotnet publish dotnet/sdhzth-ofdrwnet-pdf/OfdrwNetPdf.csproj -c Release -o bin/s
 
 ```
 ofd-benchmark/
-├── bin/
-│   ├── ofd-benchmark       # 主程序
-│   ├── ofdgo-convert       # Go 转换器
-│   ├── zc310-convert       # Go 转换器
-│   └── output/             # 转换后的 PDF 文件
 ├── python/
 │   ├── ofd2pdf.py          # 旧独立脚本，仅供参考，不参与评测
 │   └── ofd2pdf_ofd2pdf.py  # 旧独立脚本，仅供参考，不参与评测

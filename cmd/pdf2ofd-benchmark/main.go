@@ -35,7 +35,11 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	binDir := filepath.Join(filepath.Dir(exePath))
+	binDir := filepath.Dir(exePath)
+	projectDir, err := converter.ProjectRoot()
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	// Create output directory
 	outputDir := filepath.Join(converter.OutputRoot(), "output_ofd")
@@ -60,12 +64,12 @@ func main() {
 		},
 		"java": {
 			Name:       "pdf2ofd-ofdrw",
-			Command:    []string{filepath.Join(binDir, "..", "java", "pdf2ofd_java.sh"), inputFile, filepath.Join(outputDir, "output_java.ofd")},
+			Command:    []string{filepath.Join(projectDir, "java", "pdf2ofd_java.sh"), inputFile, filepath.Join(outputDir, "output_java.ofd")},
 			OutputFile: filepath.Join(outputDir, "output_java.ofd"),
 		},
 		"jsofd": {
 			Name:       "node-jsofd",
-			Command:    []string{"node", filepath.Join(binDir, "..", "node", "pdf2ofd_jsofd.mjs"), inputFile, filepath.Join(outputDir, "output_jsofd.ofd")},
+			Command:    []string{"node", filepath.Join(projectDir, "node", "pdf2ofd_jsofd.mjs"), inputFile, filepath.Join(outputDir, "output_jsofd.ofd")},
 			OutputFile: filepath.Join(outputDir, "output_jsofd.ofd"),
 		},
 	}
@@ -120,7 +124,6 @@ func main() {
 		}
 	}
 
-	projectDir := filepath.Dir(binDir)
 	var refSize int64
 	if info, err := os.Stat(inputFile); err == nil {
 		refSize = info.Size()

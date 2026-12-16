@@ -31,23 +31,33 @@ bash tools/install-fonts.sh
 - [latin-fonts.zip](https://github.com/zispace/hanzi-fonts/releases/download/v1.0/latin-fonts.zip)
 
 ```bash
+# 默认将编译产物放在系统临时目录；也可设置为其他绝对路径。
+export BENCHMARK_BUILD_DIR="${BENCHMARK_BUILD_DIR:-${TMPDIR:-/tmp}/ofd-benchmark/build}"
+export GOWORK=off
+mkdir -p "$BENCHMARK_BUILD_DIR/bin" "$BENCHMARK_BUILD_DIR/java"
+
 # OFD → PDF 基准（详见 docs/ofd-to-pdf.md）
 # ofdbox-folio 跟踪默认分支最新代码（不固定 commit）
-GOWORK=off cargo build --release --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir rust/target
-cp rust/target/release/ofdbox-folio-convert bin/ofdbox-folio-convert
-cargo install sofd-cli --git https://github.com/emfox/sOFD --rev c11e26729e1ebae0f99a965cb5a0db00403cb5f4 --locked --bin sofd --root /tmp/sofd-install
-cp /tmp/sofd-install/bin/sofd bin/sofd-cli
+cargo build --release --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+cp "$BENCHMARK_BUILD_DIR/rust-target/release/ofdbox-folio-convert" "$BENCHMARK_BUILD_DIR/bin/"
+cargo install sofd-cli --git https://github.com/emfox/sOFD --rev c11e26729e1ebae0f99a965cb5a0db00403cb5f4 --locked --bin sofd --root "$BENCHMARK_BUILD_DIR/sofd-install" --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+cp "$BENCHMARK_BUILD_DIR/sofd-install/bin/sofd" "$BENCHMARK_BUILD_DIR/bin/sofd-cli"
 # 自建 ofdmanager PNG CLI（跟踪默认分支最新）
-cargo build --release --manifest-path rust/feuvan-ofdmanager-png/Cargo.toml --target-dir rust/target
-cp rust/target/release/feuvan-ofdmanager-cli bin/feuvan-ofdmanager-cli
-go build -o bin/ofd-benchmark .
-./bin/ofd-benchmark testdata/ofd-creator/hello.ofd
+cargo build --release --manifest-path rust/feuvan-ofdmanager-png/Cargo.toml --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+cp "$BENCHMARK_BUILD_DIR/rust-target/release/feuvan-ofdmanager-cli" "$BENCHMARK_BUILD_DIR/bin/"
+go build -o "$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" .
+go build -o "$BENCHMARK_BUILD_DIR/bin/ofdgo-convert" ./cmd/ofdgo-convert
+go build -o "$BENCHMARK_BUILD_DIR/bin/zc310-convert" ./cmd/zc310-convert
+"$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" testdata/ofd-creator/hello.ofd
 
 # PDF → OFD 基准（详见 docs/pdf-to-ofd.md）
-cd /home/go/workspace/ofd && go build -o ../ofd-benchmark/bin/ofd-converter ./cmd/ofd-converter
-cd ../ofd-benchmark && go build -o bin/pdf2ofd-benchmark ./cmd/pdf2ofd-benchmark
-./bin/pdf2ofd-benchmark testdata/suwell/hello.pdf
+(cd /home/go/workspace/ofd && go build -o "$BENCHMARK_BUILD_DIR/bin/ofd-converter" ./cmd/ofd-converter)
+go build -o "$BENCHMARK_BUILD_DIR/bin/pdf2ofd-benchmark" ./cmd/pdf2ofd-benchmark
+go build -o "$BENCHMARK_BUILD_DIR/bin/ofdgo-pdf2ofd" ./cmd/ofdgo-pdf2ofd
+"$BENCHMARK_BUILD_DIR/bin/pdf2ofd-benchmark" testdata/suwell/hello.pdf
 ```
+
+默认编译目录为 `/tmp/ofd-benchmark/build/`：可执行文件和原生库位于 `bin/`，Java 类文件位于 `java/`，Rust 和 .NET 的构建中间文件也保存在此目录。`BENCHMARK_BUILD_DIR` 应使用绝对路径，构建和运行时保持一致。基准程序从当前目录或其上级查找项目；在项目目录外运行时，设置 `BENCHMARK_PROJECT_DIR` 为项目根目录。
 
 可设置环境变量 `BENCHMARK_OUTPUT_DIR` 覆盖输出根目录（运行转换、比较及打包时须一致）。默认转换结果分别保存在 `/tmp/ofd-benchmark/output/`（OFD→PDF）与 `/tmp/ofd-benchmark/output_ofd/`（PDF→OFD）。
 
@@ -58,17 +68,17 @@ OFD→SVG 独立评测见 [运行说明](docs/ofd-to-svg.md#运行)，输出到 
 `ofdrw-rs` 参与 OFD→PNG 与 OFD→SVG 评测，使用 Go bindings v0.5.0 和同版本 Linux x64 原生库。首次运行前下载原生库：
 
 ```bash
-curl -fL -o /tmp/ofdrw-native.zip https://github.com/lihongjie0209/ofdrw-rs/releases/download/v0.5.0/ofdrw-native-linux-x64-v0.5.0.zip
-unzip -o /tmp/ofdrw-native.zip -d /tmp/ofdrw-native
-mkdir -p bin/ofdrw-rs
-cp /tmp/ofdrw-native/ofdrw-native-linux-x64-v0.5.0/libofdrw_ffi.so bin/ofdrw-rs/
+mkdir -p "$BENCHMARK_BUILD_DIR/downloads" "$BENCHMARK_BUILD_DIR/bin/ofdrw-rs"
+curl -fL -o "$BENCHMARK_BUILD_DIR/downloads/ofdrw-native.zip" https://github.com/lihongjie0209/ofdrw-rs/releases/download/v0.5.0/ofdrw-native-linux-x64-v0.5.0.zip
+unzip -o "$BENCHMARK_BUILD_DIR/downloads/ofdrw-native.zip" -d "$BENCHMARK_BUILD_DIR/downloads/ofdrw-native"
+cp "$BENCHMARK_BUILD_DIR/downloads/ofdrw-native/ofdrw-native-linux-x64-v0.5.0/libofdrw_ffi.so" "$BENCHMARK_BUILD_DIR/bin/ofdrw-rs/"
 ```
 
 也可通过 `OFDRW_LIB_PATH` 指定原生库路径。基准会将该转换器标记为 `go-ofdrw-rs`。
 
-三个基准驱动的单次转换默认限时 15 分钟，可通过 `BENCHMARK_CONVERTER_TIMEOUT=30m` 调整。超时会终止转换器及其子进程，将结果记为 `FAILED`，并继续测试其他转换器。像素比较遇到损坏文件、页数不一致或无可比较页时，同样将该项记为 `FAILED`，不会中断其他输出的比较。
+四个基准驱动的单次转换默认限时 15 分钟，可通过 `BENCHMARK_CONVERTER_TIMEOUT=30m` 调整。超时会终止转换器及其子进程，将结果记为 `FAILED`，并继续测试其他转换器。像素比较遇到损坏文件、页数不一致或无可比较页时，同样将该项记为 `FAILED`，不会中断其他输出的比较。
 
-回环 PDF/TXT 生成使用 `bash tools/roundtrip-pdf2ofd.sh bin/ofd-converter /tmp/ofd-benchmark/output_ofd`，每个格式单独限时 15 分钟；可通过 `BENCHMARK_ROUNDTRIP_TIMEOUT=30m` 调整（GNU timeout 时长格式）。失败或超时会删除该格式的部分输出并继续。
+回环 PDF/TXT 生成使用 `bash tools/roundtrip-pdf2ofd.sh "$BENCHMARK_BUILD_DIR/bin/ofd-converter" /tmp/ofd-benchmark/output_ofd`，每个格式单独限时 15 分钟；可通过 `BENCHMARK_ROUNDTRIP_TIMEOUT=30m` 调整（GNU timeout 时长格式）。失败或超时会删除该格式的部分输出并继续。
 
 CI 的 Python 依赖（含间接依赖）由 `python/requirements.txt` 锁定版本及哈希，Node 由 `node/package-lock.json` 锁定并用 `npm ci` 安装：
 
@@ -118,25 +128,6 @@ python3 tools/package_benchmark_release.py --tag v2026.11.16 --output /tmp/bench
 
 ```
 ofd-benchmark/
-├── bin/
-│   ├── ofd-benchmark       # OFD→PDF 基准测试主程序
-│   ├── ofdgo-convert       # Go xiaoqidun/ofdgo OFD→PDF 转换器
-│   ├── ofdrw-rs-png        # ofdrw-rs Go binding OFD→PNG 转换器
-│   ├── ofdgo-pdf2ofd       # Go xiaoqidun/ofdgo PDF→OFD 转换器
-│   ├── zc310-convert       # Go zc310/ofd OFD→PDF 转换器
-│   ├── ofd-converter       # Go zc310/ofd 通用转换器（PDF→OFD、OFD→PDF/TXT）
-│   ├── pdf2ofd-benchmark   # PDF→OFD 基准测试主程序
-│   ├── ofd2png-benchmark   # OFD→PNG 原生 200 DPI 基准驱动
-│   ├── zc310-png          # zc310 原生 PNG 适配器
-│   ├── ofdgo-png          # ofdgo 原生 PNG 适配器
-│   ├── ofd2svg-benchmark  # OFD→SVG 原生基准驱动
-│   ├── zc310-svg          # zc310 原生 SVG 适配器
-│   ├── ofdgo-svg          # ofdgo 原生 SVG 适配器
-│   ├── ofdrw-rs-svg       # ofdrw-rs 原生 SVG 适配器
-│   ├── btstream-vofdreader-svg # vofdreader 原生 SVG 适配器
-│   ├── sdhzth-ofdrwnet-svg/ # .NET NetOfd 原生 SVG 适配器
-│   ├── feuvan-ofdmanager-cli # feuvan/ofdmanager CLI（原生 PNG 渲染；上游亦支持 PDF/TXT）
-│   ├── output/             # OFD→PDF 转换结果
 ├── cmd/
 │   ├── ofdgo-convert/
 │   ├── ofdrw-rs-png/
@@ -154,11 +145,13 @@ ofd-benchmark/
 │   ├── ofdbox-folio-convert/ # Rust ofdbox-folio OFD→PDF 转换器
 │   ├── feuvan-ofdmanager-png/ # 自建 ofdmanager 200 DPI PNG 渲染 CLI
 │   ├── btstream-vofdreader-png/ # vofdreader 原生 PNG 适配器
-│   └── btstream-vofdreader-svg/ # vofdreader 原生 SVG 适配器
+│   ├── btstream-vofdreader-svg/ # vofdreader 原生 SVG 适配器
+│   └── btstream-vofdreader/ # 构建时拉取的第三方源码（固定版本，不提交）
 ├── dotnet/
 │   ├── sdhzth-ofdrwnet-pdf/ # .NET NetOfd OFD→PDF 转换器
 │   ├── sdhzth-ofdrwnet-png/ # .NET NetOfd 原生 200 DPI PNG 适配器
-│   └── sdhzth-ofdrwnet-svg/ # .NET NetOfd 原生 SVG 适配器
+│   ├── sdhzth-ofdrwnet-svg/ # .NET NetOfd 原生 SVG 适配器
+│   └── sdhzth-ofdrwnet/   # 构建时拉取的第三方源码（不提交）
 ├── python/
 │   ├── ofd2pdf.py          # 旧独立脚本，仅供参考，不参与评测
 │   ├── ofd2pdf_ofd2pdf.py  # 旧独立脚本，仅供参考，不参与评测

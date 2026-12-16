@@ -42,6 +42,10 @@ func TestRegistryMatchesReportGroups(t *testing.T) {
 		t.Fatal(err)
 	}
 	registry := pngConverters("/bin", "/project")
+	sofd := registry["sofd"].command
+	if got := sofd[len(sofd)-1]; got != "/bin/sofd-cli" {
+		t.Fatalf("sOFD executable = %q, want /bin/sofd-cli", got)
+	}
 	native, rows := 0, 0
 	for _, c := range registry {
 		if c.tables == "png" {

@@ -36,7 +36,11 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	binDir := filepath.Join(filepath.Dir(exePath))
+	binDir := filepath.Dir(exePath)
+	projectDir, err := converter.ProjectRoot()
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	// Create output directory
 	outputDir := filepath.Join(converter.OutputRoot(), "output")
@@ -66,12 +70,12 @@ func main() {
 		},
 		"java": {
 			Name:       "java-ofdrw",
-			Command:    []string{filepath.Join(binDir, "..", "java", "ofd2pdf_java.sh"), inputFile, filepath.Join(outputDir, "output_java.pdf")},
+			Command:    []string{filepath.Join(projectDir, "java", "ofd2pdf_java.sh"), inputFile, filepath.Join(outputDir, "output_java.pdf")},
 			OutputFile: filepath.Join(outputDir, "output_java.pdf"),
 		},
 		"node": {
 			Name:       "node-ofd2pdf",
-			Command:    []string{filepath.Join(binDir, "..", "node", "ofd2pdf_node.sh"), inputFile, filepath.Join(outputDir, "output_node.pdf")},
+			Command:    []string{filepath.Join(projectDir, "node", "ofd2pdf_node.sh"), inputFile, filepath.Join(outputDir, "output_node.pdf")},
 			OutputFile: filepath.Join(outputDir, "output_node.pdf"),
 		},
 		"ofdrwnet": {
@@ -132,7 +136,6 @@ func main() {
 		}
 	}
 
-	projectDir := filepath.Dir(binDir)
 	refPDF := filepath.Join(projectDir, "testdata", "suwell", inputName+".pdf")
 	var refSize int64
 	if info, err := os.Stat(refPDF); err == nil {

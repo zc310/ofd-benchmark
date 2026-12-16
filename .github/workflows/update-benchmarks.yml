@@ -94,6 +94,7 @@ jobs:
     timeout-minutes: 360
     env:
       BENCHMARK_OUTPUT_DIR: /tmp/ofd-benchmark
+      BENCHMARK_BUILD_DIR: /tmp/ofd-benchmark/build
       OFDBOX_REF: ${{ needs.check.outputs.ofdbox }}
     steps:
       - uses: actions/checkout@v7
@@ -108,14 +109,14 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: sdhzth/ofdrwnet
-          path: ofdrwnet
+          path: dotnet/sdhzth-ofdrwnet
 
       - name: Checkout btstream/vofdreader
         uses: actions/checkout@v7
         with:
           repository: btstream/vofdreader
           ref: 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
-          path: vofdreader
+          path: rust/btstream-vofdreader
 
       - name: Checkout OFD fixtures
         uses: actions/checkout@v7
@@ -182,20 +183,21 @@ jobs:
             fi
             sleep 30
           done
-          javac -cp "$(find java/lib -name '*.jar' -printf '%p:')" java/Ofd2Pdf.java java/Pdf2Ofd.java java/Ofd2Png.java
+          mkdir -p "$BENCHMARK_BUILD_DIR/java"
+          javac -d "$BENCHMARK_BUILD_DIR/java" -cp "$(find java/lib -name '*.jar' -printf '%p:')" java/Ofd2Pdf.java java/Pdf2Ofd.java java/Ofd2Png.java
 
       - name: Prepare fixtures
         run: |
           mkdir -p testdata
           cp -a fixtures/testdata/. testdata/
-          mkdir -p bin
+          mkdir -p "$BENCHMARK_BUILD_DIR/bin"
 
       - name: Install ofdrw-rs native library
         run: |
-          curl -fL -o /tmp/ofdrw-native.zip https://github.com/lihongjie0209/ofdrw-rs/releases/download/v0.5.0/ofdrw-native-linux-x64-v0.5.0.zip
-          unzip -q /tmp/ofdrw-native.zip -d /tmp/ofdrw-native
-          mkdir -p bin/ofdrw-rs
-          install -m 0644 /tmp/ofdrw-native/ofdrw-native-linux-x64-v0.5.0/libofdrw_ffi.so bin/ofdrw-rs/libofdrw_ffi.so
+          mkdir -p "$BENCHMARK_BUILD_DIR/downloads" "$BENCHMARK_BUILD_DIR/bin/ofdrw-rs"
+          curl -fL -o "$BENCHMARK_BUILD_DIR/downloads/ofdrw-native.zip" https://github.com/lihongjie0209/ofdrw-rs/releases/download/v0.5.0/ofdrw-native-linux-x64-v0.5.0.zip
+          unzip -q "$BENCHMARK_BUILD_DIR/downloads/ofdrw-native.zip" -d "$BENCHMARK_BUILD_DIR/downloads/ofdrw-native"
+          install -m 0644 "$BENCHMARK_BUILD_DIR/downloads/ofdrw-native/ofdrw-native-linux-x64-v0.5.0/libofdrw_ffi.so" "$BENCHMARK_BUILD_DIR/bin/ofdrw-rs/libofdrw_ffi.so"
 
       - name: Resolve latest Go converter libraries
         env:
@@ -215,44 +217,44 @@ jobs:
           go test ./cmd/ofd2png-benchmark
           go test ./cmd/ofd2svg-benchmark
           python -m unittest discover -s tools -p 'test_*.py'
-          go build -o bin/ofd-benchmark .
-          go build -o bin/ofd2png-benchmark ./cmd/ofd2png-benchmark
-          go build -o bin/zc310-png ./cmd/zc310-png
-          go build -o bin/ofdgo-png ./cmd/ofdgo-png
-          go build -o bin/ofdrw-rs-png ./cmd/ofdrw-rs-png
-          go build -o bin/ofd2svg-benchmark ./cmd/ofd2svg-benchmark
-          go build -o bin/zc310-svg ./cmd/zc310-svg
-          go build -o bin/ofdgo-svg ./cmd/ofdgo-svg
-          go build -o bin/ofdrw-rs-svg ./cmd/ofdrw-rs-svg
-          dotnet publish dotnet/sdhzth-ofdrwnet-png/OfdrwNetPng.csproj -c Release -o bin/sdhzth-ofdrwnet-png
-          dotnet publish dotnet/sdhzth-ofdrwnet-svg/OfdrwNetSvg.csproj -c Release -o bin/sdhzth-ofdrwnet-svg
-          dotnet publish dotnet/sdhzth-ofdrwnet-pdf/OfdrwNetPdf.csproj -c Release -o bin/sdhzth-ofdrwnet-pdf
-          cargo build --release --manifest-path rust/btstream-vofdreader-png/Cargo.toml --target-dir rust/target
-          cp rust/target/release/btstream-vofdreader-png bin/btstream-vofdreader-png
-          cargo build --release --locked --manifest-path rust/btstream-vofdreader-svg/Cargo.toml --target-dir rust/target
-          cp rust/target/release/btstream-vofdreader-svg bin/btstream-vofdreader-svg
-          cargo build --release --manifest-path rust/feuvan-ofdmanager-png/Cargo.toml --target-dir rust/target
-          cp rust/target/release/feuvan-ofdmanager-cli bin/feuvan-ofdmanager-cli
-          cargo build --release --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir rust/target
-          cp rust/target/release/ofdbox-folio-convert bin/ofdbox-folio-convert
-          cargo build --release --locked --manifest-path rust/linuxdeepin-rofd-png/Cargo.toml --target-dir rust/target
-          cp rust/target/release/linuxdeepin-rofd-png bin/linuxdeepin-rofd-png
-          cargo install sofd-cli --git https://github.com/emfox/sOFD --rev c11e26729e1ebae0f99a965cb5a0db00403cb5f4 --locked --bin sofd --root "$RUNNER_TEMP/sofd-install"
-          cp "$RUNNER_TEMP/sofd-install/bin/sofd" bin/sofd-cli
-          go build -o bin/ofdgo-convert ./cmd/ofdgo-convert
-          go build -o bin/zc310-convert ./cmd/zc310-convert
-          go build -o bin/ofdgo-pdf2ofd ./cmd/ofdgo-pdf2ofd
-          go build -o bin/pdf2ofd-benchmark ./cmd/pdf2ofd-benchmark
-          go build -o bin/gen-benchmarks ./tools/gen-benchmarks
-          go build -o bin/update-benchmark-results ./tools/update-benchmark-results
-          go build -o bin/benchmark-versions ./tools/benchmark-versions
-          (cd zc-ofd && GOWORK=off go build -o "$GITHUB_WORKSPACE/bin/ofd-converter" ./cmd/ofd-converter)
+          go build -o "$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" .
+          go build -o "$BENCHMARK_BUILD_DIR/bin/ofd2png-benchmark" ./cmd/ofd2png-benchmark
+          go build -o "$BENCHMARK_BUILD_DIR/bin/zc310-png" ./cmd/zc310-png
+          go build -o "$BENCHMARK_BUILD_DIR/bin/ofdgo-png" ./cmd/ofdgo-png
+          go build -o "$BENCHMARK_BUILD_DIR/bin/ofdrw-rs-png" ./cmd/ofdrw-rs-png
+          go build -o "$BENCHMARK_BUILD_DIR/bin/ofd2svg-benchmark" ./cmd/ofd2svg-benchmark
+          go build -o "$BENCHMARK_BUILD_DIR/bin/zc310-svg" ./cmd/zc310-svg
+          go build -o "$BENCHMARK_BUILD_DIR/bin/ofdgo-svg" ./cmd/ofdgo-svg
+          go build -o "$BENCHMARK_BUILD_DIR/bin/ofdrw-rs-svg" ./cmd/ofdrw-rs-svg
+          dotnet publish dotnet/sdhzth-ofdrwnet-png/OfdrwNetPng.csproj -c Release --artifacts-path "$BENCHMARK_BUILD_DIR/dotnet" -o "$BENCHMARK_BUILD_DIR/bin/sdhzth-ofdrwnet-png"
+          dotnet publish dotnet/sdhzth-ofdrwnet-svg/OfdrwNetSvg.csproj -c Release --artifacts-path "$BENCHMARK_BUILD_DIR/dotnet" -o "$BENCHMARK_BUILD_DIR/bin/sdhzth-ofdrwnet-svg"
+          dotnet publish dotnet/sdhzth-ofdrwnet-pdf/OfdrwNetPdf.csproj -c Release --artifacts-path "$BENCHMARK_BUILD_DIR/dotnet" -o "$BENCHMARK_BUILD_DIR/bin/sdhzth-ofdrwnet-pdf"
+          cargo build --release --manifest-path rust/btstream-vofdreader-png/Cargo.toml --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+          cp "$BENCHMARK_BUILD_DIR/rust-target/release/btstream-vofdreader-png" "$BENCHMARK_BUILD_DIR/bin/btstream-vofdreader-png"
+          cargo build --release --locked --manifest-path rust/btstream-vofdreader-svg/Cargo.toml --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+          cp "$BENCHMARK_BUILD_DIR/rust-target/release/btstream-vofdreader-svg" "$BENCHMARK_BUILD_DIR/bin/btstream-vofdreader-svg"
+          cargo build --release --manifest-path rust/feuvan-ofdmanager-png/Cargo.toml --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+          cp "$BENCHMARK_BUILD_DIR/rust-target/release/feuvan-ofdmanager-cli" "$BENCHMARK_BUILD_DIR/bin/feuvan-ofdmanager-cli"
+          cargo build --release --manifest-path rust/ofdbox-folio-convert/Cargo.toml --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+          cp "$BENCHMARK_BUILD_DIR/rust-target/release/ofdbox-folio-convert" "$BENCHMARK_BUILD_DIR/bin/ofdbox-folio-convert"
+          cargo build --release --locked --manifest-path rust/linuxdeepin-rofd-png/Cargo.toml --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+          cp "$BENCHMARK_BUILD_DIR/rust-target/release/linuxdeepin-rofd-png" "$BENCHMARK_BUILD_DIR/bin/linuxdeepin-rofd-png"
+          cargo install sofd-cli --git https://github.com/emfox/sOFD --rev c11e26729e1ebae0f99a965cb5a0db00403cb5f4 --locked --bin sofd --root "$BENCHMARK_BUILD_DIR/sofd-install" --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+          cp "$BENCHMARK_BUILD_DIR/sofd-install/bin/sofd" "$BENCHMARK_BUILD_DIR/bin/sofd-cli"
+          go build -o "$BENCHMARK_BUILD_DIR/bin/ofdgo-convert" ./cmd/ofdgo-convert
+          go build -o "$BENCHMARK_BUILD_DIR/bin/zc310-convert" ./cmd/zc310-convert
+          go build -o "$BENCHMARK_BUILD_DIR/bin/ofdgo-pdf2ofd" ./cmd/ofdgo-pdf2ofd
+          go build -o "$BENCHMARK_BUILD_DIR/bin/pdf2ofd-benchmark" ./cmd/pdf2ofd-benchmark
+          go build -o "$BENCHMARK_BUILD_DIR/bin/gen-benchmarks" ./tools/gen-benchmarks
+          go build -o "$BENCHMARK_BUILD_DIR/bin/update-benchmark-results" ./tools/update-benchmark-results
+          go build -o "$BENCHMARK_BUILD_DIR/bin/benchmark-versions" ./tools/benchmark-versions
+          (cd zc-ofd && GOWORK=off go build -o "$BENCHMARK_BUILD_DIR/bin/ofd-converter" ./cmd/ofd-converter)
 
       - name: Warm up fontconfig and converters
         run: bash tools/warmup.sh
 
       - name: Reset this run's measurements
-        run: bin/update-benchmark-results -yaml docs/benchmark-results.yaml -reset
+        run: '"$BENCHMARK_BUILD_DIR/bin/update-benchmark-results" -yaml docs/benchmark-results.yaml -reset'
 
       - name: Run OFD to PDF benchmarks
         run: |
@@ -264,7 +266,7 @@ jobs:
             fi
             test -n "$input" || { echo "Missing OFD fixture: $name"; exit 1; }
             test -f "$input" || { echo "Missing OFD fixture: $input"; exit 1; }
-            bin/ofd-benchmark "$input"
+            "$BENCHMARK_BUILD_DIR/bin/ofd-benchmark" "$input"
           done
 
       - name: Run PDF to OFD benchmarks
@@ -276,19 +278,19 @@ jobs:
               input="testdata/suwell/$name.pdf"
             fi
             test -f "$input" || { echo "Missing PDF fixture: $input"; exit 1; }
-            bin/pdf2ofd-benchmark "$input"
+            "$BENCHMARK_BUILD_DIR/bin/pdf2ofd-benchmark" "$input"
           done
 
       - name: Run native OFD to PNG benchmarks (200 DPI)
         run: |
           for name in 999 intro zsbk; do
             test -d "testdata/suwell/$name" || { echo "Missing 200 DPI Suwell PNG fixtures: $name"; exit 1; }
-            bin/ofd2png-benchmark "testdata/ofdrw/$name.ofd"
+            "$BENCHMARK_BUILD_DIR/bin/ofd2png-benchmark" "testdata/ofdrw/$name.ofd"
           done
 
       - name: Measure OFD to PNG quality (all pages)
         env:
-          BENCHMARK_RESULTS_WRITER: ${{ github.workspace }}/bin/update-benchmark-results
+          BENCHMARK_RESULTS_WRITER: ${{ env.BENCHMARK_BUILD_DIR }}/bin/update-benchmark-results
         run: python tools/compare_png.py
 
       - name: Upload native PNG benchmark outputs
@@ -303,12 +305,12 @@ jobs:
         run: |
           for name in 999 intro zsbk; do
             test -d "testdata/suwell/$name" || { echo "Missing 200 DPI Suwell PNG fixtures: $name"; exit 1; }
-            bin/ofd2svg-benchmark "testdata/ofdrw/$name.ofd"
+            "$BENCHMARK_BUILD_DIR/bin/ofd2svg-benchmark" "testdata/ofdrw/$name.ofd"
           done
 
       - name: Measure OFD to SVG quality (all pages)
         env:
-          BENCHMARK_RESULTS_WRITER: ${{ github.workspace }}/bin/update-benchmark-results
+          BENCHMARK_RESULTS_WRITER: ${{ env.BENCHMARK_BUILD_DIR }}/bin/update-benchmark-results
         run: python tools/compare_svg.py
 
       - name: Upload native SVG benchmark outputs
@@ -320,18 +322,18 @@ jobs:
           retention-days: 7
 
       - name: Create PDF to OFD round-trip artifacts
-        run: bash tools/roundtrip-pdf2ofd.sh bin/ofd-converter "$BENCHMARK_OUTPUT_DIR/output_ofd"
+        run: bash tools/roundtrip-pdf2ofd.sh "$BENCHMARK_BUILD_DIR/bin/ofd-converter" "$BENCHMARK_OUTPUT_DIR/output_ofd"
 
       - name: Measure OFD to PDF quality
         env:
-          BENCHMARK_RESULTS_WRITER: ${{ github.workspace }}/bin/update-benchmark-results
+          BENCHMARK_RESULTS_WRITER: ${{ env.BENCHMARK_BUILD_DIR }}/bin/update-benchmark-results
         run: |
           python tools/compare_pdf.py 96 hello ano intro 1000-pages 999 zsbk
           python tools/compare_text.py hello ano intro 1000-pages 999 zsbk
 
       - name: Measure PDF to OFD round-trip quality
         env:
-          BENCHMARK_RESULTS_WRITER: ${{ github.workspace }}/bin/update-benchmark-results
+          BENCHMARK_RESULTS_WRITER: ${{ env.BENCHMARK_BUILD_DIR }}/bin/update-benchmark-results
         run: python tools/compare_pdf2ofd.py 96 hello ano 999 intro zsbk 1000-pages GBT_33190-2016
 
       - name: Record benchmarked library versions
@@ -349,13 +351,13 @@ jobs:
           # These two converters are tracked from their default branch; record the
           # commit each run actually built instead of pinning it in the workflow.
           ofdmanager_commit="$(git ls-remote https://github.com/feuvan/ofdmanager HEAD | awk '{print $1}')"
-          ofdrwnet_commit="$(git -C ofdrwnet rev-parse HEAD)"
-          bin/benchmark-versions -yaml docs/benchmark-results.yaml -zc310 "$ZC310_VERSION" -ofdgo "$OFDGO_VERSION" -ofdrw "$OFDRW_VERSION" -ofdmanager "$ofdmanager_commit" -ofdrwnet "$ofdrwnet_commit" -ofdbox "$OFDBOX_REF" -os "$os_name" -cpu "$cpu_model" -cores "$cores" -memory "$memory" -write
+          ofdrwnet_commit="$(git -C dotnet/sdhzth-ofdrwnet rev-parse HEAD)"
+          "$BENCHMARK_BUILD_DIR/bin/benchmark-versions" -yaml docs/benchmark-results.yaml -zc310 "$ZC310_VERSION" -ofdgo "$OFDGO_VERSION" -ofdrw "$OFDRW_VERSION" -ofdmanager "$ofdmanager_commit" -ofdrwnet "$ofdrwnet_commit" -ofdbox "$OFDBOX_REF" -os "$os_name" -cpu "$cpu_model" -cores "$cores" -memory "$memory" -write
 
       - name: Generate Markdown reports
         run: |
-          bin/gen-benchmarks
-          bin/gen-benchmarks -check
+          "$BENCHMARK_BUILD_DIR/bin/gen-benchmarks"
+          "$BENCHMARK_BUILD_DIR/bin/gen-benchmarks" -check
           git diff --check
 
       - name: Commit updated benchmark data and reports

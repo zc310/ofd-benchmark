@@ -11,11 +11,13 @@
 
 ## 下载依赖并编译
 
-`pom.xml` 管理 ofdrw、zip4j 及其传递依赖。使用 Maven 将依赖复制到脚本使用的 `lib/` 目录，再编译两个转换器：
+`pom.xml` 管理 ofdrw、zip4j 及其传递依赖。使用 Maven 将依赖复制到脚本使用的 `lib/` 目录，再将转换器类文件编译到系统临时目录：
 
 ```bash
 mvn -B dependency:copy-dependencies -DoutputDirectory="$PWD/lib"
-javac -cp 'lib/*' Ofd2Pdf.java Pdf2Ofd.java
+export BENCHMARK_BUILD_DIR="${BENCHMARK_BUILD_DIR:-${TMPDIR:-/tmp}/ofd-benchmark/build}"
+mkdir -p "$BENCHMARK_BUILD_DIR/java"
+javac -d "$BENCHMARK_BUILD_DIR/java" -cp 'lib/*' Ofd2Pdf.java Pdf2Ofd.java Ofd2Png.java
 ```
 
 建议使用干净的 `lib/` 目录：Maven 不会自动清理旧版本或手动下载的 JAR，残留文件可能导致编译或运行出错。已有文件请在确认后另行移走。
@@ -35,8 +37,8 @@ javac -cp 'lib/*' Ofd2Pdf.java Pdf2Ofd.java
 也可以直接运行（Linux/macOS）：
 
 ```bash
-java -cp '.:lib/*' Ofd2Pdf <input.ofd> <output.pdf>
-java -cp '.:lib/*' Pdf2Ofd <input.pdf> <output.ofd>
+java -cp "$BENCHMARK_BUILD_DIR/java:lib/*" Ofd2Pdf <input.ofd> <output.pdf>
+java -cp "$BENCHMARK_BUILD_DIR/java:lib/*" Pdf2Ofd <input.pdf> <output.ofd>
 ```
 
-脚本从自身所在目录读取 `.class` 文件和 `lib/` 下的依赖。若用于基准测试，请将编译后的 `.class`、脚本和 `lib/` 部署到 `bin/java/`。
+脚本从 `$BENCHMARK_BUILD_DIR/java/` 读取 `.class` 文件，从自身所在目录的 `lib/` 读取依赖；构建和运行时须使用相同的 `BENCHMARK_BUILD_DIR`。

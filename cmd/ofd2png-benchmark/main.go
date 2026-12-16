@@ -46,7 +46,10 @@ func run(args []string) error {
 		return err
 	}
 	bin := filepath.Dir(exe)
-	base := filepath.Dir(bin)
+	base, err := converter.ProjectRoot()
+	if err != nil {
+		return err
+	}
 	refPages, _, err := inspectPages(filepath.Join(base, "testdata", "suwell", name), name)
 	if err != nil {
 		return fmt.Errorf("reference PNGs: %w", err)
@@ -141,7 +144,7 @@ func pngConverters(bin, base string) map[string]pngConverter {
 		"ofdgo":            {"go-ofdgo", []string{filepath.Join(bin, "ofdgo-png")}, "png"},
 		"ofdrw-rs":         {"go-ofdrw-rs", []string{filepath.Join(bin, "ofdrw-rs-png")}, "png"},
 		"ofdbox-folio":     {"rust-ofdbox-folio", []string{filepath.Join(bin, "ofdbox-folio-convert"), "--png"}, "png"},
-		"sofd":             {"rust-sofd", []string{"python3", filepath.Join(base, "tools", "native_cli_png.py"), "sofd"}, "png"},
+		"sofd":             {"rust-sofd", []string{"python3", filepath.Join(base, "tools", "native_cli_png.py"), "sofd", filepath.Join(bin, "sofd-cli")}, "png"},
 		"java":             {"java-ofdrw", []string{"bash", filepath.Join(base, "java", "ofd2png_java.sh")}, "png"},
 		"ofdmanager":       {"rust-feuvan-ofdmanager", []string{filepath.Join(bin, "feuvan-ofdmanager-cli")}, "png"},
 		"linuxdeepin-rofd": {"rust-linuxdeepin-rofd", []string{filepath.Join(bin, "linuxdeepin-rofd-png")}, "png"},

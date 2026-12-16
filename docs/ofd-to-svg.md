@@ -171,30 +171,32 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS 之和，取
 先准备项目字体环境及 `python/requirements.txt` 中的 Python 依赖（含 cairosvg，见 README）。
 
 ```bash
-GOWORK=off go build -o bin/ofd2svg-benchmark ./cmd/ofd2svg-benchmark
-GOWORK=off go build -o bin/zc310-svg ./cmd/zc310-svg
-GOWORK=off go build -o bin/ofdgo-svg ./cmd/ofdgo-svg
-GOWORK=off go build -o bin/ofdrw-rs-svg ./cmd/ofdrw-rs-svg
+export BENCHMARK_BUILD_DIR="${BENCHMARK_BUILD_DIR:-${TMPDIR:-/tmp}/ofd-benchmark/build}"
+mkdir -p "$BENCHMARK_BUILD_DIR/bin"
+GOWORK=off go build -o "$BENCHMARK_BUILD_DIR/bin/ofd2svg-benchmark" ./cmd/ofd2svg-benchmark
+GOWORK=off go build -o "$BENCHMARK_BUILD_DIR/bin/zc310-svg" ./cmd/zc310-svg
+GOWORK=off go build -o "$BENCHMARK_BUILD_DIR/bin/ofdgo-svg" ./cmd/ofdgo-svg
+GOWORK=off go build -o "$BENCHMARK_BUILD_DIR/bin/ofdrw-rs-svg" ./cmd/ofdrw-rs-svg
 # ofdrw-rs 原生库按 README 的现有构建说明准备。
 # Rust；固定 vofdreader 源码版本。
-git clone https://github.com/btstream/vofdreader.git vofdreader
-git -C vofdreader checkout 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
-cargo build --release --locked --manifest-path rust/btstream-vofdreader-svg/Cargo.toml --target-dir rust/target
-cp rust/target/release/btstream-vofdreader-svg bin/
+git clone https://github.com/btstream/vofdreader.git rust/btstream-vofdreader
+git -C rust/btstream-vofdreader checkout 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36
+cargo build --release --locked --manifest-path rust/btstream-vofdreader-svg/Cargo.toml --target-dir "$BENCHMARK_BUILD_DIR/rust-target"
+cp "$BENCHMARK_BUILD_DIR/rust-target/release/btstream-vofdreader-svg" "$BENCHMARK_BUILD_DIR/bin/"
 # .NET 10；ofdrwnet 取 GitHub 默认分支最新代码（不固定 commit）。
-git clone https://github.com/sdhzth/ofdrwnet.git ofdrwnet
-dotnet publish dotnet/sdhzth-ofdrwnet-svg/OfdrwNetSvg.csproj -c Release -o bin/sdhzth-ofdrwnet-svg
+git clone https://github.com/sdhzth/ofdrwnet.git dotnet/sdhzth-ofdrwnet
+dotnet publish dotnet/sdhzth-ofdrwnet-svg/OfdrwNetSvg.csproj -c Release --artifacts-path "$BENCHMARK_BUILD_DIR/dotnet" -o "$BENCHMARK_BUILD_DIR/bin/sdhzth-ofdrwnet-svg"
 
 # 全部 5 个原生转换器。
 for name in 999 intro zsbk; do
-  ./bin/ofd2svg-benchmark "testdata/ofdrw/$name.ofd"
+  "$BENCHMARK_BUILD_DIR/bin/ofd2svg-benchmark" "testdata/ofdrw/$name.ofd"
 done
 python3 tools/compare_svg.py
 GOWORK=off go run ./tools/gen-benchmarks
 GOWORK=off go run ./tools/gen-benchmarks -check
 
 # 单独选择转换器；质量比较选择键使用完整输出名称。
-./bin/ofd2svg-benchmark testdata/ofdrw/999.ofd vofdreader
+"$BENCHMARK_BUILD_DIR/bin/ofd2svg-benchmark" testdata/ofdrw/999.ofd vofdreader
 python3 tools/compare_svg.py 999 --converters rust-btstream-vofdreader
 ```
 

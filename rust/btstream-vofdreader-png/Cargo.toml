@@ -5,4 +5,4 @@ edition = "2024"
 publish = false
 
 [dependencies]
-ofd-core = { path = "../../vofdreader/crates/ofd-core" }
+ofd-core = { path = "../btstream-vofdreader/crates/ofd-core" }

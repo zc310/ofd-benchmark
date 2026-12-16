@@ -17,7 +17,8 @@ class NativeCLITests(unittest.TestCase):
                 (output / f'sample-{index}.png').write_bytes(str(index).encode())
             with patch('native_cli_png.subprocess.run',
                        return_value=SimpleNamespace(returncode=0, stdout='', stderr='')) as run:
-                native_cli_png.convert('sofd', '/input/sample.ofd', output)
+                native_cli_png.convert('sofd', '/tmp/build/bin/sofd-cli', '/input/sample.ofd', output)
+            self.assertEqual(run.call_args.args[0][0], '/tmp/build/bin/sofd-cli')
             self.assertIn('200', run.call_args.args[0])
             self.assertEqual((output / 'page_10.png').read_bytes(), b'9')
             self.assertEqual(len(list(output.iterdir())), 12)
@@ -30,7 +31,7 @@ class NativeCLITests(unittest.TestCase):
             with patch('native_cli_png.subprocess.run',
                        return_value=SimpleNamespace(returncode=0, stdout='', stderr='')):
                 with self.assertRaisesRegex(ValueError, 'incomplete'):
-                    native_cli_png.convert('sofd', '/input/sample.ofd', output)
+                    native_cli_png.convert('sofd', '/tmp/build/bin/sofd-cli', '/input/sample.ofd', output)
 
     def test_sofd_glyph_warning_is_retained_but_other_errors_fail(self):
         for warning, succeeds in (
@@ -43,11 +44,11 @@ class NativeCLITests(unittest.TestCase):
                 result = SimpleNamespace(returncode=1, stdout='', stderr=warning, args=['sofd'])
                 with patch('native_cli_png.subprocess.run', return_value=result):
                     if succeeds:
-                        native_cli_png.convert('sofd', '/input/sample.ofd', output)
+                        native_cli_png.convert('sofd', '/tmp/build/bin/sofd-cli', '/input/sample.ofd', output)
                         self.assertTrue((output / 'page_1.png').exists())
                     else:
                         with self.assertRaises(Exception):
-                            native_cli_png.convert('sofd', '/input/sample.ofd', output)
+                            native_cli_png.convert('sofd', '/tmp/build/bin/sofd-cli', '/input/sample.ofd', output)
 
 
 if __name__ == '__main__':
