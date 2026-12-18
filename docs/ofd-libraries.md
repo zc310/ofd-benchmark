@@ -31,6 +31,7 @@
 |      [leijacob-ofd](https://gitee.com/leijacob/ofd)      |     无     |  ❌  |  ✅  |  ❌  |   ❌   |  ❌   |  ❌   |  ❌   |  ❌  |   ❌   |    ✅     |  ✅  |  ✅  |    ❌    |  ❌  |  ❌  |  ⚠️  |  ❌  |  ✅  |   ❌   |
 | [signer-tools](https://gitee.com/leijacob/signer-tools)  |     无     |  ❌  |  ✅  |  ❌  |   ❌   |  ❌   |  ❌   |  ❌   |  ❌  |   ❌   |    ❌     |  ❌  |  ✅  |    ❌    |  ❌  |  ❌  |  ❌  |  ❌  |  ❌  |   ❌   |
 | [pdf-to-ofd](https://github.com/huanxiang666/pdf-to-ofd) |    MIT     |  ❌  |  ❌  |  ❌  |   ❌   |  ❌   |  ❌   |  ❌   |  ❌  |   ❌   |    ⚠️     |  ❌  |  ❌  |    ❌    |  ❌  |  ❌  |  ❌  |  ❌  |  ❌  |   ❌   |
+|           [owl](https://github.com/3th1nk/owl)           | Apache-2.0 |  ❌  |  ✅  |  ⚠️  |   ❌   |  ✅   |  ✅   |  ❌   |  ✅  |   ✅   |    ❌     |  ❌  |  ❌  |    ❌    |  ❌  |  ❌  |  ❌  |  ❌  |  ❌  |   ❌   |
 
 ## Rust
 
