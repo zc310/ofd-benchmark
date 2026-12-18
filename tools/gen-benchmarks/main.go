@@ -44,6 +44,40 @@ type Row struct {
 
 var valuePattern = regexp.MustCompile(`^([0-9]+(?:\.[0-9]+)?)(.*)$`)
 
+// isPercentageTable reports whether a table stores 0-1 decimals that should be
+// rendered as percentages. Score tables maximize a value in [0, 1]; ratios and
+// counts either minimize or exceed that range.
+func isPercentageTable(table Table) bool {
+	if table.Winner != "max" {
+		return false
+	}
+	seen := false
+	for _, row := range table.Rows {
+		for _, value := range row.Values {
+			if value == "FAILED" {
+				continue
+			}
+			n, err := numericValue(value)
+			if err != nil || n < 0 || n > 1 {
+				return false
+			}
+			seen = true
+		}
+	}
+	return seen
+}
+
+// formatPercentage converts a stored 0-1 decimal into a percentage string,
+// dropping trailing zeros so exact scores read as 100% instead of 100.0000%.
+func formatPercentage(value string) (string, error) {
+	n, err := numericValue(value)
+	if err != nil {
+		return "", err
+	}
+	percent := math.Round(n*100*10000) / 10000
+	return strconv.FormatFloat(percent, 'f', -1, 64) + "%", nil
+}
+
 type chartSpec struct{ marker, table, cpuTable, sizeTable, title string }
 
 var chartSpecs = map[string]chartSpec{
@@ -622,7 +656,7 @@ func renderTable(table Table) (string, error) {
 		winCounts[winner]++
 	}
 
-	hasPercentage := false
+	percentage := isPercentageTable(table)
 	var b strings.Builder
 	b.WriteString("| " + strings.Join(table.Headers, " | "))
 	if table.Wins {
@@ -640,13 +674,12 @@ func renderTable(table Table) (string, error) {
 		cells := make([]string, len(row.Values)+1)
 		cells[0] = row.Label
 		for col, value := range row.Values {
-			if strings.HasSuffix(value, "%") {
-				hasPercentage = true
-				n, err := numericValue(value)
+			if percentage && value != "FAILED" {
+				formatted, err := formatPercentage(value)
 				if err != nil {
 					return "", err
 				}
-				value = fmt.Sprintf("%.4f%%", n)
+				value = formatted
 			}
 			if twinning[rowIndex][col] {
 				value = "**" + value + "**"
@@ -660,7 +693,7 @@ func renderTable(table Table) (string, error) {
 		b.WriteString(" |\n")
 	}
 	rendered := strings.TrimSuffix(b.String(), "\n")
-	if hasPercentage {
+	if percentage {
 		rendered = alignMarkdownTable(rendered)
 	}
 	return rendered, nil

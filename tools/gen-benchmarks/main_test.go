@@ -12,16 +12,16 @@ func TestRenderTablePreservesData(t *testing.T) {
 		Headers: []string{"转换器", "耗时", "相似度", "字符数"},
 		Winner:  "none",
 		Rows: []Row{
-			{Label: "second", Values: []string{"1.20s", "99.00%", "0"}},
-			{Label: "first", Values: []string{"23ms", "100.00%", "22"}},
+			{Label: "second", Values: []string{"1.20s", "0.99", "0"}},
+			{Label: "first", Values: []string{"23ms", "1", "22"}},
 			{Label: "failed", Values: []string{"FAILED", "FAILED", "FAILED"}},
 		},
 	}
-	want := "| 转换器 |   耗时 |    相似度 | 字符数 |\n" +
-		"| ------ | -----: | --------: | -----: |\n" +
-		"| second |  1.20s |  99.0000% |      0 |\n" +
-		"| first  |   23ms | 100.0000% |     22 |\n" +
-		"| failed | FAILED |    FAILED | FAILED |"
+	want := "| 转换器 | 耗时 | 相似度 | 字符数 |\n" +
+		"|---|---:|---:|---:|\n" +
+		"| second | 1.20s | 0.99 | 0 |\n" +
+		"| first | 23ms | 1 | 22 |\n" +
+		"| failed | FAILED | FAILED | FAILED |"
 	got, err := renderTable(table)
 	if err != nil {
 		t.Fatal(err)
@@ -57,21 +57,21 @@ func TestRenderTableKeepsDataBackedStatistics(t *testing.T) {
 	}
 }
 
-func TestRenderTableFourDecimalPercentages(t *testing.T) {
+func TestRenderTablePercentagesTrimTrailingZeros(t *testing.T) {
 	table := Table{
-		ID:      "precision",
+		ID:      "ofd-ssim",
 		Headers: []string{"转换器", "a.ofd", "b.ofd"},
 		Winner:  "max",
 		Wins:    true,
 		Rows: []Row{
-			{Label: "first", Values: []string{"99.9960%", "98.12%"}},
-			{Label: "second", Values: []string{"99.9961%", "FAILED"}},
+			{Label: "first", Values: []string{"0.99996", "0.9812"}},
+			{Label: "second", Values: []string{"0.999961", "FAILED"}},
 		},
 	}
-	want := "| 转换器 |        a.ofd |        b.ofd | 胜出次数 |\n" +
-		"| ------ | -----------: | -----------: | -------: |\n" +
-		"| first  |     99.9960% | **98.1200%** |        1 |\n" +
-		"| second | **99.9961%** |       FAILED |        1 |"
+	want := "| 转换器 |        a.ofd |      b.ofd | 胜出次数 |\n" +
+		"| ------ | -----------: | ---------: | -------: |\n" +
+		"| first  |      99.996% | **98.12%** |        1 |\n" +
+		"| second | **99.9961%** |     FAILED |        1 |"
 	got, err := renderTable(table)
 	if err != nil {
 		t.Fatal(err)
@@ -79,7 +79,7 @@ func TestRenderTableFourDecimalPercentages(t *testing.T) {
 	if got != want {
 		t.Fatalf("renderTable() = %q, want %q", got, want)
 	}
-	if table.Rows[0].Values[1] != "98.12%" {
+	if table.Rows[0].Values[1] != "0.9812" {
 		t.Fatal("renderTable changed historical source precision")
 	}
 }

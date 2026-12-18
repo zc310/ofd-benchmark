@@ -23,7 +23,12 @@ PDF_CONVERTER_ROWS = {
 
 
 def format_percentage(value):
-    """Scores already use the 0-100 scale; keep four fractional digits."""
+    """Store a 0-100 score as a 0-1 decimal; reports render it as a percentage."""
+    return round(value / 100, 6) if value is not None else 'FAILED'
+
+
+def format_percentage_display(value):
+    """Render a 0-100 score for console output; keep four fractional digits."""
     return f'{value:.4f}%' if value is not None else 'FAILED'
 
 

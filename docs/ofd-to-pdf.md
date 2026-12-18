@@ -147,14 +147,14 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 
 <!-- benchmark-table:ofd-pixel-similarity:start -->
 
-| 转换器                                                                 |    hello.ofd |      ano.ofd |    intro.ofd | 1000-pages.ofd |      999.ofd |     zsbk.ofd | 胜出次数 |
-| ---------------------------------------------------------------------- | -----------: | -----------: | -----------: | -------------: | -----------: | -----------: | -------: |
-| [go-zc310-ofd](https://github.com/zc310/ofd)                           |     99.3837% | **99.8910%** |     99.9274% |       99.4696% | **99.5218%** | **99.7192%** |        3 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)               | **99.6297%** |     99.7046% | **99.9355%** |   **99.8069%** |     98.5601% |     99.5326% |        3 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)            |     99.6143% |     98.8871% |     99.4565% |       99.5158% |     98.4776% |     97.4610% |        0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     99.6254% |     99.7121% |     99.2728% |       99.7592% |     98.4144% |     99.3943% |        0 |
-| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |     99.0101% |     97.5476% |     96.3040% |       97.5646% |     95.8150% |     94.3882% |        0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |     99.6139% |     97.8475% |     99.3469% |       98.0191% |     98.5078% |     98.9874% |        0 |
+| 转换器                                                                 |    hello.ofd |     ano.ofd |    intro.ofd | 1000-pages.ofd |      999.ofd |     zsbk.ofd | 胜出次数 |
+| ---------------------------------------------------------------------- | -----------: | ----------: | -----------: | -------------: | -----------: | -----------: | -------: |
+| [go-zc310-ofd](https://github.com/zc310/ofd)                           |     99.3837% | **99.891%** |     99.9274% |       99.4696% | **99.5218%** | **99.7192%** |        3 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)               | **99.6297%** |    99.7046% | **99.9355%** |   **99.8069%** |     98.5601% |     99.5326% |        3 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)            |     99.6143% |    98.8871% |     99.4565% |       99.5158% |     98.4776% |      97.461% |        0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     99.6254% |    99.7121% |     99.2728% |       99.7592% |     98.4144% |     99.3943% |        0 |
+| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |     99.0101% |    97.5476% |      96.304% |       97.5646% |      95.815% |     94.3882% |        0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |     99.6139% |    97.8475% |     99.3469% |       98.0191% |     98.5078% |     98.9874% |        0 |
 <!-- benchmark-table:ofd-pixel-similarity:end -->
 
 **SSIM 结构相似度**（96 DPI）：原尺寸 RGB 三通道分别计算 7×7 均匀窗口 SSIM，使用样本协方差、`K1=0.01`、`K2=0.03`、`data_range=255`；对有效窗口及通道取平均，负分截为 0 后乘 100%，再对页面等权平均。不缩放、不平移，图片至少为 7×7 像素。白底仍可能抬高 SSIM，应结合内容相似度及前景 F1 阅读。新增指标，尚未统一重测的单元格记为 `FAILED`，不将旧像素分数当作 SSIM。
@@ -164,10 +164,10 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | 转换器                                                                 |    hello.ofd |      ano.ofd |    intro.ofd | 1000-pages.ofd |      999.ofd |     zsbk.ofd | 胜出次数 |
 | ---------------------------------------------------------------------- | -----------: | -----------: | -----------: | -------------: | -----------: | -----------: | -------: |
 | [go-zc310-ofd](https://github.com/zc310/ofd)                           |     98.1267% | **99.7252%** | **99.9215%** |       98.9348% | **98.6948%** | **99.0126%** |        4 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)               |     98.4457% |     96.4102% |     99.8310% |       99.6023% |     94.6306% |     98.6599% |        0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)               |     98.4457% |     96.4102% |      99.831% |       99.6023% |     94.6306% |     98.6599% |        0 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)            | **98.5058%** |     91.9001% |     97.6073% |       99.2554% |     94.1465% |     92.1541% |        1 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     98.4593% |     96.4976% |     96.4010% |   **99.7294%** |     94.0739% |     97.7405% |        1 |
-| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |     96.6270% |     73.1689% |     89.2050% |       90.1236% |     73.7348% |     79.3245% |        0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     98.4593% |     96.4976% |      96.401% |   **99.7294%** |     94.0739% |     97.7405% |        1 |
+| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |      96.627% |     73.1689% |      89.205% |       90.1236% |     73.7348% |     79.3245% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |     98.5031% |     78.8223% |     97.2629% |       91.8316% |     94.2523% |     96.8262% |        0 |
 <!-- benchmark-table:ofd-ssim:end -->
 
@@ -175,28 +175,28 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 
 <!-- benchmark-table:ofd-content-similarity:start -->
 
-| 转换器                                                                 |    hello.ofd |      ano.ofd |    intro.ofd | 1000-pages.ofd |      999.ofd |     zsbk.ofd | 胜出次数 |
-| ---------------------------------------------------------------------- | -----------: | -----------: | -----------: | -------------: | -----------: | -----------: | -------: |
-| [go-zc310-ofd](https://github.com/zc310/ofd)                           |     45.7959% | **98.3891%** |     99.8775% |       99.3933% | **93.4332%** | **99.6653%** |        3 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)               | **67.4327%** |     96.6491% | **99.8920%** |   **99.7803%** |     80.6451% |     99.4420% |        3 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)            |     66.0797% |     83.1038% |     97.8565% |       99.4459% |     79.6476% |     96.9594% |        0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     67.0568% |     96.6954% |     98.7853% |       99.7238% |     79.3482% |     99.2780% |        0 |
-| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |     12.9386% |     62.6689% |     91.9556% |       97.2061% |     43.5136% |     93.3086% |        0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |     66.0457% |     67.6203% |     98.5921% |       97.7280% |     79.9331% |     98.7910% |        0 |
+| 转换器                                                                 |    hello.ofd |      ano.ofd |   intro.ofd | 1000-pages.ofd |      999.ofd |     zsbk.ofd | 胜出次数 |
+| ---------------------------------------------------------------------- | -----------: | -----------: | ----------: | -------------: | -----------: | -----------: | -------: |
+| [go-zc310-ofd](https://github.com/zc310/ofd)                           |     45.7959% | **98.3891%** |    99.8775% |       99.3933% | **93.4332%** | **99.6653%** |        3 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)               | **67.4327%** |     96.6491% | **99.892%** |   **99.7803%** |     80.6451% |      99.442% |        3 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)            |     66.0797% |     83.1038% |    97.8565% |       99.4459% |     79.6476% |     96.9594% |        0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     67.0568% |     96.6954% |    98.7853% |       99.7238% |     79.3482% |      99.278% |        0 |
+| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |     12.9386% |     62.6689% |    91.9556% |       97.2061% |     43.5136% |     93.3086% |        0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |     66.0457% |     67.6203% |    98.5921% |        97.728% |     79.9331% |      98.791% |        0 |
 <!-- benchmark-table:ofd-content-similarity:end -->
 
 **前景覆盖 F1**：独立衡量形状覆盖，允许约 0.265 mm 的邻域距离（96 DPI 时为 1 像素），兼顾漏画召回率与多画精确率，不替代颜色误差。双方空白页不参与平均。
 
 <!-- benchmark-table:ofd-foreground-f1:start -->
 
-| 转换器                                                                 |    hello.ofd |       ano.ofd |    intro.ofd | 1000-pages.ofd |      999.ofd |      zsbk.ofd | 胜出次数 |
-| ---------------------------------------------------------------------- | -----------: | ------------: | -----------: | -------------: | -----------: | ------------: | -------: |
-| [go-zc310-ofd](https://github.com/zc310/ofd)                           |     70.4872% | **100.0000%** | **99.9999%** |       99.9795% | **99.8174%** | **100.0000%** |        4 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)               | **85.4085%** |      98.3093% |     99.9993% |       99.9972% |     98.0968% | **100.0000%** |        1 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)            |     82.6337% |      92.0558% |     99.9050% |       99.9997% |     97.5021% |      65.3361% |        0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     84.5922% |      98.3994% |     99.7586% |  **100.0000%** |     97.9947% |      99.9994% |        1 |
-| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |      6.0813% |       4.8266% |     92.9024% |       99.2122% |     11.4722% |      20.4144% |        0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |     82.6182% |      53.3258% |     99.9118% |       99.6811% |     98.0410% | **100.0000%** |        0 |
+| 转换器                                                                 |    hello.ofd |  ano.ofd |    intro.ofd | 1000-pages.ofd |      999.ofd | zsbk.ofd | 胜出次数 |
+| ---------------------------------------------------------------------- | -----------: | -------: | -----------: | -------------: | -----------: | -------: | -------: |
+| [go-zc310-ofd](https://github.com/zc310/ofd)                           |     70.4872% | **100%** | **99.9999%** |       99.9795% | **99.8174%** | **100%** |        4 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)               | **85.4085%** | 98.3093% |     99.9993% |       99.9972% |     98.0968% | **100%** |        1 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)            |     82.6337% | 92.0558% |      99.905% |       99.9997% |     97.5021% | 65.3361% |        0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     84.5922% | 98.3994% |     99.7586% |       **100%** |     97.9947% | 99.9994% |        1 |
+| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |      6.0813% |  4.8266% |     92.9024% |       99.2122% |     11.4722% | 20.4144% |        0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |     82.6182% | 53.3258% |     99.9118% |       99.6811% |      98.041% | **100%** |        0 |
 <!-- benchmark-table:ofd-foreground-f1:end -->
 
 > 页面显示尺寸相差超过 0.5 pt 时判失败；像素尺寸仅允许 1 像素舍入差异，差异部分用白色补齐。MuPDF 渲染警告或错误判为 `FAILED`，不对不完整渲染给分。
@@ -224,20 +224,20 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 > - 各转换器失败情况以结果表为准；ofd2img、python-ofd2pdf 已移出评测，`rust-feuvan-ofdmanager` 因 PDF 转换耗时过长仅保留原生 PNG 评测
 > - 复现命令：`python3 tools/compare_pdf.py 96 <file>`
 
-**文本相似度**（与数科参考 PDF 提取文本的 4-gram Jaccard 相似度，100% 为文本完全一致；`0.0000%` 表示无文本或提取失败）：
+**文本相似度**（与数科参考 PDF 提取文本的 4-gram Jaccard 相似度，100% 为文本完全一致；`0%` 表示无文本或提取失败）：
 
 参考文本长度（fitz 1.26.7 口径）：`hello=22` · `ano=7091` · `intro=5543` · `1000-pages=263999` · `999=3934` · `zsbk=1150`
 
 <!-- benchmark-table:ofd-text-similarity:start -->
 
-| 转换器                                                                 |     hello.ofd |       ano.ofd |    intro.ofd | 1000-pages.ofd |       999.ofd |      zsbk.ofd | 胜出次数 |
-| ---------------------------------------------------------------------- | ------------: | ------------: | -----------: | -------------: | ------------: | ------------: | -------: |
-| [go-zc310-ofd](https://github.com/zc310/ofd)                           | **100.0000%** |      99.0642% | **99.7108%** |  **100.0000%** | **100.0000%** |      98.8550% |        3 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)               | **100.0000%** | **100.0000%** | **99.7108%** |  **100.0000%** | **100.0000%** | **100.0000%** |        2 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)            |      26.3158% |      18.0425% |      3.6655% |        3.9886% |      39.6495% |       0.0000% |        0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           | **100.0000%** |      72.6644% |     38.2801% |  **100.0000%** | **100.0000%** |      93.4673% |        1 |
-| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |      10.8108% |      97.3262% |      5.8607% |       83.3078% |      41.2362% |       4.8555% |        0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |       0.0000% |       0.0000% |      0.0000% |        0.0000% |       0.0000% |       0.0000% |        0 |
+| 转换器                                                                 | hello.ofd |  ano.ofd |    intro.ofd | 1000-pages.ofd |  999.ofd | zsbk.ofd | 胜出次数 |
+| ---------------------------------------------------------------------- | --------: | -------: | -----------: | -------------: | -------: | -------: | -------: |
+| [go-zc310-ofd](https://github.com/zc310/ofd)                           |  **100%** | 99.0642% | **99.7108%** |       **100%** | **100%** |  98.855% |        3 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)               |  **100%** | **100%** | **99.7108%** |       **100%** | **100%** | **100%** |        2 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)            |  26.3158% | 18.0425% |      3.6655% |        3.9886% | 39.6495% |       0% |        0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |  **100%** | 72.6644% |     38.2801% |       **100%** | **100%** | 93.4673% |        1 |
+| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |  10.8108% | 97.3262% |      5.8607% |       83.3078% | 41.2362% |  4.8555% |        0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |        0% |       0% |           0% |             0% |       0% |       0% |        0 |
 <!-- benchmark-table:ofd-text-similarity:end -->
 
 > - 复现命令：`python3 tools/compare_text.py <file>`

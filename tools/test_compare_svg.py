@@ -126,7 +126,7 @@ class SVGComparisonTests(unittest.TestCase):
             compare_svg.main()
         write.assert_not_called()
 
-    def test_scores_are_written_with_four_decimal_places(self):
+    def test_scores_are_written_as_fractions(self):
         with patch('sys.argv', ['compare_svg.py', '999', '--converters', 'go-zc310']), \
                 patch('compare_svg.compare', return_value=(99.996, 98.123456, 100, None)), \
                 patch('compare_svg.write_updates') as write, \
@@ -135,7 +135,7 @@ class SVGComparisonTests(unittest.TestCase):
         updates = write.call_args.args[1]
         self.assertTrue(all(cell['converter'] == 'go-zc310-ofd' for cell in updates))
         self.assertEqual([cell['value'] for cell in updates],
-                         ['99.9960%', '98.1235%', '100.0000%', 'FAILED'])
+                         [0.99996, 0.981235, 1.0, 'FAILED'])
 
 
 if __name__ == '__main__':

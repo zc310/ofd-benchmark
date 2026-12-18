@@ -19,7 +19,7 @@ import re
 import fitz
 from compare_pdf import compare
 from benchmark_paths import output_root
-from benchmark_results import PDF_CONVERTER_ROWS, append, format_percentage, write_updates
+from benchmark_results import PDF_CONVERTER_ROWS, append, format_percentage, format_percentage_display, write_updates
 
 
 def pixel_similarity(ref_path, src_path, dpi):
@@ -89,20 +89,22 @@ def main():
             pixel = 'FAILED'
             ssim = 'FAILED'
             rch, sch, sim = 'FAILED', 'FAILED', 'FAILED'
+            pixel_score = ssim_score = text_score = None
             if os.path.exists(rt_pdf):
                 try:
                     scores = compare(ref_pdf, rt_pdf, dpi)
-                    pixel = format_percentage(scores[0])
-                    ssim = format_percentage(scores[5])
+                    pixel_score, ssim_score = scores[0], scores[5]
+                    pixel = format_percentage(pixel_score)
+                    ssim = format_percentage(ssim_score)
                 except Exception as e:
                     print(f"{name:<12} {conv:<16} pixel FAILED: {e}")
             if os.path.exists(txt):
                 try:
-                    rch, sch, text_sim = text_similarity(ref_pdf, txt)
-                    sim = format_percentage(text_sim)
+                    rch, sch, text_score = text_similarity(ref_pdf, txt)
+                    sim = format_percentage(text_score)
                 except Exception as e:
                     print(f"{name:<12} {conv:<16} text FAILED: {e}")
-            print(f"{name:<12} {conv:<16} {ref_size:>9} {ofd_size:>10} {ratio:>6.2f} {pixel:>10} {ssim:>10} {rch:>9} {sch:>9} {sim:>10}")
+            print(f"{name:<12} {conv:<16} {ref_size:>9} {ofd_size:>10} {ratio:>6.2f} {format_percentage_display(pixel_score):>10} {format_percentage_display(ssim_score):>10} {rch:>9} {sch:>9} {format_percentage_display(text_score):>10}")
             row = PDF_CONVERTER_ROWS.get(conv)
             if row:
                 append(updates, 'pdf-to-ofd', 'pdf-size-ratio', f'{name}.pdf', row, f'{ratio:.2f}')

@@ -14,7 +14,7 @@ import numpy as np
 import compare_pdf
 import compare_pdf2ofd
 import compare_text
-from benchmark_results import format_percentage
+from benchmark_results import format_percentage, format_percentage_display
 
 
 def make_pdf(path, pages=2):
@@ -249,13 +249,22 @@ class ComparisonScriptTests(unittest.TestCase):
     def test_percentage_precision(self):
         for value, expected in (
                 (None, 'FAILED'),
+                (0, 0.0),
+                (100, 1.0),
+                (98.123456, 0.981235),
+                (99.996, 0.99996),
+                (99.99996, 1.0)):
+            with self.subTest(value=value):
+                self.assertEqual(format_percentage(value), expected)
+        for value, expected in (
+                (None, 'FAILED'),
                 (0, '0.0000%'),
                 (100, '100.0000%'),
                 (98.123456, '98.1235%'),
                 (99.996, '99.9960%'),
                 (99.99996, '100.0000%')):
             with self.subTest(value=value):
-                self.assertEqual(format_percentage(value), expected)
+                self.assertEqual(format_percentage_display(value), expected)
 
     def run_script(self, module, base):
         with patch.dict('os.environ', {'BENCHMARK_OUTPUT_DIR': str(base)}), \
@@ -287,12 +296,12 @@ class ComparisonScriptTests(unittest.TestCase):
             self.assertNotIn('python-easyofd', {converter for converter, _ in updates})
             table = 'ofd-pixel-similarity'
             self.assertEqual(updates['go-xiaoqidun-ofdgo', table], 'FAILED')
-            self.assertEqual(updates['go-zc310-ofd', table], '100.0000%')
+            self.assertEqual(updates['go-zc310-ofd', table], 1.0)
             self.assertNotIn('rust-sOFD', {converter for converter, _ in updates})
             self.assertEqual(updates['node-ofd-to-pdf', table], 'FAILED')
             for table in ('ofd-content-similarity', 'ofd-foreground-f1', 'ofd-ssim'):
                 self.assertEqual(updates['go-xiaoqidun-ofdgo', table], 'FAILED')
-                self.assertEqual(updates['go-zc310-ofd', table], '100.0000%')
+                self.assertEqual(updates['go-zc310-ofd', table], 1.0)
 
     def test_retired_sofd_text_results_are_ignored(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -339,7 +348,7 @@ class ComparisonScriptTests(unittest.TestCase):
             self.assertEqual(extraction['input'], '1000-pages.ofd')
             self.assertEqual(extraction['converter'], 'go-zc310-ofd')
             self.assertEqual(extraction['value'], '49')
-            self.assertEqual(cells['ofd-text-similarity']['value'], '100.0000%')
+            self.assertEqual(cells['ofd-text-similarity']['value'], 1.0)
 
     def test_round_trip_pixel_failure_does_not_block_text_or_next_output(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -362,8 +371,8 @@ class ComparisonScriptTests(unittest.TestCase):
             self.assertNotIn('rust-easyofd', {converter for converter, _ in updates})
             table = 'pdf-pixel-similarity'
             self.assertEqual(updates['java-ofdrw', table], 'FAILED')
-            self.assertEqual(updates['go-zc310-ofd', table], '100.0000%')
-            self.assertEqual(updates['go-xiaoqidun-ofdgo', table], '100.0000%')
+            self.assertEqual(updates['go-zc310-ofd', table], 1.0)
+            self.assertEqual(updates['go-xiaoqidun-ofdgo', table], 1.0)
             self.assertEqual(updates['node-jsofd', table], 'FAILED')
             self.assertNotIn('python-pdf2ofd', {converter for converter, _ in updates})
             for converter in ('java-ofdrw', 'go-zc310-ofd', 'node-jsofd', 'go-xiaoqidun-ofdgo'):

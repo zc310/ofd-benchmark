@@ -118,13 +118,13 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS 之和，取
 
 <!-- benchmark-table:svg-pixel-similarity:start -->
 
-| 转换器                                                             |      999.ofd |    intro.ofd |     zsbk.ofd | 胜出次数 |
-| ------------------------------------------------------------------ | -----------: | -----------: | -----------: | -------: |
-| [go-zc310-ofd](https://github.com/zc310/ofd)                       |     98.4582% |     98.9376% |     97.5921% |        0 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           |     98.9223% | **99.7003%** | **98.2328%** |        2 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)           |     98.8476% |     99.3721% |     97.6329% |        0 |
-| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |     98.7488% |     99.4734% |     98.2043% |        0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       | **98.9230%** |     95.6231% |     97.9296% |        1 |
+| 转换器                                                             |     999.ofd |    intro.ofd |     zsbk.ofd | 胜出次数 |
+| ------------------------------------------------------------------ | ----------: | -----------: | -----------: | -------: |
+| [go-zc310-ofd](https://github.com/zc310/ofd)                       |    98.4582% |     98.9376% |     97.5921% |        0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           |    98.9223% | **99.7003%** | **98.2328%** |        2 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)           |    98.8476% |     99.3721% |     97.6329% |        0 |
+| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |    98.7488% |     99.4734% |     98.2043% |        0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       | **98.923%** |     95.6231% |     97.9296% |        1 |
 <!-- benchmark-table:svg-pixel-similarity:end -->
 
 ### SSIM 结构相似度
@@ -133,10 +133,10 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS 之和，取
 
 | 转换器                                                             |      999.ofd |    intro.ofd |     zsbk.ofd | 胜出次数 |
 | ------------------------------------------------------------------ | -----------: | -----------: | -----------: | -------: |
-| [go-zc310-ofd](https://github.com/zc310/ofd)                       |     94.8297% |     95.7390% |     88.9573% |        0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd)                       |     94.8297% |      95.739% |     88.9573% |        0 |
 | [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           |     96.8505% | **98.5922%** | **91.3031%** |        2 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)           |     96.4082% |     97.2271% |     90.0988% |        0 |
-| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |     96.0734% |     97.6905% |     91.1640% |        0 |
+| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |     96.0734% |     97.6905% |      91.164% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       | **96.8511%** |     85.6508% |     90.2484% |        1 |
 <!-- benchmark-table:svg-ssim:end -->
 
@@ -157,13 +157,13 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS 之和，取
 
 <!-- benchmark-table:svg-foreground-f1:start -->
 
-| 转换器                                                             |       999.ofd |    intro.ofd |      zsbk.ofd | 胜出次数 |
-| ------------------------------------------------------------------ | ------------: | -----------: | ------------: | -------: |
-| [go-zc310-ofd](https://github.com/zc310/ofd)                       |      99.8367% |     99.4376% | **100.0000%** |        1 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           | **100.0000%** | **99.9938%** | **100.0000%** |        2 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)           |      99.9961% |     99.6235% |      99.9783% |        0 |
-| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **100.0000%** | **99.9938%** | **100.0000%** |        0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       | **100.0000%** |     99.8630% | **100.0000%** |        0 |
+| 转换器                                                             |  999.ofd |    intro.ofd | zsbk.ofd | 胜出次数 |
+| ------------------------------------------------------------------ | -------: | -----------: | -------: | -------: |
+| [go-zc310-ofd](https://github.com/zc310/ofd)                       | 99.8367% |     99.4376% | **100%** |        1 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           | **100%** | **99.9938%** | **100%** |        2 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)           | 99.9961% |     99.6235% | 99.9783% |        0 |
+| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **100%** | **99.9938%** | **100%** |        0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       | **100%** |      99.863% | **100%** |        0 |
 <!-- benchmark-table:svg-foreground-f1:end -->
 
 ## 运行

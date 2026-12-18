@@ -14,7 +14,7 @@ import os
 import re
 import fitz
 from benchmark_paths import output_root
-from benchmark_results import OFD_CONVERTER_ROWS, append, format_percentage, write_updates
+from benchmark_results import OFD_CONVERTER_ROWS, append, format_percentage, format_percentage_display, write_updates
 
 def extract(path):
     doc = fitz.open(path)
@@ -67,7 +67,7 @@ def main():
             except Exception as e:
                 print(f"{name:<12} {conv:<16} ERROR: {e}")
                 continue
-            print(f"{name:<12} {conv:<16} {rlen:>10} {slen:>10} {ratio:>6.2f} {format_percentage(sim):>10}")
+            print(f"{name:<12} {conv:<16} {rlen:>10} {slen:>10} {ratio:>6.2f} {format_percentage_display(sim):>10}")
             row = OFD_CONVERTER_ROWS.get(conv)
             if row:
                 append(updates, 'ofd-to-pdf', 'ofd-text-similarity', f'{name}.ofd', row, format_percentage(sim))

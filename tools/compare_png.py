@@ -8,7 +8,7 @@ import re
 import numpy as np
 from PIL import Image
 
-from benchmark_results import append, format_percentage, write_updates
+from benchmark_results import append, format_percentage, format_percentage_display, write_updates
 from benchmark_paths import output_root
 from compare_pdf import align_images, content_similarity, foreground_f1, similarity, ssim_similarity
 
@@ -97,7 +97,8 @@ def main():
                 scores = compare(base / 'testdata' / 'suwell' / name,
                                  output_root() / 'output_png' / f'{name}_{converter}', name)
                 values = [format_percentage(value) for value in scores]
-                print(f'{name:<10} {converter:<20} {values[0]:>12} {values[1]:>12} {values[2]:>12} {values[3]:>12}')
+                display = [format_percentage_display(value) for value in scores]
+                print(f'{name:<10} {converter:<20} {display[0]:>12} {display[1]:>12} {display[2]:>12} {display[3]:>12}')
             except Exception as error:
                 print(f'{name:<10} {converter:<20} FAILED: {error}')
             for metric, value in zip(('pixel-similarity', 'content-similarity', 'foreground-f1', 'ssim'), values):

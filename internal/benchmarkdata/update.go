@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -17,7 +18,7 @@ type CellUpdate struct {
 	Table     string `json:"table"`
 	Input     string `json:"input"`
 	Converter string `json:"converter"`
-	Value     string `json:"value"`
+	Value     any    `json:"value"`
 }
 
 func FormatDuration(duration time.Duration) string {
@@ -257,7 +258,7 @@ func setCell(root *yaml.Node, update CellUpdate) error {
 		if column >= len(values) {
 			return fmt.Errorf("row %q in table %s has no value at column %d", label, update.Table, column)
 		}
-		setScalar(values[column], update.Value)
+		setCellValue(values[column], update.Value)
 		return nil
 	}
 	return fmt.Errorf("table %s has no converter %q", update.Table, update.Converter)
@@ -324,9 +325,25 @@ func setScalar(node *yaml.Node, value string) {
 	node.Style = 0
 }
 
+// setCellValue writes measured cells. Numeric JSON values become YAML floats so
+// percentages stay real 0-1 decimals; everything else keeps its string form.
+func setCellValue(node *yaml.Node, value any) {
+	if number, ok := value.(float64); ok {
+		node.Kind = yaml.ScalarNode
+		node.Tag = "!!float"
+		node.Value = strconv.FormatFloat(number, 'f', -1, 64)
+		node.Style = 0
+		return
+	}
+	setScalar(node, fmt.Sprint(value))
+}
+
 // ValidateCell provides a fast fail for incomplete caller data.
 func ValidateCell(update CellUpdate) error {
-	if update.Report == "" || update.Table == "" || update.Input == "" || update.Converter == "" || update.Value == "" {
+	if update.Report == "" || update.Table == "" || update.Input == "" || update.Converter == "" || update.Value == nil {
+		return errors.New("cell update is missing a required field")
+	}
+	if value, ok := update.Value.(string); ok && value == "" {
 		return errors.New("cell update is missing a required field")
 	}
 	return nil

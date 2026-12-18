@@ -11,7 +11,7 @@ import os
 import numpy as np
 import fitz
 from benchmark_paths import output_root
-from benchmark_results import OFD_CONVERTER_ROWS, append, format_percentage, write_updates
+from benchmark_results import OFD_CONVERTER_ROWS, append, format_percentage, format_percentage_display, write_updates
 
 def render(doc, page_idx, dpi):
     page = doc[page_idx]
@@ -225,7 +225,7 @@ def main():
                 content_pixel = format_percentage(content)
                 f1_pixel = format_percentage(f1)
                 ssim_pixel = format_percentage(ssim)
-                print(f"{name:<12} {conv:<16} {ref_size:>10} {src_size:>10} {ratio:>6.2f} {pixel:>10} {content_pixel:>10} {f1_pixel:>10} {ssim_pixel:>10} {format_percentage(ident):>10}")
+                print(f"{name:<12} {conv:<16} {ref_size:>10} {src_size:>10} {ratio:>6.2f} {format_percentage_display(sim):>10} {format_percentage_display(content):>10} {format_percentage_display(f1):>10} {format_percentage_display(ssim):>10} {format_percentage_display(ident):>10}")
             except Exception as e:
                 print(f"{name:<12} {conv:<16} FAILED: {e}")
             row = OFD_CONVERTER_ROWS.get(conv)
