@@ -12,80 +12,80 @@
 <text x="488" y="96" font-size="13" fill="#5c6a7d">CPU 总时间</text>
 <text x="655" y="95" font-size="15" font-weight="700">输出总大小（MB）</text>
 <text x="28" y="142" font-size="15">go-xiaoqidun-ofdgo</text>
-<rect x="240" y="120" width="11.31" height="11" rx="3" fill="#0f766e"/>
-<text x="257.31" y="130" font-size="13" font-weight="700">1.950</text>
-<rect x="240" y="135" width="40.94" height="11" rx="3" fill="#0f766e" fill-opacity="0.45"/>
-<text x="286.94" y="145" font-size="13" fill="#5c6a7d">7.060</text>
-<rect x="655" y="125" width="177.92" height="24" rx="4" fill="#0f766e"/>
-<text x="840.92" y="142" font-size="14" font-weight="700">48.947</text>
+<rect x="240" y="120" width="9.20" height="11" rx="3" fill="#0f766e"/>
+<text x="255.20" y="130" font-size="13" font-weight="700">1.660</text>
+<rect x="240" y="135" width="33.78" height="11" rx="3" fill="#0f766e" fill-opacity="0.45"/>
+<text x="279.78" y="145" font-size="13" fill="#5c6a7d">6.094</text>
+<rect x="655" y="125" width="178.72" height="24" rx="4" fill="#0f766e"/>
+<text x="841.72" y="142" font-size="14" font-weight="700">49.167</text>
 <text x="28" y="196" font-size="15">rust-sOFD</text>
-<rect x="240" y="174" width="21.12" height="11" rx="3" fill="#4d7c0f"/>
-<text x="267.12" y="184" font-size="13" font-weight="700">3.642</text>
-<rect x="240" y="189" width="21.12" height="11" rx="3" fill="#4d7c0f" fill-opacity="0.45"/>
-<text x="267.12" y="199" font-size="13" fill="#5c6a7d">3.642</text>
+<rect x="240" y="174" width="20.44" height="11" rx="3" fill="#4d7c0f"/>
+<text x="266.44" y="184" font-size="13" font-weight="700">3.687</text>
+<rect x="240" y="189" width="20.44" height="11" rx="3" fill="#4d7c0f" fill-opacity="0.45"/>
+<text x="266.44" y="199" font-size="13" fill="#5c6a7d">3.687</text>
 <rect x="655" y="179" width="194.94" height="24" rx="4" fill="#4d7c0f"/>
 <text x="857.94" y="196" font-size="14" font-weight="700">53.630</text>
 <text x="28" y="250" font-size="15">go-zc310-ofd</text>
-<rect x="240" y="228" width="29.91" height="11" rx="3" fill="#2563eb"/>
-<text x="275.91" y="238" font-size="13" font-weight="700">5.158</text>
-<rect x="240" y="243" width="30.84" height="11" rx="3" fill="#2563eb" fill-opacity="0.45"/>
-<text x="276.84" y="253" font-size="13" fill="#5c6a7d">5.318</text>
+<rect x="240" y="228" width="28.09" height="11" rx="3" fill="#2563eb"/>
+<text x="274.09" y="238" font-size="13" font-weight="700">5.068</text>
+<rect x="240" y="243" width="28.93" height="11" rx="3" fill="#2563eb" fill-opacity="0.45"/>
+<text x="274.93" y="253" font-size="13" fill="#5c6a7d">5.218</text>
 <rect x="655" y="233" width="181.02" height="24" rx="4" fill="#2563eb"/>
 <text x="844.02" y="250" font-size="14" font-weight="700">49.800</text>
 <text x="28" y="304" font-size="15">rust-btstream-vofdreader</text>
-<rect x="240" y="282" width="33.82" height="11" rx="3" fill="#0f766e"/>
-<text x="279.82" y="292" font-size="13" font-weight="700">5.833</text>
-<rect x="240" y="297" width="33.82" height="11" rx="3" fill="#0f766e" fill-opacity="0.45"/>
-<text x="279.82" y="307" font-size="13" fill="#5c6a7d">5.832</text>
+<rect x="240" y="282" width="33.35" height="11" rx="3" fill="#0f766e"/>
+<text x="279.35" y="292" font-size="13" font-weight="700">6.016</text>
+<rect x="240" y="297" width="33.34" height="11" rx="3" fill="#0f766e" fill-opacity="0.45"/>
+<text x="279.34" y="307" font-size="13" fill="#5c6a7d">6.015</text>
 <rect x="655" y="287" width="280.00" height="24" rx="4" fill="#0f766e"/>
 <text x="943.00" y="304" font-size="14" font-weight="700">77.030</text>
 <text x="28" y="358" font-size="15">rust-feuvan-ofdmanager</text>
-<rect x="240" y="336" width="37.72" height="11" rx="3" fill="#b45309"/>
-<text x="283.72" y="346" font-size="13" font-weight="700">6.506</text>
-<rect x="240" y="351" width="37.67" height="11" rx="3" fill="#b45309" fill-opacity="0.45"/>
-<text x="283.67" y="361" font-size="13" fill="#5c6a7d">6.496</text>
+<rect x="240" y="336" width="41.47" height="11" rx="3" fill="#b45309"/>
+<text x="287.47" y="346" font-size="13" font-weight="700">7.481</text>
+<rect x="240" y="351" width="41.47" height="11" rx="3" fill="#b45309" fill-opacity="0.45"/>
+<text x="287.47" y="361" font-size="13" fill="#5c6a7d">7.480</text>
 <rect x="655" y="341" width="157.50" height="24" rx="4" fill="#b45309"/>
 <text x="820.50" y="358" font-size="14" font-weight="700">43.330</text>
 <text x="28" y="412" font-size="15">rust-ofdbox-folio</text>
-<rect x="240" y="390" width="48.03" height="11" rx="3" fill="#7e22ce"/>
-<text x="294.03" y="400" font-size="13" font-weight="700">8.284</text>
-<rect x="240" y="405" width="48.67" height="11" rx="3" fill="#7e22ce" fill-opacity="0.45"/>
-<text x="294.67" y="415" font-size="13" fill="#5c6a7d">8.394</text>
+<rect x="240" y="390" width="50.78" height="11" rx="3" fill="#7e22ce"/>
+<text x="296.78" y="400" font-size="13" font-weight="700">9.160</text>
+<rect x="240" y="405" width="51.33" height="11" rx="3" fill="#7e22ce" fill-opacity="0.45"/>
+<text x="297.33" y="415" font-size="13" fill="#5c6a7d">9.260</text>
 <rect x="655" y="395" width="176.26" height="24" rx="4" fill="#7e22ce"/>
 <text x="839.26" y="412" font-size="14" font-weight="700">48.490</text>
 <text x="28" y="466" font-size="15">dotnet-sdhzth-ofdrwnet</text>
-<rect x="240" y="444" width="90.34" height="11" rx="3" fill="#2563eb"/>
-<text x="336.34" y="454" font-size="13" font-weight="700">15.580</text>
-<rect x="240" y="459" width="99.03" height="11" rx="3" fill="#2563eb" fill-opacity="0.45"/>
-<text x="345.03" y="469" font-size="13" fill="#5c6a7d">17.080</text>
+<rect x="240" y="444" width="78.66" height="11" rx="3" fill="#2563eb"/>
+<text x="324.66" y="454" font-size="13" font-weight="700">14.189</text>
+<rect x="240" y="459" width="86.15" height="11" rx="3" fill="#2563eb" fill-opacity="0.45"/>
+<text x="332.15" y="469" font-size="13" fill="#5c6a7d">15.540</text>
 <rect x="655" y="449" width="100.36" height="24" rx="4" fill="#2563eb"/>
 <text x="763.36" y="466" font-size="14" font-weight="700">27.610</text>
 <text x="28" y="520" font-size="15">java-ofdrw</text>
-<rect x="240" y="498" width="99.85" height="11" rx="3" fill="#0369a1"/>
-<text x="345.85" y="508" font-size="13" font-weight="700">17.220</text>
-<rect x="240" y="513" width="184.56" height="11" rx="3" fill="#0369a1" fill-opacity="0.45"/>
-<text x="430.56" y="523" font-size="13" fill="#5c6a7d">31.830</text>
+<rect x="240" y="498" width="85.98" height="11" rx="3" fill="#0369a1"/>
+<text x="331.98" y="508" font-size="13" font-weight="700">15.510</text>
+<rect x="240" y="513" width="160.04" height="11" rx="3" fill="#0369a1" fill-opacity="0.45"/>
+<text x="406.04" y="523" font-size="13" fill="#5c6a7d">28.870</text>
 <rect x="655" y="503" width="120.85" height="24" rx="4" fill="#0369a1"/>
 <text x="783.85" y="520" font-size="14" font-weight="700">33.248</text>
 <text x="28" y="574" font-size="15">rust-linuxdeepin-rofd</text>
-<rect x="240" y="552" width="109.01" height="11" rx="3" fill="#be185d"/>
-<text x="355.01" y="562" font-size="13" font-weight="700">18.800</text>
-<rect x="240" y="567" width="108.95" height="11" rx="3" fill="#be185d" fill-opacity="0.45"/>
-<text x="354.95" y="577" font-size="13" fill="#5c6a7d">18.790</text>
+<rect x="240" y="552" width="93.72" height="11" rx="3" fill="#be185d"/>
+<text x="339.72" y="562" font-size="13" font-weight="700">16.907</text>
+<rect x="240" y="567" width="93.66" height="11" rx="3" fill="#be185d" fill-opacity="0.45"/>
+<text x="339.66" y="577" font-size="13" fill="#5c6a7d">16.896</text>
 <rect x="655" y="557" width="114.36" height="24" rx="4" fill="#be185d"/>
 <text x="777.36" y="574" font-size="14" font-weight="700">31.460</text>
 <text x="28" y="628" font-size="15">node-ofdrw-viewer</text>
-<rect x="240" y="606" width="135.80" height="11" rx="3" fill="#c2410c"/>
-<text x="381.80" y="616" font-size="13" font-weight="700">23.420</text>
-<rect x="240" y="621" width="156.55" height="11" rx="3" fill="#c2410c" fill-opacity="0.45"/>
-<text x="402.55" y="631" font-size="13" fill="#5c6a7d">27.000</text>
+<rect x="240" y="606" width="129.27" height="11" rx="3" fill="#c2410c"/>
+<text x="375.27" y="616" font-size="13" font-weight="700">23.320</text>
+<rect x="240" y="621" width="148.12" height="11" rx="3" fill="#c2410c" fill-opacity="0.45"/>
+<text x="394.12" y="631" font-size="13" fill="#5c6a7d">26.720</text>
 <rect x="655" y="611" width="188.14" height="24" rx="4" fill="#c2410c"/>
 <text x="851.14" y="628" font-size="14" font-weight="700">51.760</text>
 <text x="28" y="682" font-size="15">go-ofdrw-rs</text>
-<rect x="240" y="660" width="279.54" height="11" rx="3" fill="#c2410c"/>
-<text x="525.54" y="670" font-size="13" font-weight="700">48.210</text>
+<rect x="240" y="660" width="279.78" height="11" rx="3" fill="#c2410c"/>
+<text x="525.78" y="670" font-size="13" font-weight="700">50.470</text>
 <rect x="240" y="675" width="280.00" height="11" rx="3" fill="#c2410c" fill-opacity="0.45"/>
-<text x="526.00" y="685" font-size="13" fill="#5c6a7d">48.290</text>
+<text x="526.00" y="685" font-size="13" fill="#5c6a7d">50.510</text>
 <rect x="655" y="665" width="175.72" height="24" rx="4" fill="#c2410c"/>
 <text x="838.72" y="682" font-size="14" font-weight="700">48.343</text>
 </g>
