@@ -8,10 +8,10 @@
 
 | 转换器 | 版本 | 路径 |
 |---|---|---|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | v0.3.1 | `converter.Image`，PNG / 200 DPI / 白底 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.6.11 | `ofdgo.Convert`（`FormatPNG` / `PageOutput`），200 DPI |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | v0.3.2-0.20261223123957-1baa0ab437ff | `converter.Image`，PNG / 200 DPI / 白底 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.6.12-0.20261223122909-d9875365ce25 | `ofdgo.Convert`（`FormatPNG` / `PageOutput`），200 DPI |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | v0.5.0 | 原生 `PagePNG(index, 200)`（200 DPI） |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 2f1576a37faeef1771931b4aed7088a4d0426040 | 原生 CPU 渲染，200 DPI |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | cf94543a321b4400b5093776c8e52a02e54d9194 | 原生 CPU 渲染，200 DPI |
 | [rust-sOFD](https://github.com/emfox/sOFD) | c11e26729e1ebae0f99a965cb5a0db00403cb5f4 | 原生 CLI `convert --format png --dpi 200` |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.5.4 | 原生 AWT `ImageMaker(reader, 200.0 / 25.4)`（200 DPI） |
 | [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 1575cbb3e250334c4e16f12122af2db8ac1d8854 | 自建 CLI（`rust/feuvan-ofdmanager-png`，基于 ofdmanager-core）一次解析逐页渲染，200 DPI，mask 上限 8 GiB |
@@ -64,17 +64,17 @@ Python `ofd2img 0.1.2` 与 Python easyofd 的图片接口均先转 PDF，再固�
 
 | 转换器 | 999.ofd | intro.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | 243ms | 3.97s | 1.09s | 0 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | **58ms** | **1.02s** | **278ms** | 3 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 7.91s | 37.31s | 6.87s | 0 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 483ms | 7.54s | 1.17s | 0 |
-| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | 973ms | 12.94s | 3.01s | 0 |
-| [rust-sOFD](https://github.com/emfox/sOFD) | 254ms | 2.91s | 614ms | 0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.27s | 10.47s | 2.96s | 0 |
-| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 509ms | 5.54s | 1.40s | 0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 926ms | 10.08s | 3.08s | 0 |
-| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | 232ms | 5.07s | 756ms | 0 |
-| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | 1.51s | 18.38s | 3.35s | 0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | 157ms | 2.85s | 800ms | 0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | **43ms** | **740ms** | **215ms** | 3 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 6.92s | 30.17s | 5.85s | 0 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 348ms | 5.61s | 905ms | 0 |
+| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | 735ms | 9.75s | 2.31s | 0 |
+| [rust-sOFD](https://github.com/emfox/sOFD) | 193ms | 2.06s | 481ms | 0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 1.61s | 7.49s | 2.11s | 0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 399ms | 4.28s | 1.12s | 0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 692ms | 7.40s | 2.33s | 0 |
+| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | 161ms | 3.70s | 579ms | 0 |
+| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | 1.09s | 13.76s | 2.55s | 0 |
 <!-- benchmark-table:png-speed:end -->
 
 ### CPU 总时间
@@ -85,17 +85,17 @@ CPU 总时间为进程用户态与内核态时间之和，累加所有线程及�
 
 | 转换器 | 999.ofd | intro.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | 253ms | 4.06s | 1.14s | 0 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | **148ms** | 3.89s | 829ms | 1 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 7.92s | 37.34s | 6.87s | 0 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 483ms | 7.58s | 1.23s | 0 |
-| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | 972ms | 12.93s | 3.01s | 0 |
-| [rust-sOFD](https://github.com/emfox/sOFD) | 254ms | **2.91s** | **614ms** | 2 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 5.82s | 16.40s | 6.80s | 0 |
-| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 509ms | 5.54s | 1.40s | 0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 1.18s | 11.11s | 3.26s | 0 |
-| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | 232ms | 5.07s | 755ms | 0 |
-| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | 2.01s | 20.88s | 3.99s | 0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | 164ms | 2.92s | 836ms | 0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | **115ms** | 2.84s | 648ms | 1 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 6.92s | 30.20s | 5.85s | 0 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 348ms | 5.64s | 944ms | 0 |
+| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | 735ms | 9.75s | 2.31s | 0 |
+| [rust-sOFD](https://github.com/emfox/sOFD) | 192ms | **2.06s** | **481ms** | 2 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 4.04s | 11.85s | 5.15s | 0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 398ms | 4.27s | 1.12s | 0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 801ms | 8.20s | 2.48s | 0 |
+| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | 161ms | 3.70s | 578ms | 0 |
+| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | 1.44s | 15.47s | 3.04s | 0 |
 <!-- benchmark-table:png-cpu:end -->
 
 ### 进程树内存峰值
@@ -106,17 +106,17 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 
 | 转换器 | 999.ofd | intro.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | 103.51MB | 207.29MB | 237.85MB | 0 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 57.56MB | 279.34MB | 184.87MB | 0 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 80.31MB | 216.31MB | 149.85MB | 0 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 116.85MB | 152.17MB | 218.70MB | 0 |
-| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | 223.60MB | 190.35MB | 210.62MB | 0 |
-| [rust-sOFD](https://github.com/emfox/sOFD) | 95.17MB | 104.31MB | 157.86MB | 0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 399.96MB | 430.00MB | 434.20MB | 0 |
-| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 177.98MB | 210.11MB | 326.37MB | 0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 111.86MB | 234.62MB | 207.32MB | 0 |
-| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **39.07MB** | **73.99MB** | **88.01MB** | 3 |
-| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | 323.76MB | 473.89MB | 446.40MB | 0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | 98.61MB | 219.49MB | 289.48MB | 0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 63.12MB | 228.86MB | 195.26MB | 0 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 80.74MB | 216.10MB | 149.79MB | 0 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 116.97MB | 152.14MB | 216.74MB | 0 |
+| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | 223.82MB | 190.45MB | 205.08MB | 0 |
+| [rust-sOFD](https://github.com/emfox/sOFD) | 95.26MB | 104.40MB | 158.16MB | 0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 401.22MB | 410.06MB | 449.79MB | 0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 178.16MB | 209.81MB | 325.90MB | 0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 110.29MB | 234.42MB | 207.17MB | 0 |
+| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **38.85MB** | **72.56MB** | **88.74MB** | 3 |
+| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | 321.93MB | 506.56MB | 413.19MB | 0 |
 <!-- benchmark-table:png-memory:end -->
 
 ### 平均每页耗时
@@ -125,17 +125,17 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 
 | 转换器 | 999.ofd | intro.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | 48.61ms | 94.43ms | 546.58ms | 0 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | **11.59ms** | **24.30ms** | **139.22ms** | 3 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 1582.67ms | 888.23ms | 3434.56ms | 0 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 96.58ms | 179.45ms | 586.80ms | 0 |
-| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | 194.54ms | 308.06ms | 1504.71ms | 0 |
-| [rust-sOFD](https://github.com/emfox/sOFD) | 50.85ms | 69.32ms | 307.16ms | 0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 454.63ms | 249.36ms | 1479.49ms | 0 |
-| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 101.88ms | 131.85ms | 698.03ms | 0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 185.13ms | 240.03ms | 1540.59ms | 0 |
-| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | 46.47ms | 120.72ms | 377.83ms | 0 |
-| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | 302.19ms | 437.71ms | 1677.12ms | 0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | 31.49ms | 67.84ms | 400.19ms | 0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | **8.69ms** | **17.62ms** | **107.32ms** | 3 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 1384.65ms | 718.41ms | 2925.85ms | 0 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 69.59ms | 133.53ms | 452.26ms | 0 |
+| [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | 147.07ms | 232.24ms | 1156.11ms | 0 |
+| [rust-sOFD](https://github.com/emfox/sOFD) | 38.55ms | 49.05ms | 240.53ms | 0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 321.60ms | 178.41ms | 1054.11ms | 0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 79.80ms | 101.83ms | 558.77ms | 0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 138.34ms | 176.20ms | 1166.93ms | 0 |
+| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | 32.20ms | 88.06ms | 289.46ms | 0 |
+| [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | 217.34ms | 327.71ms | 1273.67ms | 0 |
 <!-- benchmark-table:png-ms-per-page:end -->
 
 ### PNG 总大小
@@ -145,13 +145,13 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | 转换器 | 999.ofd | intro.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | 870.50KB | 41.88MB | 7.05MB | 0 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 895.62KB | 40.28MB | 7.04MB | 0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 882.16KB | 39.79MB | 7.02MB | 0 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 972.55KB | 40.02MB | 7.35MB | 0 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 1.41MB | 43.16MB | **3.92MB** | 1 |
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd) | 1.85MB | 22.28MB | 7.33MB | 0 |
 | [rust-sOFD](https://github.com/emfox/sOFD) | 2.40MB | 42.10MB | 9.13MB | 0 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | **567.95KB** | 25.69MB | 6.99MB | 1 |
-| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 2.39MB | 32.00MB | 8.94MB | 0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager) | 2.39MB | 31.92MB | 8.95MB | 0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 1.48MB | **19.18MB** | 6.95MB | 1 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | 3.79MB | 61.93MB | 11.31MB | 0 |
 | [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer) | 1.72MB | 42.76MB | 7.28MB | 0 |
@@ -166,13 +166,13 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | 转换器                                                             |     999.ofd |    intro.ofd |     zsbk.ofd | 胜出次数 |
 | ------------------------------------------------------------------ | ----------: | -----------: | -----------: | -------: |
 | [go-zc310-ofd](https://github.com/zc310/ofd)                       |    96.3495% | **98.6013%** | **92.7654%** |        2 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           |    96.8244% |     98.5202% |     91.2146% |        0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           |    96.8241% |     98.5202% |     91.2259% |        0 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)           |    96.8824% |     97.1827% |      89.542% |        0 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)        |    96.7114% |     95.7257% |     84.3126% |        0 |
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)       |    96.8055% |     85.1589% |     90.9853% |        0 |
 | [rust-sOFD](https://github.com/emfox/sOFD)                         |    91.4255% |     94.7092% |     90.0743% |        0 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw)                       |    95.3582% |     84.8875% |     90.8755% |        0 |
-| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)     | **96.906%** |       FAILED |     90.4492% |        1 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)     | **96.906%** |       FAILED |     90.4407% |        1 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       |    95.5966% |     85.3323% |     87.4886% |        0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |    96.8837% |     97.6939% |     90.4022% |        0 |
 | [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)         |    94.0946% |     97.9194% |     92.7002% |        0 |
@@ -185,13 +185,13 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | 转换器                                                             |      999.ofd |    intro.ofd |    zsbk.ofd | 胜出次数 |
 | ------------------------------------------------------------------ | -----------: | -----------: | ----------: | -------: |
 | [go-zc310-ofd](https://github.com/zc310/ofd)                       |     66.4801% | **99.1225%** |    98.0299% |        1 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           |     69.9436% |     98.9642% |    97.7862% |        0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           |     69.9425% |     98.9642% |    97.7864% |        0 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)           |     69.6528% |     98.3647% |    97.7372% |        0 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)        |     68.8659% |      95.008% |    95.5662% |        0 |
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)       | **70.2348%** |     94.7796% |    97.8967% |        1 |
 | [rust-sOFD](https://github.com/emfox/sOFD)                         |     26.7512% |      96.089% |    97.4508% |        0 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw)                       |     58.5568% |     93.9562% |     97.878% |        0 |
-| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)     |     69.7961% |       FAILED |    97.8119% |        0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)     |     69.7961% |       FAILED |    97.8081% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       |     62.0095% |     94.1656% |    97.1414% |        0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |     69.5759% |      98.585% |    97.7854% |        0 |
 | [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)         |     51.1456% |     98.7682% | **98.293%** |        1 |
@@ -223,13 +223,13 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | 转换器                                                             |      999.ofd |    intro.ofd |     zsbk.ofd | 胜出次数 |
 | ------------------------------------------------------------------ | -----------: | -----------: | -----------: | -------: |
 | [go-zc310-ofd](https://github.com/zc310/ofd)                       |      98.819% | **99.7056%** |       98.35% |        1 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           |     98.9268% |     99.6769% |     98.1458% |        0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           |     98.9268% |     99.6769% |      98.146% |        0 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)           |     98.9199% |     99.3554% |     98.1046% |        0 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)        |     98.8786% |     97.1462% |     96.2988% |        0 |
 | [rust-linuxdeepin-rofd](https://github.com/linuxdeepin/rofd)       | **98.9322%** |     95.6102% |     98.2384% |        1 |
 | [rust-sOFD](https://github.com/emfox/sOFD)                         |     97.4386% |     96.9713% |     97.8652% |        0 |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw)                       |     98.5471% |     95.4657% |     98.2234% |        0 |
-| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)     |     98.9278% |       FAILED |     98.1675% |        0 |
+| [rust-feuvan-ofdmanager](https://github.com/feuvan/ofdmanager)     |     98.9278% |       FAILED |     98.1643% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       |     98.6523% |     95.5819% |     97.6073% |        0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |     98.9189% |     99.4738% |     98.1451% |        0 |
 | [node-ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer)         |     98.2019% |     99.5542% | **98.5699%** |        1 |
@@ -296,6 +296,6 @@ python3 tools/compare_png.py 999 --converters node-ofdrw-viewer
 <!-- benchmark-environment:start -->
 
 - 系统：Ubuntu 24.04.5 LTS (x86_64)
-- CPU：INTEL(R) XEON(R) PLATINUM 8573C（4 逻辑核心）
-- 内存：15.6 GiB
+- CPU：Intel(R) Xeon(R) 6975P-C（4 逻辑核心）
+- 内存：15.3 GiB
 <!-- benchmark-environment:end -->

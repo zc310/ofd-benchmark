@@ -8,8 +8,8 @@
 
 | 转换器 | 版本 | 路径 |
 |---|---|---|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | v0.3.1 | `converter.Image`（`SVG()`），原生矢量输出；200 DPI 栅格化对比 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.6.11 | `ofdgo.Convert`（`FormatSVG` / `PageOutput`），原生矢量输出；200 DPI 栅格化对比 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | v0.3.2-0.20261223123957-1baa0ab437ff | `converter.Image`（`SVG()`），原生矢量输出；200 DPI 栅格化对比 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.6.12-0.20261223122909-d9875365ce25 | `ofdgo.Convert`（`FormatSVG` / `PageOutput`），原生矢量输出；200 DPI 栅格化对比 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | v0.5.0 | 原生 `PageSVG(index)`；200 DPI 栅格化对比 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | 6b838f96f6f3271d347fbf60d0e3ef89b0eb9a36 | `ofd-core` `page_svg(index)`，原生矢量输出；200 DPI 栅格化对比 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | cf351954e998ac4e8c0f9ba037437fdbaeab1e5f | `ConvertHelper.ToSvg`（PPM=200/25.4），Skia SVG 画布；200 DPI 栅格化对比 |
@@ -49,11 +49,11 @@ SVG 是矢量格式，页面尺寸单位随库而异（`go-zc310-ofd` / `go-xiao
 
 | 转换器 | 999.ofd | intro.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | 126ms | 291ms | 165ms | 0 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 27ms | **85ms** | **64ms** | 2 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 222ms | 2.19s | 176ms | 0 |
-| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **13ms** | 595ms | 112ms | 1 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 412ms | 1.94s | 1.57s | 0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | 70ms | 178ms | 96ms | 0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 20ms | **61ms** | **46ms** | 2 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 191ms | 1.60s | 132ms | 0 |
+| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **10ms** | 468ms | 89ms | 1 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 294ms | 1.50s | 1.19s | 0 |
 <!-- benchmark-table:svg-speed:end -->
 
 ### CPU 总时间
@@ -64,11 +64,11 @@ CPU 总时间为进程用户态与内核态时间之和，累加所有线程及�
 
 | 转换器 | 999.ofd | intro.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | 139ms | 340ms | 183ms | 0 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 62ms | **229ms** | 119ms | 1 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 223ms | 2.33s | 189ms | 0 |
-| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **13ms** | 595ms | **112ms** | 2 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 404ms | 2.15s | 1.93s | 0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | 78ms | 214ms | 111ms | 0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 46ms | **167ms** | **89ms** | 2 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 192ms | 1.73s | 141ms | 0 |
+| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **9ms** | 467ms | **89ms** | 1 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 295ms | 1.61s | 1.41s | 0 |
 <!-- benchmark-table:svg-cpu:end -->
 
 ### 进程树内存峰值
@@ -79,11 +79,11 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS 之和，取
 
 | 转换器 | 999.ofd | intro.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | 83.34MB | 75.45MB | 83.19MB | 0 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 41.84MB | 73.41MB | 58.19MB | 0 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 45.67MB | 49.73MB | 52.53MB | 0 |
-| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **4.43MB** | **12.81MB** | **14.45MB** | 3 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 96.61MB | 224.88MB | 252.10MB | 0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | 81.29MB | 74.80MB | 78.95MB | 0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 35.48MB | 78.93MB | 69.03MB | 0 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 51.61MB | 51.84MB | 52.09MB | 0 |
+| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **0.22MB** | **12.82MB** | **14.15MB** | 3 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 96.27MB | 224.99MB | 251.49MB | 0 |
 <!-- benchmark-table:svg-memory:end -->
 
 ### 平均每页耗时
@@ -92,11 +92,11 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS 之和，取
 
 | 转换器 | 999.ofd | intro.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | 25.15ms | 6.94ms | 82.67ms | 0 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 5.37ms | **2.03ms** | **32.12ms** | 2 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 44.35ms | 52.05ms | 87.92ms | 0 |
-| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **2.59ms** | 14.17ms | 56.20ms | 1 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 82.31ms | 46.29ms | 785.20ms | 0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | 13.99ms | 4.24ms | 47.98ms | 0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 3.96ms | **1.45ms** | **22.99ms** | 2 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 38.20ms | 38.20ms | 65.77ms | 0 |
+| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **1.90ms** | 11.13ms | 44.70ms | 1 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 58.73ms | 35.67ms | 597.41ms | 0 |
 <!-- benchmark-table:svg-ms-per-page:end -->
 
 ### SVG 总大小
@@ -106,7 +106,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS 之和，取
 | 转换器 | 999.ofd | intro.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | 530.74KB | 12.85MB | **2.54MB** | 1 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 706.03KB | **12.37MB** | 2.88MB | 1 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 668.86KB | **12.37MB** | 2.81MB | 1 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs) | 433.67KB | 93.99MB | 9.13MB | 0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) | **197.97KB** | 14.43MB | 3.44MB | 1 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 4.32MB | 17.27MB | 4.07MB | 0 |
@@ -121,7 +121,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS 之和，取
 | 转换器                                                             |      999.ofd |    intro.ofd |     zsbk.ofd | 胜出次数 |
 | ------------------------------------------------------------------ | -----------: | -----------: | -----------: | -------: |
 | [go-zc310-ofd](https://github.com/zc310/ofd)                       |     98.4582% |     98.9376% |     97.5921% |        0 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           | **98.9257%** | **99.7002%** | **98.2332%** |        3 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           | **98.9257%** | **99.7002%** | **98.2329%** |        3 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)           |     98.8476% |     99.3721% |     97.6329% |        0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |     98.7488% |     99.4734% |     98.2043% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       |      98.923% |     95.6231% |     97.9296% |        0 |
@@ -134,7 +134,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS 之和，取
 | 转换器                                                             |      999.ofd |    intro.ofd |     zsbk.ofd | 胜出次数 |
 | ------------------------------------------------------------------ | -----------: | -----------: | -----------: | -------: |
 | [go-zc310-ofd](https://github.com/zc310/ofd)                       |     94.8297% |      95.739% |     88.9573% |        0 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           | **96.8621%** | **98.5922%** | **91.3046%** |        3 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           | **96.8604%** | **98.5922%** | **91.3179%** |        3 |
 | [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)           |     96.4082% |     97.2271% |     90.0988% |        0 |
 | [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |     96.0734% |     97.6905% |      91.164% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       |     96.8511% |     85.6508% |     90.2484% |        0 |
@@ -144,13 +144,13 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS 之和，取
 
 <!-- benchmark-table:svg-content-similarity:start -->
 
-| 转换器                                                             |      999.ofd |    intro.ofd |     zsbk.ofd | 胜出次数 |
-| ------------------------------------------------------------------ | -----------: | -----------: | -----------: | -------: |
-| [go-zc310-ofd](https://github.com/zc310/ofd)                       |     56.1238% |     97.2447% |     97.1225% |        0 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           | **69.8497%** | **99.0348%** | **97.8903%** |        3 |
-| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)           |     67.8283% |     98.4256% |     97.1688% |        0 |
-| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |     64.8162% |     98.6013% |     97.8558% |        0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       |     69.7676% |     94.3495% |     97.5268% |        0 |
+| 转换器                                                             |      999.ofd |    intro.ofd |   zsbk.ofd | 胜出次数 |
+| ------------------------------------------------------------------ | -----------: | -----------: | ---------: | -------: |
+| [go-zc310-ofd](https://github.com/zc310/ofd)                       |     56.1238% |     97.2447% |   97.1225% |        0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)           | **69.8539%** | **99.0347%** | **97.89%** |        3 |
+| [go-ofdrw-rs](https://github.com/lihongjie0209/ofdrw-rs)           |     67.8283% |     98.4256% |   97.1688% |        0 |
+| [rust-btstream-vofdreader](https://github.com/btstream/vofdreader) |     64.8162% |     98.6013% |   97.8558% |        0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)       |     69.7676% |     94.3495% |   97.5268% |        0 |
 <!-- benchmark-table:svg-content-similarity:end -->
 
 ### 前景 F1
@@ -209,6 +209,6 @@ python3 tools/compare_svg.py 999 --converters rust-btstream-vofdreader
 <!-- benchmark-environment:start -->
 
 - 系统：Ubuntu 24.04.5 LTS (x86_64)
-- CPU：INTEL(R) XEON(R) PLATINUM 8573C（4 逻辑核心）
-- 内存：15.6 GiB
+- CPU：Intel(R) Xeon(R) 6975P-C（4 逻辑核心）
+- 内存：15.3 GiB
 <!-- benchmark-environment:end -->
