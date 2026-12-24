@@ -1,5 +1,4 @@
 using NetOfd.Converter;
-using SkiaSharp;
 
 if (args.Length != 2)
 {
@@ -16,11 +15,9 @@ try
     {
         using var bitmap = maker.MakePage(page, options)
             ?? throw new InvalidOperationException($"Page {page + 1} could not be rendered");
-        using var image = SKImage.FromBitmap(bitmap);
-        using var data = image.Encode(SKEncodedImageFormat.Png, 100)
-            ?? throw new InvalidOperationException($"Page {page + 1} could not be encoded");
-        using var output = File.Create(Path.Combine(args[1], $"page_{page + 1}.png"));
-        data.SaveTo(output);
+        // v1.11.9 起上游移除 SkiaSharp，改为纯托管 RGBA 位图 + 纯托管 PNG 编码。
+        byte[] png = ManagedPngEncoder.Encode(bitmap);
+        File.WriteAllBytes(Path.Combine(args[1], $"page_{page + 1}.png"), png);
     }
     return 0;
 }
