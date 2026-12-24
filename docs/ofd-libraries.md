@@ -56,6 +56,7 @@
 |    [vofdreader](https://github.com/btstream/vofdreader)     | GPL-3.0-or-later |  ✅  |  ✅  |  ⚠️  |   ✅   |  ✅   |  ✅   |  ✅   |  ❌  |   ❌   |    ❌     |  ❌  |  ⚠️  |    ❌    |  ✅  |  ✅  |  ✅  |  ❌  |  ❌  |   ❌   |
 |    [ibis-office](https://github.com/ibisjp/ibis-office)     |  AGPL-3.0/商业   |  ✅  |  ✅  |  ⚠️  |   ❌   |  ❌   |  ❌   |  ❌   |  ❌  |   ❌   |    ❌     |  ❌  |  ⚠️  |    ❌    |  ❌  |  ❌  |  ❌  |  ❌  |  ❌  |   ❌   |
 |         [oread](https://github.com/yaoyue123/oread)         |       MIT        |  ✅  |  ✅  |  ⚠️  |   ❌   |  ✅   |  ❌   |  ❌   |  ❌  |   ❌   |    ❌     |  ❌  |  ❌  |    ❌    |  ✅  |  ✅  |  ❌  |  ❌  |  ✅  |   ✅   |
+|         [DC-OFD](https://github.com/dengcao/DC-OFD)         |       MIT        |  ✅  |  ✅  |  ⚠️  |   ❌   |  ✅   |  ✅   |  ❌   |  ❌  |   ✅   |    ❌     |  ❌  |  ❌  |    ❌    |  ❌  |  ✅  |  ❌  |  ❌  |  ❌  |   ❌   |
 
 ## Python
 
