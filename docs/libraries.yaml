@@ -349,7 +349,7 @@ libraries:
       preview: "❌"
       parse: "✅"
       fapiao: "⚠️"
-      to_img: "✅"
+      to_img: "⚠️"
       to_pdf: "✅"
       to_txt: "❌"
       to_svg: "❌"
