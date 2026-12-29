@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-OUT = Path(tempfile.gettempdir()) / "opencode" / "ofd-benchmark-cpu-groups"
+OUT = Path(tempfile.gettempdir()) / "ofd-benchmark" / "cpu-groups"
 
 DOCS = {
     "ofd-to-pdf.md": "ofd",
