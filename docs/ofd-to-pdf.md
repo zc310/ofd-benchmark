@@ -9,19 +9,19 @@
 | 库 | 版本 | 说明 |
 |---|---|---|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | v0.3.3-0.20261229064919-1602d39ff8d7 | `converter.PDF`，150 DPI |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.7.8-0.20261229064744-e4fb16bc33a6 | `ofdgo.RenderToMultiPagePDF`，150 DPI |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 76741569db25c18e39d863556bfea923add149b1 | 原生 CPU 渲染，fontconfig 定位字体（无 DPI 参数） |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | v1.7.8 | `ofdgo.RenderToMultiPagePDF`，150 DPI |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | d34c9e269c4c69f3ac6227dd6c69bfdfcc89dcb7 | 原生 CPU 渲染，fontconfig 定位字体（无 DPI 参数） |
 | [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.5.5 | `PDFExporterPDFBox`（无 DPI 参数） |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 0.2.3 | `@miconvert/ofd-to-pdf`，`dpi: 150` |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 00ac933eaf742913843c0abc03af4965ae05124a | `ConvertHelper.ToPdf`（无 DPI 参数，PDF 体积偏大） |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | b2f3667a695c5fdc6895f684cfe2d627e32333cd | `ConvertHelper.ToPdf`（无 DPI 参数，PDF 体积偏大） |
 
 ## 测试环境
 
 <!-- benchmark-environment:start -->
 
 - 系统：Ubuntu 24.04.5 LTS (x86_64)
-- CPU：AMD EPYC 9V45 96-Core Processor（4 逻辑核心）
-- 内存：15.6 GiB
+- CPU：Intel(R) Xeon(R) 6975P-C（4 逻辑核心）
+- 内存：15.3 GiB
 <!-- benchmark-environment:end -->
 - 系统已安装 `apt-get install fonts-wqy-zenhei fonts-noto-cjk`
 - 测试前运行 `bash tools/install-fonts.sh`，下载 `doc-foundertype.zip`、`doc-zhongyi-etc.zip`、`latin-fonts.zip` 并安装到用户目录 `~/.local/share/fonts/hanzi-fonts/`，随后刷新字体缓存。字体下载链接与依赖安装命令见 [README：快速开始](../README.md#快速开始)；GitHub Actions 已加入此准备步骤。
@@ -61,12 +61,12 @@
 
 | 转换器 | hello.ofd | ano.ofd | intro.ofd | 1000-pages.ofd | 999.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | 14ms | **28ms** | 222ms | 48ms | 24ms | 57ms | 1 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | **9ms** | 31ms | **92ms** | **32ms** | **20ms** | **53ms** | 5 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 94ms | 118ms | 374ms | 4.29s | 274ms | 230ms | 0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 825ms | 1.40s | 2.73s | 2.78s | 1.99s | 1.91s | 0 |
-| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 195ms | 499ms | 1.24s | 6.99s | 372ms | 769ms | 0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 78ms | 316ms | 562ms | 1.11s | 363ms | 204ms | 0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | 11ms | 29ms | 248ms | 56ms | 24ms | 61ms | 0 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | **7ms** | **19ms** | **100ms** | **36ms** | **19ms** | **59ms** | 6 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 115ms | 139ms | 449ms | 5.30s | 329ms | 273ms | 0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 894ms | 1.49s | 2.40s | 3.23s | 2.10s | 2.10s | 0 |
+| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 229ms | 599ms | 1.47s | 8.70s | 422ms | 900ms | 0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 87ms | 142ms | 616ms | 1.12s | 293ms | 231ms | 0 |
 <!-- benchmark-table:ofd-speed:end -->
 
 ### CPU 总时间
@@ -77,12 +77,12 @@ CPU 总时间为进程用户态与内核态时间之和，累加所有线程及�
 
 | 转换器 | hello.ofd | ano.ofd | intro.ofd | 1000-pages.ofd | 999.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | 16ms | **32ms** | 260ms | **57ms** | **30ms** | 67ms | 3 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | **11ms** | 44ms | **233ms** | 68ms | **30ms** | **62ms** | 3 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 94ms | 118ms | 374ms | 4.29s | 274ms | 230ms | 0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.00s | 3.55s | 7.13s | 8.30s | 4.74s | 4.92s | 0 |
-| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 342ms | 1.08s | 2.24s | 10.39s | 750ms | 1.43s | 0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 78ms | 174ms | 574ms | 1.25s | 247ms | 205ms | 0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | 14ms | 34ms | 290ms | **68ms** | 32ms | 76ms | 1 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | **8ms** | **26ms** | **256ms** | 82ms | **30ms** | **70ms** | 5 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 115ms | 139ms | 449ms | 5.30s | 329ms | 273ms | 0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 2.25s | 4.00s | 7.03s | 9.94s | 5.58s | 5.87s | 0 |
+| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 401ms | 1.28s | 2.49s | 13.67s | 862ms | 1.66s | 0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 86ms | 169ms | 706ms | 1.25s | 295ms | 235ms | 0 |
 <!-- benchmark-table:ofd-cpu:end -->
 
 ### 进程树内存峰值
@@ -93,12 +93,12 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 
 | 转换器 | hello.ofd | ano.ofd | intro.ofd | 1000-pages.ofd | 999.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [go-zc310-ofd](https://github.com/zc310/ofd) | 32.26MB | 31.86MB | 120.06MB | **29.97MB** | 30.99MB | 47.71MB | 1 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | **0.02MB** | **28.44MB** | 67.44MB | 38.68MB | **26.67MB** | **39.88MB** | 4 |
-| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 35.27MB | 32.26MB | **60.81MB** | 246.01MB | 68.64MB | 52.72MB | 1 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 313.70MB | 555.54MB | 720.97MB | 575.07MB | 1072.55MB | 783.29MB | 0 |
-| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 96.14MB | 153.36MB | 267.68MB | 1075.72MB | 134.82MB | 188.12MB | 0 |
-| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 47.52MB | 70.68MB | 128.85MB | 85.07MB | 88.95MB | 88.58MB | 0 |
+| [go-zc310-ofd](https://github.com/zc310/ofd) | **0.21MB** | 30.86MB | 122.61MB | **30.13MB** | 30.06MB | 45.88MB | 2 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 0.54MB | **25.19MB** | **64.24MB** | 39.95MB | **27.54MB** | **36.79MB** | 4 |
+| [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 35.65MB | 32.25MB | 68.28MB | 246.94MB | 68.73MB | 46.13MB | 0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 337.31MB | 613.96MB | 592.77MB | 525.22MB | 1119.85MB | 809.52MB | 0 |
+| [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 101.83MB | 149.41MB | 267.25MB | 1081.77MB | 134.20MB | 185.76MB | 0 |
+| [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | 47.53MB | 69.73MB | 148.13MB | 147.40MB | 113.52MB | 88.80MB | 0 |
 <!-- benchmark-table:ofd-memory:end -->
 
 > - `java-ofdrw`: `org.ofdrw:ofdrw-converter:2.5.5`
@@ -114,9 +114,9 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | 转换器 | hello.ofd | ano.ofd | intro.ofd | 1000-pages.ofd | 999.ofd | zsbk.ofd | 胜出次数 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [go-zc310-ofd](https://github.com/zc310/ofd) | 2.18KB | 86.95KB | 7.50MB | 285.64KB | 60.88KB | 1.41MB | 0 |
-| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 3.37KB | 49.59KB | 7.28MB | **250.97KB** | 73.28KB | 1.30MB | 1 |
+| [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 3.37KB | 49.62KB | 7.28MB | **250.98KB** | 73.24KB | 1.30MB | 1 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 81.64KB | 258.43KB | 9.03MB | 32.78MB | 602.89KB | 1.90MB | 0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 11.31MB | 18.93MB | 10.61MB | 2.00MB | 28.96MB | 21.44MB | 0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 11.31MB | 18.93MB | 9.38MB | 2.00MB | 28.98MB | 21.03MB | 0 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 1.64KB | 196.52KB | **1.08MB** | 9.18MB | 82.92KB | **559.27KB** | 2 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | **0.80KB** | **1.32KB** | 7.11MB | 1.12MB | **22.19KB** | 1.28MB | 3 |
 <!-- benchmark-table:ofd-pdf-size:end -->
@@ -152,7 +152,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [go-zc310-ofd](https://github.com/zc310/ofd)                           |     99.3837% | **99.891%** |     99.9274% |       99.4696% | **99.5218%** | **99.7192%** |        3 |
 | [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)               | **99.6297%** |    99.7046% | **99.9373%** |   **99.8069%** |     98.5601% |     99.5323% |        3 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)            |     99.6143% |    98.8871% |     99.4565% |       99.5158% |     98.4776% |      97.461% |        0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     99.6254% |    99.7121% |     99.2728% |       99.7592% |     98.4144% |     99.3943% |        0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     99.6254% |    99.7121% |     99.2703% |       99.7592% |     98.4226% |      99.393% |        0 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |     99.0101% |    97.5476% |      96.304% |       97.5646% |      95.815% |     94.3882% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |       FAILED |      FAILED |     97.3308% |        97.947% |      97.487% |      95.841% |        0 |
 <!-- benchmark-table:ofd-pixel-similarity:end -->
@@ -166,7 +166,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [go-zc310-ofd](https://github.com/zc310/ofd)                           |     98.1267% | **99.7252%** | **99.9215%** |       98.9348% | **98.6948%** | **99.0126%** |        4 |
 | [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)               |     98.4457% |     96.4102% |     99.8393% |       99.6023% |     94.6306% |     98.6583% |        0 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)            | **98.5058%** |     91.9001% |     97.6073% |       99.2554% |     94.1465% |     92.1541% |        1 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     98.4593% |     96.4976% |      96.401% |   **99.7294%** |     94.0739% |     97.7405% |        1 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     98.4593% |     96.4976% |     96.4117% |   **99.7294%** |     94.1317% |     97.7588% |        1 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |      96.627% |     73.1689% |      89.205% |       90.1236% |     73.7348% |     79.3245% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |       FAILED |       FAILED |     89.6268% |       92.1954% |     86.7356% |     81.0369% |        0 |
 <!-- benchmark-table:ofd-ssim:end -->
@@ -180,7 +180,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [go-zc310-ofd](https://github.com/zc310/ofd)                           |     45.7959% | **98.3891%** |     99.8775% |       99.3933% | **93.4332%** | **99.6653%** |        3 |
 | [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)               | **67.4327%** |     96.6491% | **99.8973%** |   **99.7803%** |     80.6451% |     99.4417% |        3 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)            |     66.0797% |     83.1038% |     97.8565% |       99.4459% |     79.6476% |     96.9594% |        0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     67.0568% |     96.6954% |     98.7853% |       99.7238% |     79.3482% |      99.278% |        0 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     67.0568% |     96.6954% |     98.7733% |       99.7238% |     79.4245% |     99.2765% |        0 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |     12.9386% |     62.6689% |     91.9556% |       97.2061% |     43.5136% |     93.3086% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |       FAILED |       FAILED |     93.1847% |        97.645% |     66.8439% |     95.0267% |        0 |
 <!-- benchmark-table:ofd-content-similarity:end -->
@@ -194,7 +194,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [go-zc310-ofd](https://github.com/zc310/ofd)                           |     70.4872% | **100%** | **99.9999%** |       99.9795% | **99.8174%** | **100%** |        4 |
 | [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo)               | **85.4085%** | 98.3093% |     99.9993% |       99.9972% |     98.0968% | **100%** |        1 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio)            |     82.6337% | 92.0558% |      99.905% |       99.9997% |     97.5021% | 65.3361% |        0 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     84.5922% | 98.3994% |     99.7586% |       **100%** |     97.9947% | 99.9994% |        1 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw)                           |     84.5922% | 98.3994% |     99.7659% |       **100%** |     98.0404% | 99.9994% |        1 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) |      6.0813% |  4.8266% |     92.9024% |       99.2122% |     11.4722% | 20.4144% |        0 |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet)           |       FAILED |   FAILED |     97.3225% |       99.2723% |      53.244% | 60.1687% |        0 |
 <!-- benchmark-table:ofd-foreground-f1:end -->
@@ -213,7 +213,7 @@ Linux 下每 10ms 采样转换进程及其存活子孙进程的 RSS（驻留物�
 | [go-zc310-ofd](https://github.com/zc310/ofd) | 0.62 | 0.10 | 1.12 | 0.15 | 0.76 | 0.89 |
 | [go-xiaoqidun-ofdgo](https://github.com/xiaoqidun/ofdgo) | 0.96 | 0.05 | 1.09 | **0.13** | 0.92 | 0.83 |
 | [rust-ofdbox-folio](https://github.com/ofdbox/ofdbox-folio) | 23.19 | 0.29 | 1.35 | 17.26 | 7.54 | 1.21 |
-| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 3289.73 | 21.44 | 1.58 | 1.05 | 370.95 | 13.63 |
+| [java-ofdrw](https://github.com/ofdrw/ofdrw) | 3289.73 | 21.44 | 1.40 | 1.05 | 371.25 | 13.37 |
 | [node-ofd-to-pdf](https://www.npmjs.com/package/@miconvert/ofd-to-pdf) | 0.47 | 0.22 | **0.16** | 4.83 | 1.04 | **0.35** |
 | [dotnet-sdhzth-ofdrwnet](https://github.com/sdhzth/ofdrwnet) | **0.23** | **0.00** | 1.06 | 0.59 | **0.28** | 0.82 |
 <!-- benchmark-table:ofd-size-ratio:end -->
