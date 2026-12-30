@@ -407,7 +407,6 @@ def main() -> None:
         f"{OUT.name}/",
         "├── README.md",
         "├── summary.csv",
-        "├── classify_benchmark_cpu.py",
         "└── cpu/",
         "    └── <cpu-slug>/",
         "        ├── index.md          # 该 CPU 的运行列表",
