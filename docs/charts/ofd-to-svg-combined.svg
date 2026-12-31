@@ -12,38 +12,38 @@
 <text x="488" y="96" font-size="13" fill="#5c6a7d">CPU 总时间</text>
 <text x="655" y="95" font-size="15" font-weight="700">输出总大小（MB）</text>
 <text x="28" y="142" font-size="15">go-xiaoqidun-ofdgo</text>
-<rect x="240" y="120" width="16.43" height="11" rx="3" fill="#0f766e"/>
-<text x="262.43" y="130" font-size="13" font-weight="700">0.118</text>
-<rect x="240" y="135" width="38.43" height="11" rx="3" fill="#0f766e" fill-opacity="0.45"/>
-<text x="284.43" y="145" font-size="13" fill="#5c6a7d">0.276</text>
+<rect x="240" y="120" width="16.86" height="11" rx="3" fill="#0f766e"/>
+<text x="262.86" y="130" font-size="13" font-weight="700">0.124</text>
+<rect x="240" y="135" width="38.35" height="11" rx="3" fill="#0f766e" fill-opacity="0.45"/>
+<text x="284.35" y="145" font-size="13" fill="#5c6a7d">0.282</text>
 <rect x="655" y="125" width="42.85" height="24" rx="4" fill="#0f766e"/>
 <text x="705.85" y="142" font-size="14" font-weight="700">15.849</text>
 <text x="28" y="196" font-size="15">go-zc310-ofd</text>
-<rect x="240" y="174" width="43.86" height="11" rx="3" fill="#2563eb"/>
-<text x="289.86" y="184" font-size="13" font-weight="700">0.315</text>
-<rect x="240" y="189" width="51.24" height="11" rx="3" fill="#2563eb" fill-opacity="0.45"/>
-<text x="297.24" y="199" font-size="13" fill="#5c6a7d">0.368</text>
+<rect x="240" y="174" width="45.69" height="11" rx="3" fill="#2563eb"/>
+<text x="291.69" y="184" font-size="13" font-weight="700">0.336</text>
+<rect x="240" y="189" width="54.12" height="11" rx="3" fill="#2563eb" fill-opacity="0.45"/>
+<text x="300.12" y="199" font-size="13" fill="#5c6a7d">0.398</text>
 <rect x="655" y="179" width="43.05" height="24" rx="4" fill="#2563eb"/>
 <text x="706.05" y="196" font-size="14" font-weight="700">15.921</text>
 <text x="28" y="250" font-size="15">rust-btstream-vofdreader</text>
-<rect x="240" y="228" width="80.48" height="11" rx="3" fill="#7e22ce"/>
-<text x="326.48" y="238" font-size="13" font-weight="700">0.578</text>
-<rect x="240" y="243" width="80.34" height="11" rx="3" fill="#7e22ce" fill-opacity="0.45"/>
-<text x="326.34" y="253" font-size="13" fill="#5c6a7d">0.577</text>
+<rect x="240" y="228" width="79.69" height="11" rx="3" fill="#7e22ce"/>
+<text x="325.69" y="238" font-size="13" font-weight="700">0.586</text>
+<rect x="240" y="243" width="79.55" height="11" rx="3" fill="#7e22ce" fill-opacity="0.45"/>
+<text x="325.55" y="253" font-size="13" fill="#5c6a7d">0.585</text>
 <rect x="655" y="233" width="48.85" height="24" rx="4" fill="#7e22ce"/>
 <text x="711.85" y="250" font-size="14" font-weight="700">18.068</text>
 <text x="28" y="304" font-size="15">dotnet-sdhzth-ofdrwnet</text>
-<rect x="240" y="282" width="214.56" height="11" rx="3" fill="#be185d"/>
-<text x="460.56" y="292" font-size="13" font-weight="700">1.541</text>
-<rect x="240" y="297" width="223.33" height="11" rx="3" fill="#be185d" fill-opacity="0.45"/>
-<text x="469.33" y="307" font-size="13" fill="#5c6a7d">1.604</text>
-<rect x="655" y="287" width="51.94" height="24" rx="4" fill="#be185d"/>
-<text x="714.94" y="304" font-size="14" font-weight="700">19.210</text>
+<rect x="240" y="282" width="218.94" height="11" rx="3" fill="#be185d"/>
+<text x="464.94" y="292" font-size="13" font-weight="700">1.610</text>
+<rect x="240" y="297" width="227.92" height="11" rx="3" fill="#be185d" fill-opacity="0.45"/>
+<text x="473.92" y="307" font-size="13" fill="#5c6a7d">1.676</text>
+<rect x="655" y="287" width="51.92" height="24" rx="4" fill="#be185d"/>
+<text x="714.92" y="304" font-size="14" font-weight="700">19.200</text>
 <text x="28" y="358" font-size="15">go-ofdrw-rs</text>
-<rect x="240" y="336" width="263.43" height="11" rx="3" fill="#c2410c"/>
-<text x="509.43" y="346" font-size="13" font-weight="700">1.892</text>
+<rect x="240" y="336" width="263.27" height="11" rx="3" fill="#c2410c"/>
+<text x="509.27" y="346" font-size="13" font-weight="700">1.936</text>
 <rect x="240" y="351" width="280.00" height="11" rx="3" fill="#c2410c" fill-opacity="0.45"/>
-<text x="526.00" y="361" font-size="13" fill="#5c6a7d">2.011</text>
+<text x="526.00" y="361" font-size="13" fill="#5c6a7d">2.059</text>
 <rect x="655" y="341" width="280.00" height="24" rx="4" fill="#c2410c"/>
 <text x="943.00" y="358" font-size="14" font-weight="700">103.554</text>
 </g>
