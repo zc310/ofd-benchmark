@@ -25,7 +25,10 @@ func main() {
 	}
 	defer pdfFile.Close()
 
-	if err := converter.PDF(context.Background(), inputFile, pdfFile, converter.DPI(150)); err != nil {
+	if err := converter.PDF(context.Background(), inputFile, pdfFile,
+		converter.DPI(150),
+		converter.WithPDFImportOptions(converter.PDFImportOptions{ImageMode: converter.PDFImageModeLossless}),
+	); err != nil {
 		log.Fatal(err)
 	}
 }
