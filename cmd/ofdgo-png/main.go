@@ -33,6 +33,7 @@ func convert(inputFile, outputDir string) error {
 	_, err = ofdgo.Convert(ctx, input, nil, ofdgo.ConvertOptions{
 		InputFormat:     ofdgo.FormatOFD,
 		OutputFormat:    ofdgo.FormatPNG,
+		Compatibility:   ofdgo.CompatibilityOptions{StampBlend: ofdgo.StampBlendMultiply},
 		RendererOptions: []ofdgo.RendererOption{ofdgo.WithDPI(200)},
 		PageOutput: func(index int, export func(io.Writer) error) error {
 			file, err := os.Create(filepath.Join(outputDir, fmt.Sprintf("page_%d.png", index+1)))

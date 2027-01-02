@@ -5,8 +5,8 @@ go 1.27.4
 require (
 	github.com/lihongjie0209/ofdrw-rs/bindings/go v0.5.0
 	github.com/mattn/go-runewidth v0.0.34
-	github.com/xiaoqidun/ofdgo v1.8.2
-	github.com/zc310/ofd v0.3.3-0.20261231123355-bc0294e5bdf7
+	github.com/xiaoqidun/ofdgo v1.8.3
+	github.com/zc310/ofd v0.3.3
 	go.yaml.in/yaml/v4 v4.0.0
 )
 
@@ -28,20 +28,20 @@ require (
 	github.com/kovidgoyal/go-parallel v1.1.1 // indirect
 	github.com/kovidgoyal/go-shm v1.0.0 // indirect
 	github.com/kovidgoyal/imaging v1.11.1 // indirect
-	github.com/kovidgoyal/jxl v0.0.0-20261228081138-fa6bb7183c4a // indirect
+	github.com/kovidgoyal/jxl v0.0.0-20270102030444-753e0c865c20 // indirect
 	github.com/srwiley/rasterx v0.0.0-20261128054241-78f2104be592 // indirect
 	github.com/tdewolff/minify/v2 v2.25.1 // indirect
 	github.com/tdewolff/parse/v2 v2.25.0 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/woozymasta/png v1.3.0 // indirect
-	github.com/xiaoqidun/gfxgo v1.0.20 // indirect
-	github.com/xiaoqidun/j2kgo v1.0.21 // indirect
-	github.com/xiaoqidun/jbig2 v1.2.9 // indirect
-	github.com/xiaoqidun/jxlgo v1.0.10 // indirect
-	github.com/xiaoqidun/jxrgo v1.0.13 // indirect
-	github.com/xiaoqidun/ooxgo v1.1.9 // indirect
-	github.com/xiaoqidun/pdfgo v1.1.23 // indirect
-	github.com/xiaoqidun/xpsgo v1.0.18 // indirect
+	github.com/xiaoqidun/gfxgo v1.0.21 // indirect
+	github.com/xiaoqidun/j2kgo v1.0.22 // indirect
+	github.com/xiaoqidun/jbig2 v1.2.10 // indirect
+	github.com/xiaoqidun/jxlgo v1.0.11 // indirect
+	github.com/xiaoqidun/jxrgo v1.0.14 // indirect
+	github.com/xiaoqidun/ooxgo v1.1.10 // indirect
+	github.com/xiaoqidun/pdfgo v1.1.25 // indirect
+	github.com/xiaoqidun/xpsgo v1.0.19 // indirect
 	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/image v0.49.0 // indirect
 	golang.org/x/net v0.65.0 // indirect

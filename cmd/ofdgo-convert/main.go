@@ -26,7 +26,8 @@ func main() {
 	}
 	defer input.Close()
 
-	reader, err := ofdgo.NewReader(input)
+	compatibility := ofdgo.CompatibilityOptions{StampBlend: ofdgo.StampBlendMultiply}
+	reader, err := ofdgo.NewReader(input, ofdgo.WithCompatibility(compatibility))
 	if err != nil {
 		log.Fatal(err)
 	}

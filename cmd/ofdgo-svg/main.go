@@ -31,8 +31,9 @@ func convert(inputFile, outputDir string) error {
 		return err
 	}
 	_, err = ofdgo.Convert(ctx, input, nil, ofdgo.ConvertOptions{
-		InputFormat:  ofdgo.FormatOFD,
-		OutputFormat: ofdgo.FormatSVG,
+		InputFormat:   ofdgo.FormatOFD,
+		OutputFormat:  ofdgo.FormatSVG,
+		Compatibility: ofdgo.CompatibilityOptions{StampBlend: ofdgo.StampBlendMultiply},
 		PageOutput: func(index int, export func(io.Writer) error) error {
 			file, err := os.Create(filepath.Join(outputDir, fmt.Sprintf("page_%d.svg", index+1)))
 			if err != nil {
